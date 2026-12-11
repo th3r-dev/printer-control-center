@@ -575,7 +575,7 @@ th3-pcc status &amp;&amp; th3-pcc print report.pdf || echo "refused: $?"</pre></
   --device /dev/bus/usb/001/005 --group-add keep-groups \
   -v th3-pcc:/data --read-only --tmpfs /tmp \
   --cap-drop=ALL --security-opt=no-new-privileges \
-  docker.io/th33raphat/th3-pcc:0.2.1</pre></div>
+  docker.io/th33raphat/th3-pcc:0.3.0</pre></div>
       </div>
       <div>
         <h3>macOS <span class="muted">Rust 1.85+</span></h3>
@@ -602,19 +602,19 @@ cargo install --path . &amp;&amp; macos/build-app.sh</pre></div>
 
 <section class="band" id="evidence" aria-labelledby="evidence-h">
   <div class="wrap">
-    <h2 id="evidence-h">Evidence <span class="ver">v0.2.1</span></h2>
+    <h2 id="evidence-h">Evidence <span class="ver">v0.3.0</span></h2>
     <div class="evgrid">
-      <div class="ev"><h3>Checked</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Image for amd64 and arm64, smoke-tested on each</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Runs as a normal user, not root</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Reads and prints Thai and English text</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span><code>0.2.1</code>, <code>0.2</code>, <code>latest</code> on Docker Hub, built from <code>91796e9</code></span></li></ul></div>
+      <div class="ev"><h3>Checked</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Image for amd64 and arm64, smoke-tested on each</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Runs as a normal user, not root</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Reads and prints Thai and English text</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Joins a DCP-1610W to Wi-Fi over USB, from a link-local address to a DHCP lease</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Finds a saved printer again after its address changes</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span><code>0.3.0</code>, <code>0.3</code>, <code>latest</code> on Docker Hub</span></li></ul></div>
       <div class="ev gap"><h3>Not yet</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>A real printer driven from Linux</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>Brother models other than the DCP-1610W</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>Printers from other brands (<a href="https://github.com/th3r-dev/printer-control-center/issues/4">#4</a>)</span></li></ul></div>
     </div>
-    <p class="evfoot"><a href="https://github.com/th3r-dev/printer-control-center/releases/tag/v0.2.1">Release notes</a> · <a href="https://github.com/th3r-dev/printer-control-center/actions/workflows/release.yml">Release runs</a></p>
+    <p class="evfoot"><a href="https://github.com/th3r-dev/printer-control-center/releases/tag/v0.3.0">Release notes</a> · <a href="https://github.com/th3r-dev/printer-control-center/actions/workflows/release.yml">Release runs</a></p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Printer Control Center 0.2.1 · GPL-2.0-or-later</span>
+    <span>Printer Control Center 0.3.0 · GPL-2.0-or-later</span>
     <span><a href="https://github.com/th3r-dev/printer-control-center">Source</a> · <a href="https://hub.docker.com/r/th33raphat/th3-pcc">Image</a> · <a href="https://github.com/th3r-dev/printer-control-center/releases">Releases</a></span>
   </div>
 </footer>

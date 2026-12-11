@@ -47,7 +47,7 @@ cargo test
 The image is Linux (Debian), so it uses ImageMagick, `pdftoppm` and `qpdf` where a Mac uses `sips` and Automator. Its CUPS raster filters stand in for the ones built into macOS.
 
 ```sh
-podman pull docker.io/th33raphat/th3-pcc:0.2.1   # amd64 or arm64, picked for this machine
+podman pull docker.io/th33raphat/th3-pcc:0.3.0   # amd64 or arm64, picked for this machine
 podman build --format docker -t th3-pcc .        # or build it; docker format keeps the HEALTHCHECK
 ```
 
