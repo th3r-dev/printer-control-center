@@ -15,7 +15,7 @@
   --ok: #1e6b37; --warn: #8a5200; --bezel: #2b2e31; --lcd: #c5cfb3; --lcd-ink: #1b2216; --mark-edge: #5b6167;
   --code-bg: #f4f5f6;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-  --r-lg: 8px; --r-md: 6px; --r-sm: 3px;
+  --r-lg: 8px; --r-md: 8px; --r-sm: 4px;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -207,7 +207,41 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: 
 .support { max-width: 880px; }
 .support tbody th { width: 34%; }
 .evgrid { align-items: start; }
-@media (max-width: 879px) { .hero .wrap { gap: var(--s5); } .device .lcd pre { font-size: 1rem; } .device .lights { display: none; } }
+@media (max-width: 879px) { .hero .wrap { gap: var(--s5); } .device .lcd pre { font-size: 1rem; } }
+
+.top nav a, .top .app { min-height: 44px; }
+.hero { padding: var(--s7) 0; }
+.hero .wrap { align-items: center; }
+@media (min-width: 880px) { .hero .wrap { grid-template-columns: 1fr auto; } .device .lcd pre { font-size: 2rem; } .device .lcd { padding: var(--s3); } .device { justify-items: start; } }
+.device { margin: 0; }
+.code { position: relative; display: block; }
+.code pre { border-top: 0; padding-right: 88px; }
+.copy { position: absolute; top: var(--s2); right: var(--s2); margin: 0; }
+.install h3 { display: flex; align-items: baseline; gap: var(--s2); }
+.install h3 .muted { font-weight: 400; font-size: 0.875rem; font-family: var(--mono); }
+.install .muted:first-of-type code { color: var(--ink); }
+.tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.tier { padding-top: var(--s3); border-top: 3px solid var(--line); }
+.tier.ok { border-top-color: var(--ok); } .tier.exp { border-top-color: var(--warn); }
+.tier h3 { margin: var(--s2) 0 var(--s1); }
+.tier p { margin: 0; color: var(--muted); }
+.tier .st { font-size: 1rem; } .tier .fa { width: 24px; height: 24px; }
+.device .lights { font-size: 0.9375rem; } .dot::before { width: 12px; height: 12px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+.evgrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--s6); }
+.ev, .ev.gap { background: none; border: 0; border-radius: 0; padding: 0; }
+.ev h3 { font-size: 0.875rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.evfoot a, footer a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+.skip { min-height: 44px; display: inline-flex; align-items: center; }
+.tag { border-radius: var(--r-sm); background: none; border: 1px solid var(--line); color: var(--muted); }
+.band { border-top: 0; }
+footer .wrap { align-items: center; }
+@media (max-width: 639px) { .code pre { padding: 60px var(--s3) var(--s3); } }
+.install { border-block: 0; }
+@media (max-width: 879px) { .device { justify-self: stretch; justify-items: start; } .device .lcd { width: 100%; max-width: 360px; } .device .lcd pre { width: 100%; font-size: 1.5rem; } }
+@media (min-width: 880px) { .install .grid > div { display: flex; flex-direction: column; } .install .code { flex: 1; } }
+footer { padding-top: 0; } footer .wrap { border-top: 1px solid var(--line); padding: var(--s5) 0 0; margin-inline: var(--s5); max-width: calc(1200px - 2 * var(--s5)); }
+@media (min-width: 1250px) { footer .wrap { margin-inline: auto; } }
+@media (max-width: 639px) { footer .wrap { margin-inline: var(--s4); } }
 </style>
 </head>
 <body>
@@ -535,8 +569,8 @@ th3-pcc status &amp;&amp; th3-pcc print report.pdf || echo "refused: $?"</pre></
     <p class="muted">Then open <code>:8080</code> → <strong>Add a printer</strong>.</p>
     <div class="grid">
       <div>
-        <h3><span class="step-n">A</span>On a Linux box next to the printer</h3>
-        <p class="muted">amd64 or arm64.</p>
+        <h3>Linux <span class="muted">amd64 · arm64</span></h3>
+        
         <div class="code"><pre>podman run -d --name th3-pcc --network host \
   --device /dev/bus/usb/001/005 --group-add keep-groups \
   -v th3-pcc:/data --read-only --tmpfs /tmp \
@@ -544,8 +578,8 @@ th3-pcc status &amp;&amp; th3-pcc print report.pdf || echo "refused: $?"</pre></
   docker.io/th33raphat/th3-pcc:0.2.1</pre></div>
       </div>
       <div>
-        <h3><span class="step-n">B</span>On a Mac</h3>
-        <p class="muted">Rust 1.85+.</p>
+        <h3>macOS <span class="muted">Rust 1.85+</span></h3>
+        
         <div class="code"><pre>brew install tesseract tesseract-lang
 git clone https://github.com/th3r-dev/printer-control-center
 cd printer-control-center
@@ -558,19 +592,11 @@ cargo install --path . &amp;&amp; macos/build-app.sh</pre></div>
 <section class="band" id="printers" aria-labelledby="printers-h">
   <div class="wrap">
     <h2 id="printers-h">Which printers</h2>
-    <div class="scroll"><table class="support">
-      <thead><tr><td></td><th scope="col">Brother DCP-1610W<br><small>tested on macOS</small></th><th scope="col">Other Brother laser<br><small>DCP · HL · MFC</small></th><th scope="col">Other brands<br><small>HP · Canon · Epson…</small></th></tr></thead>
-      <tbody>
-          <tr><th scope="row">Print a file</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w"><a href="https://github.com/th3r-dev/printer-control-center/issues/4">Planned: IPP</a></span></span></td></tr>
-          <tr><th scope="row">Copy</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
-          <tr><th scope="row">Scan and read text</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
-          <tr><th scope="row">Settings pages</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
-          <tr><th scope="row">Status and toner</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
-          <tr><th scope="row">USB cable</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
-      </tbody>
-    </table></div>
-    <p class="legend" aria-hidden="true"><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>Tested</span><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg>Expected</span><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg>Not yet</span></p>
-    <p class="muted small">Other Brother lasers use the same print format, scan protocol and web pages, but only the DCP-1610W has been tested. Other brands are found on the network and listed as not supported; printing to them over IPP is <a href="https://github.com/th3r-dev/printer-control-center/issues/4">planned</a>.</p>
+    <ul class="tiers">
+      <li class="tier ok"><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>Tested</span><h3>Brother DCP-1610W</h3><p>Print, copy, scan, settings, toner, USB</p></li>
+      <li class="tier exp"><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg>Expected</span><h3>Other Brother lasers</h3><p>DCP · HL · MFC: same print, scan and web pages</p></li>
+      <li class="tier no"><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg>Not yet</span><h3>Other brands</h3><p>Found on the network. <a href="https://github.com/th3r-dev/printer-control-center/issues/4">IPP printing planned</a></p></li>
+    </ul>
   </div>
 </section>
 
@@ -578,12 +604,10 @@ cargo install --path . &amp;&amp; macos/build-app.sh</pre></div>
   <div class="wrap">
     <h2 id="evidence-h">Evidence <span class="ver">v0.2.1</span></h2>
     <div class="evgrid">
-      <div class="ev"><h3>Smoke test on both CPUs</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>amd64 and arm64, each on its own runner</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Runs as a normal user, not root</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Health check and <code>th3-pcc 0.2.1</code></span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>CUPS makes printer pages from Thai text</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Tesseract reads Thai and English</span></li></ul></div>
-      <div class="ev"><h3>Docker Hub, checked anonymously</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span><code>0.2.1</code>, <code>0.2</code>, <code>latest</code>: one index</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span><code>linux/amd64</code> and <code>linux/arm64</code></span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Pulled and run on both: <code>th3-pcc 0.2.1</code></span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Built from commit <code>91796e9</code></span></li></ul></div>
-      <div class="ev"><h3>This page</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Served by GitHub Pages: 200</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Byte for byte the file at tag <code>v0.2.1</code></span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>All 16 use cases, 20 sources answer 200</span></li></ul></div>
-      <div class="ev gap"><h3>Not covered yet</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>A real printer driven from Linux</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>Brother models other than the DCP-1610W</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>Printers from other brands (<a href="https://github.com/th3r-dev/printer-control-center/issues/4">#4</a>)</span></li></ul></div>
+      <div class="ev"><h3>Checked</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Image for amd64 and arm64, smoke-tested on each</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Runs as a normal user, not root</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Reads and prints Thai and English text</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span><code>0.2.1</code>, <code>0.2</code>, <code>latest</code> on Docker Hub, built from <code>91796e9</code></span></li></ul></div>
+      <div class="ev gap"><h3>Not yet</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>A real printer driven from Linux</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>Brother models other than the DCP-1610W</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>Printers from other brands (<a href="https://github.com/th3r-dev/printer-control-center/issues/4">#4</a>)</span></li></ul></div>
     </div>
-    <p class="evfoot"><a href="https://github.com/th3r-dev/printer-control-center/releases/tag/v0.2.1">Release notes and full log</a> · <a href="https://github.com/th3r-dev/printer-control-center/actions/workflows/release.yml">Release runs</a></p>
+    <p class="evfoot"><a href="https://github.com/th3r-dev/printer-control-center/releases/tag/v0.2.1">Release notes</a> · <a href="https://github.com/th3r-dev/printer-control-center/actions/workflows/release.yml">Release runs</a></p>
   </div>
 </section>
 </main>
