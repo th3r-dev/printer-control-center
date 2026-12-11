@@ -157,6 +157,30 @@ pub(crate) fn discover() -> Vec<Value> {
     printers_from(&m)
 }
 
+/// Whether anything answers on the printer's web port.
+pub(crate) fn answers(host: &str) -> bool {
+    (host, 80)
+        .to_socket_addrs()
+        .ok()
+        .and_then(|mut a| a.next())
+        .is_some_and(|a| TcpStream::connect_timeout(&a, Duration::from_millis(800)).is_ok())
+}
+
+/// A saved network printer that stopped answering at its address (DHCP gave it a new one,
+/// or this computer joined the printer's network), found again by its mDNS name and saved.
+/// Printers added by address have no mDNS name, so they stay where they were.
+// ponytail: an unreachable printer costs ~3 s per request while it's off; cache misses if polling hurts.
+pub(crate) fn locate(mut p: Value) -> Value {
+    if usb_key(&p).is_some() || answers(p["host"].as_str().unwrap_or("")) {
+        return p;
+    }
+    if let Some(found) = discover().into_iter().find(|f| f["id"] == p["id"] && f["host"] != p["host"]) {
+        p["host"] = found["host"].clone();
+        let _ = save_printer(&p);
+    }
+    p
+}
+
 // --- printers on a USB cable -------------------------------------------------
 //
 // A USB printer is saved like a network one, with `host: "usb"` and the device's key

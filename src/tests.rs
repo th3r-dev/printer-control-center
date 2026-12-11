@@ -348,3 +348,12 @@ fn checks_wifi_settings() {
     assert!(validate_wifi("Home", "short").contains_key("passphrase"));
     assert!(validate_wifi("Home", &"a".repeat(64)).is_empty(), "64 hex digits is a raw key");
 }
+
+#[test]
+fn locate_keeps_printers_it_cannot_find_again() {
+    let usb = json!({ "id": "usb-x", "host": "usb", "usb_key": "k" });
+    assert_eq!(locate(usb.clone()), usb, "USB printers aren't looked up on the network");
+    let gone = json!({ "id": "brn-not-on-this-network", "host": "192.0.2.10" });
+    assert!(!answers("192.0.2.10"), "TEST-NET addresses never answer");
+    assert_eq!(locate(gone.clone()), gone, "no mDNS match leaves the saved address alone");
+}

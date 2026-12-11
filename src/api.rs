@@ -67,7 +67,7 @@ pub(crate) fn route(app: &std::sync::Mutex<App>, method: &str, url: &str, body: 
             (200, json!({ "ok": true }))
         }
         ("POST", ["api", "printers", id, action @ ("pages" | "page" | "page-save")]) => {
-            let Some(mut p) = load_printer(id).filter(|p| p["supported"] == json!(true)) else {
+            let Some(mut p) = load_printer(id).map(locate).filter(|p| p["supported"] == json!(true)) else {
                 return (404, json!({ "error": "This printer isn't saved on this computer, or isn't a Brother printer." }));
             };
             if usb_key(&p).is_some() {
@@ -80,7 +80,7 @@ pub(crate) fn route(app: &std::sync::Mutex<App>, method: &str, url: &str, body: 
             None => (404, json!({ "error": "This printer isn't saved on this computer. Add it again." })),
         },
         (_, ["api", "printers", id, action @ ("scan-options" | "scan" | "save-to" | "batch" | "copy")]) => {
-            let Some(mut p) = load_printer(id).filter(|p| p["supported"] == json!(true)) else {
+            let Some(mut p) = load_printer(id).map(locate).filter(|p| p["supported"] == json!(true)) else {
                 return (404, json!({ "error": "This printer isn't saved on this computer, or isn't a Brother printer." }));
             };
             let result = match (method, *action) {
@@ -104,7 +104,7 @@ pub(crate) fn route(app: &std::sync::Mutex<App>, method: &str, url: &str, body: 
             result.unwrap_or_else(|e| e)
         }
         (_, ["api", "printers", id, action]) => {
-            let Some(mut p) = load_printer(id) else {
+            let Some(mut p) = load_printer(id).map(locate) else {
                 return (404, json!({ "error": "This printer isn't saved on this computer. Add it again." }));
             };
             if p["supported"] != json!(true) {
@@ -179,7 +179,7 @@ pub(crate) fn dispatch(app: &std::sync::Mutex<App>, method: &str, target: &str, 
         }
         ("POST", u) if u.starts_with("/api/printers/") && u.ends_with("/print") => {
             let id = u.trim_start_matches("/api/printers/").trim_end_matches("/print");
-            Out::Json(match load_printer(id).filter(|p| p["supported"] == json!(true)) {
+            Out::Json(match load_printer(id).map(locate).filter(|p| p["supported"] == json!(true)) {
                 Some(p) => print_job(&p, body, query),
                 None => (404, json!({ "error": "This printer isn't saved on this computer, or isn't a Brother printer." })),
             })
