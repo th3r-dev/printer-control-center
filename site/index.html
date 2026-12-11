@@ -12,7 +12,7 @@
 :root {
   --bg: #eef0f1; --surface: #ffffff; --ink: #1b1d1f; --muted: #565c62; --line: #d3d7da;
   --accent: #1f4f9c; --accent-hover: #173d7a; --accent-soft: #e3eaf6; --on-accent: #ffffff;
-  --ok: #1e6b37; --bezel: #2b2e31; --lcd: #c5cfb3; --lcd-ink: #1b2216; --mark-edge: #5b6167;
+  --ok: #1e6b37; --warn: #8a5200; --bezel: #2b2e31; --lcd: #c5cfb3; --lcd-ink: #1b2216; --mark-edge: #5b6167;
   --code-bg: #f4f5f6;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --r-lg: 8px; --r-md: 6px; --r-sm: 3px;
@@ -23,7 +23,7 @@
   :root {
     --bg: #131517; --surface: #1c1f22; --ink: #e8eaec; --muted: #a3a9ae; --line: #353a3f;
     --accent: #8db0f0; --accent-hover: #b0c9f5; --accent-soft: #1d2a40; --on-accent: #0f1420;
-    --ok: #6fcf8f; --bezel: #0b0c0d; --lcd: #27311f; --lcd-ink: #cfe6a8; --code-bg: #15181a;
+    --ok: #6fcf8f; --warn: #e6ad4f; --bezel: #0b0c0d; --lcd: #27311f; --lcd-ink: #cfe6a8; --code-bg: #15181a;
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -51,7 +51,7 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .top nav ul { list-style: none; display: flex; gap: var(--s5); margin: 0; padding: 0; }
 .top nav a { border-bottom: 2px solid transparent; }
 .top nav a:hover { border-bottom-color: var(--accent); }
-@media (max-width: 719px) { html { scroll-padding-top: 72px; } .top { position: sticky; top: 0; z-index: 5; } .top nav ul { gap: var(--s3); white-space: nowrap; } .app { font-size: 0.875rem; white-space: nowrap; } .app svg { width: 24px; height: 24px; } .top nav li:last-child { display: none; } }
+@media (max-width: 719px) { html { scroll-padding-top: 72px; } .top { position: sticky; top: 0; z-index: 5; } .top nav ul { gap: var(--s3); white-space: nowrap; } .app { font-size: 0.875rem; white-space: nowrap; } .app svg { width: 24px; height: 24px; } .top nav li.wide { display: none; } }
 
 .hero { padding: var(--s7) 0 var(--s6); }
 .hero .wrap { display: grid; gap: var(--s6); align-items: center; }
@@ -156,6 +156,54 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: 
 .device { margin-top: var(--s2); }
 .btn.primary { min-height: 48px; }
 .textlink { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s3); font-weight: 600; }
+
+.band { padding: var(--s6) 0; border-top: 1px solid var(--line); }
+.band h2 { margin-bottom: var(--s4); display: flex; align-items: center; gap: var(--s3); }
+.small { font-size: 0.875rem; margin-top: var(--s3); max-width: 60em; }
+.scroll { overflow-x: auto; }
+.support { border-collapse: collapse; width: 100%; min-width: 560px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.support th, .support td { text-align: left; padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); vertical-align: middle; }
+.support thead th { font-size: 0.9375rem; }
+.support thead small { font-weight: 400; color: var(--muted); }
+.support tbody th { font-weight: 600; }
+.support tr:last-child > * { border-bottom: 0; }
+.st { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 600; font-size: 0.9375rem; }
+.st.ok { color: var(--ok); } .st.exp { color: var(--warn); } .st.no { color: var(--muted); font-weight: 500; }
+.ver { font: 600 0.875rem var(--mono); background: var(--accent-soft); color: var(--accent); padding: 2px var(--s2); border-radius: 999px; }
+.evgrid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.ev { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: var(--r-md); padding: var(--s4) var(--s5); }
+.ev ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.ev li { display: flex; gap: var(--s2); align-items: baseline; margin: 0; }
+.ev li .fa { color: var(--ok); width: 14px; height: 14px; transform: translateY(2px); }
+.evfoot { margin-top: var(--s4); color: var(--muted); font-size: 0.9375rem; }
+.screen { display: flex; gap: var(--s2); align-items: stretch; }
+.screen pre { flex: 1; min-height: calc(2.7em + 2 * var(--s2)); }
+.lcd pre { min-height: calc(2.7em + 2 * var(--s2)); }
+.lcdbtn { flex: none; width: 44px; min-height: 44px; border: 1px solid var(--mark-edge); border-radius: var(--r-sm); background: transparent; color: var(--lcd); cursor: pointer; display: grid; place-items: center; }
+.lcdbtn .fa { width: 14px; height: 14px; }
+.lcdbtn:hover { border-color: var(--lcd); }
+.uc ol li { transition: color .3s, border-color .3s; border-left: 3px solid transparent; padding-left: var(--s2); margin-left: calc(-1 * var(--s2) - 3px); }
+.uc ol li.now { border-left-color: var(--accent); color: var(--ink); font-weight: 600; }
+.uc ol.playing li:not(.now) { color: var(--muted); }
+.caret::after { content: "▌"; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .caret::after { animation: none; } .uc ol li { transition: none; } }
+.legend { display: none; gap: var(--s4); margin-top: var(--s3); }
+@media (max-width: 639px) {
+  .support { min-width: 0; font-size: 0.875rem; }
+  .support th, .support td { padding: var(--s2) var(--s2); }
+  .support .st .w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .support thead small { display: none; }
+  .legend { display: flex; flex-wrap: wrap; }
+}
+.ev.gap { border-left-color: var(--warn); }
+.ev.gap li .fa { color: var(--warn); }
+.evgrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+@media (min-width: 880px) { .list { position: sticky; top: var(--s4); } }
+.explorer { padding-bottom: var(--s6); }
+.code pre { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+.uc .inner > *, .install .grid > *, .pane > *, .detail, .uc { min-width: 0; }
+.code { min-width: 0; max-width: 100%; }
 </style>
 </head>
 <body>
@@ -167,7 +215,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: 
       <ul>
         <li><a href="#install">Install</a></li>
         <li><a href="#setup">Use cases</a></li>
-        <li><a href="https://github.com/th3r-dev/printer-control-center">GitHub</a></li>
+        <li class="wide"><a href="#printers">Printers</a></li>
+        <li class="wide"><a href="#evidence">Evidence</a></li>
+        <li class="wide"><a href="https://github.com/th3r-dev/printer-control-center">GitHub</a></li>
       </ul>
     </nav>
   </div>
@@ -177,17 +227,300 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: 
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Your Brother printer, from any browser on your network</h1>
-      <p class="lead">Scan, copy, print and change settings from your phone or the terminal. No driver.</p>
+      <h1>Scan, copy and print from any browser</h1>
+      <p class="lead">Text from paper, printer settings, toner and a terminal, for Brother laser printers. No driver.</p>
       <div class="actions">
         <a class="btn primary" href="#install">Install</a>
         <a class="textlink" href="#setup">See what it does</a>
       </div>
     </div>
     <div class="device" aria-hidden="true">
-      <div class="lcd"><pre>Ready
+      <div class="lcd"><pre data-lcd="Ready&#10;Toner ▮▮▮▮▮▯▯&#30;Scanning&#10;▮▮▮▯▯▯ 300dpi&#30;Printing&#10;Page 1 of 3&#30;Ready&#10;Saved scan.pdf">Ready
 Toner ▮▮▮▮▮▯▯</pre></div>
       <div class="lights"><span class="dot">DCP-1610W on Wi-Fi</span><span>USB too</span></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="group" id="setup" aria-labelledby="setup-h">
+  <div class="wrap">
+    <header><svg class="fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M54.2 202.9C123.2 136.7 216.8 96 320 96s196.8 40.7 265.8 106.9c12.8 12.2 33 11.8 45.2-.9s11.8-33-.9-45.2C549.7 79.5 440.4 32 320 32S90.3 79.5 9.8 156.7C-2.9 169-3.3 189.2 8.9 202s32.5 13.2 45.2 .9zM320 256c56.8 0 108.6 21.1 148.2 56c13.3 11.7 33.5 10.4 45.2-2.8s10.4-33.5-2.8-45.2C459.8 219.2 393 192 320 192s-139.8 27.2-190.5 72c-13.3 11.7-14.5 31.9-2.8 45.2s31.9 14.5 45.2 2.8c39.5-34.9 91.3-56 148.2-56zm64 160a64 64 0 1 0 -128 0 64 64 0 1 0 128 0z"/></svg><h2 id="setup-h">Set up</h2></header>
+    <div class="cards">
+
+      <article class="uc" id="add" data-lcd="Searching&#10;Wi-Fi and USB&#30;Found 2&#10;DCP-1610W&#30;Saved&#10;DCP-1610W" data-readme="Using it">
+        <h3>Add a printer</h3>
+        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
+        <ol>
+          <li>Add a printer → Brother → its series.</li>
+          <li>Pick it from the list: network and USB printers both show up.</li>
+          <li>It's saved as one small file. The admin password never is.</li>
+        </ol>
+        <div class="code"><pre>th3-pcc discover
+th3-pcc add brn001122334455
+th3-pcc add --host 192.168.1.50</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc6763">RFC 6763: DNS-SD</a></li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc6762">RFC 6762: Multicast DNS</a></li>
+          <li><a href="https://developer.apple.com/bonjour/printing-specification/">Bonjour printing spec</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#using-it">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="usb" data-lcd="USB cable&#10;DCP-1610W&#30;Status&#10;Toner Low&#30;Ready&#10;Page 1,204" data-readme="Printers on USB">
+        <h3>Use a USB cable</h3>
+        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
+        <ol>
+          <li>Plug it in. It's listed as "on USB · cable to this computer".</li>
+          <li>Scan, print and status work as on the network. Settings need Wi-Fi.</li>
+          <li>Status comes from PJL: the screen text and the page counter.</li>
+        </ol>
+        <div class="code"><pre>th3-pcc status -p usb</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://libusb.info/">libusb</a></li>
+          <li><a href="https://www.usb.org/sites/default/files/usbprint11a021811.pdf">USB Printing Device Class 1.1</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#printers-on-usb">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="wifi" data-lcd="Unlock&#10;Password ****&#30;Wi-Fi&#10;Office-2G&#30;Static IP&#10;192.168.1.50" data-readme="Using it">
+        <h3>Change Wi-Fi or IP</h3>
+        <div class="where"><span class="tag">Page</span></div>
+        <ol>
+          <li>Unlock settings with the printer's admin password. It stays in memory only.</li>
+          <li>Change Wi-Fi or Network. A static IP updates the saved printer too.</li>
+          <li>After a Wi-Fi or DHCP change, Add a printer → Scan again.</li>
+        </ol>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcp1610w/uke/index.html">Brother network guide</a></li>
+          <li><a href="https://github.com/th3r-dev/printer-control-center/blob/main/docs/MANUAL.md">Setup with the printer's buttons</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#using-it">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="settings" data-lcd="Settings&#10;20 pages&#30;Print&#10;Paper A4&#30;Saved&#10;Checked" data-readme="Every printer setting, without the printer's buttons">
+        <h3>Change any setting</h3>
+        <div class="where"><span class="tag">Page</span></div>
+        <ol>
+          <li>Open Settings. Every page of the printer's own menu is listed: 20 on a DCP-1610W.</li>
+          <li>Each form is built from that page, so new firmware settings just appear.</li>
+          <li>Settings that would lock the app out stay on.</li>
+        </ol>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcp1610w/uke/index.html">Brother: Web Based Management</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#every-printer-setting-without-the-printers-buttons">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="supplies" data-lcd="Toner&#10;▮▮▮▮▮▯▯ 62%&#30;Drum&#10;▮▮▮▮▮▮▯ 88%&#30;Pages&#10;1,204" data-readme="Supplies">
+        <h3>Check toner</h3>
+        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
+        <ol>
+          <li>Open the printer. Status shows its screen and real percentages.</li>
+          <li>Page counter, pages scanned and jams come from Maintenance Information.</li>
+        </ol>
+        <div class="code"><pre>th3-pcc status</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcp1610w/uke/index.html">Brother network guide</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#supplies">In the README</a></li>
+        </ul></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="group" id="scan" aria-labelledby="scan-h">
+  <div class="wrap">
+    <header><svg class="fa" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM112 256l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg><h2 id="scan-h">Scan</h2></header>
+    <div class="cards">
+
+      <article class="uc" id="scan-text" data-lcd="Scanning&#10;▮▮▮▯▯▯ 300dpi&#30;Reading&#10;Thai + English&#30;Saved&#10;scan.pdf" data-readme="Using it">
+        <h3>Scan to text</h3>
+        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
+        <ol>
+          <li>Put the page face down on the glass.</li>
+          <li>Scan. Thai and English are read at 300 dpi.</li>
+          <li>Copy the text, or keep the searchable PDF.</li>
+        </ol>
+        <div class="code"><pre>th3-pcc scan --lang tha+eng --format pdf</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html">Tesseract: image quality</a></li>
+          <li><a href="https://github.com/tesseract-ocr/tessdata_best">Tesseract models</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#using-it">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="batch" data-lcd="Page 1&#10;Scanning&#30;Swap the sheet&#10;Next in 5 s&#30;Saved&#10;12 pages, 1 PDF" data-readme="Scanning many pages">
+        <h3>Scan many pages</h3>
+        <div class="where"><span class="tag">Page</span></div>
+        <ol>
+          <li>Start a batch. The app scans, waits while you swap the sheet, scans again.</li>
+          <li><kbd>Space</kbd> scan, <kbd>P</kbd> pause, <kbd>Esc</kbd> stop. The same sheet twice pauses the batch.</li>
+          <li>Finish saves in the background. Try again picks up after a restart.</li>
+        </ol>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://qpdf.readthedocs.io/en/stable/cli.html">qpdf: joining pages (Linux)</a></li>
+          <li><a href="https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html">Tesseract: command-line usage</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#scanning-many-pages">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="upright" data-lcd="Sideways page&#10;Trying 4 angles&#30;Best 90°&#10;Confidence 91%&#30;Turned&#10;Upright" data-readme="Pages the right way up">
+        <h3>Fix sideways pages</h3>
+        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
+        <ol>
+          <li>Leave Turn upright on. Each page is read at 0°, 90°, 180° and 270°.</li>
+          <li>The angle with the best word confidence wins and goes into every file.</li>
+        </ol>
+        <div class="code"><pre>th3-pcc copy --upright</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html">Tesseract: rotation and deskew</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#pages-the-right-way-up">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="output" data-lcd="Formats&#10;PDF XLSX CSV&#30;Save to&#10;Scans folder&#30;Saved&#10;3 files" data-readme="Output files and Save to">
+        <h3>Pick output files</h3>
+        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
+        <ol>
+          <li>Tick formats: PDF, XLSX, CSV, TSV, JPEG, PNG, HEIC, TIFF.</li>
+          <li>Save to a folder in your home folder, or paste a Google Drive folder link (Mac).</li>
+        </ol>
+        <div class="code"><pre>th3-pcc scan --format pdf,xlsx,csv</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html">Tesseract: TSV and PDF output</a></li>
+          <li><a href="https://support.google.com/drive/answer/10838124">Google Drive for desktop</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#output-files-and-save-to">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="busy" data-lcd="Scanner busy&#10;Retrying 12 s&#30;Who has it?&#10;Copy at panel&#30;Free&#10;Scanning" data-readme="When the scanner is busy">
+        <h3>Scanner busy</h3>
+        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
+        <ol>
+          <li>The app retries for 30 s, then says who has it: the printer's screen, this app's own job, or someone else.</li>
+          <li>While a job runs, Status shows it on a "Now:" line.</li>
+        </ol>
+        <div class="code"><pre>th3-pcc jobs</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcp1610w/uke/index.html">Brother: network scanning</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#when-the-scanner-is-busy">In the README</a></li>
+        </ul></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="group" id="print" aria-labelledby="print-h">
+  <div class="wrap">
+    <header><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M128 0C92.7 0 64 28.7 64 64l0 96 64 0 0-96 226.7 0L384 93.3l0 66.7 64 0 0-66.7c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0L128 0zM384 352l0 32 0 64-256 0 0-64 0-16 0-16 256 0zm64 32l32 0c17.7 0 32-14.3 32-32l0-96c0-35.3-28.7-64-64-64L64 192c-35.3 0-64 28.7-64 64l0 96c0 17.7 14.3 32 32 32l32 0 0 64c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-64zM432 248a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg><h2 id="print-h">Print and copy</h2></header>
+    <div class="cards">
+
+      <article class="uc" id="print-file" data-lcd="Receiving&#10;handover.pdf&#30;Printing&#10;Page 1 of 3&#30;Done&#10;2 copies" data-readme="Printing, without a driver">
+        <h3>Print a file</h3>
+        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
+        <ol>
+          <li>Drop a PDF, JPEG, PNG, TIFF, HEIC or text file on the Print tab.</li>
+          <li>CUPS turns it into 600 dpi pages, encoded in Brother's own format.</li>
+          <li>If the printer shows an error, such as no paper, the job is refused first.</li>
+        </ol>
+        <div class="code"><pre>th3-pcc print handover.pdf -c 2 --pages 1-3</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://www.cups.org/doc/man-cupsfilter.html">CUPS: cupsfilter(8)</a></li>
+          <li><a href="https://man7.org/linux/man-pages/man7/filter.7.html">CUPS: filter(7)</a></li>
+          <li><a href="https://github.com/pdewacht/brlaser">brlaser: Brother laser driver</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#printing-without-a-driver">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="copy" data-lcd="Scanning&#10;600 dpi&#30;Printing&#10;Copy 1 of 3&#30;Done&#10;3 copies" data-readme="Scan and print (copy)">
+        <h3>Copy a page</h3>
+        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
+        <ol>
+          <li>Put the page on the glass, press Scan and print.</li>
+          <li>Pick 1–99 copies, paper, Standard (300) or Fine (600 dpi), toner save.</li>
+          <li>The scan carries its real DPI, so the copy comes out the real size.</li>
+        </ol>
+        <div class="code"><pre>th3-pcc copy -c 3 --dpi 600 --toner-save</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://www.w3.org/TR/png-3/#11pHYs">PNG pHYs chunk</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#scan-and-print-copy">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="pattern" data-lcd="Pattern&#10;Diagonal&#30;Words&#10;ตัวอย่าง DRAFT&#30;Printing&#10;1 page A4" data-readme="Using it">
+        <h3>Print a watermark</h3>
+        <div class="where"><span class="tag">Page</span></div>
+        <ol>
+          <li>Under Print, type the words, for example <em>ตัวอย่าง DRAFT</em>.</li>
+          <li>Pick Diagonal, Rows, Large or Dense, and Light or Dark.</li>
+          <li>Print. The page is drawn in your browser, so the words aren't saved.</li>
+        </ol>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillText">MDN: Canvas fillText()</a></li>
+          <li><a href="https://www.w3.org/TR/png-3/#11pHYs">PNG: 300 dpi in pHYs</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#using-it">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="cable-first" data-lcd="Wi-Fi + USB&#10;Same serial&#30;Scans and prints&#10;via USB cable&#30;Status&#10;via Wi-Fi" data-readme="Wi-Fi and USB together">
+        <h3>Prefer the cable</h3>
+        <div class="where"><span class="tag">Automatic</span></div>
+        <ol>
+          <li>Plug in the network printer by USB as well. It's matched by serial number.</li>
+          <li>Scans, copies and prints take the cable. Status and settings stay on Wi-Fi.</li>
+          <li>A 300 dpi page is about 8 MB that stays off 2.4 GHz, which Bluetooth shares.</li>
+        </ol>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://support.apple.com/en-us/102319">Apple: wireless interference</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#wi-fi-and-usb-together">In the README</a></li>
+        </ul></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="group" id="run" aria-labelledby="run-h">
+  <div class="wrap">
+    <header><svg class="fa" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M9.4 86.6C-3.1 74.1-3.1 53.9 9.4 41.4s32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L178.7 256 9.4 86.6zM256 416l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg><h2 id="run-h">Run it your way</h2></header>
+    <div class="cards">
+
+      <article class="uc" id="cli" data-lcd="$ th3-pcc&#10;status -p usb&#30;Ready&#10;exit 0&#30;No paper&#10;exit 1" data-readme="From the terminal">
+        <h3>Use the terminal</h3>
+        <div class="where"><span class="tag">Terminal</span></div>
+        <ol>
+          <li>Each command does one job. With the web app running, it goes through the app, so they never fight over the printer.</li>
+          <li><code>-p</code> takes an id or its start; <code>TH3_PCC_PRINTER</code> sets it once.</li>
+          <li>Exit 0 done, 1 the printer said no, 2 a usage problem.</li>
+        </ol>
+        <div class="code"><pre>export TH3_PCC_PRINTER=usb
+th3-pcc status &amp;&amp; th3-pcc print report.pdf || echo "refused: $?"</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html">Bash: exit status</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#from-the-terminal">In the README</a></li>
+        </ul></div>
+      </article>
+
+      <article class="uc" id="container" data-lcd="Container&#10;amd64 + arm64&#30;Health&#10;OK&#30;Ready&#10;port 8080" data-readme="Run in a container">
+        <h3>Run in a container</h3>
+        <div class="where"><span class="tag">Linux</span><span class="tag">amd64 · arm64</span></div>
+        <ol>
+          <li><code>--network host</code>, because mDNS multicast doesn't cross a bridge network.</li>
+          <li><code>--device</code> passes only the printer's USB node. Restart if it's replugged.</li>
+          <li>On a Mac, the container can't reach USB. Add a Wi-Fi printer by address.</li>
+        </ol>
+        <div class="code"><pre>podman exec th3-pcc th3-pcc add --host 192.168.1.50</pre></div>
+        <div class="src"><p>Based on</p><ul>
+          <li><a href="https://docs.podman.io/en/latest/markdown/podman-run.1.html">podman run</a></li>
+          <li><a href="https://hub.docker.com/r/th33raphat/th3-pcc">Docker Hub: th33raphat/th3-pcc</a></li>
+          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#run-in-a-container">In the README</a></li>
+        </ul></div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -218,284 +551,35 @@ cargo install --path . &amp;&amp; macos/build-app.sh</pre></div>
   </div>
 </section>
 
-<section class="group" id="setup" aria-labelledby="setup-h">
+<section class="band" id="printers" aria-labelledby="printers-h">
   <div class="wrap">
-    <header><svg class="fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M54.2 202.9C123.2 136.7 216.8 96 320 96s196.8 40.7 265.8 106.9c12.8 12.2 33 11.8 45.2-.9s11.8-33-.9-45.2C549.7 79.5 440.4 32 320 32S90.3 79.5 9.8 156.7C-2.9 169-3.3 189.2 8.9 202s32.5 13.2 45.2 .9zM320 256c56.8 0 108.6 21.1 148.2 56c13.3 11.7 33.5 10.4 45.2-2.8s10.4-33.5-2.8-45.2C459.8 219.2 393 192 320 192s-139.8 27.2-190.5 72c-13.3 11.7-14.5 31.9-2.8 45.2s31.9 14.5 45.2 2.8c39.5-34.9 91.3-56 148.2-56zm64 160a64 64 0 1 0 -128 0 64 64 0 1 0 128 0z"/></svg><h2 id="setup-h">Set up</h2></header>
-    <div class="cards">
-
-      <article class="uc" id="add" data-readme="Using it">
-        <h3>Add a printer</h3>
-        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
-        <ol>
-          <li>Add a printer → Brother → its series.</li>
-          <li>Pick it from the list: network and USB printers both show up.</li>
-          <li>It's saved as one small file. The admin password never is.</li>
-        </ol>
-        <div class="code"><pre>th3-pcc discover
-th3-pcc add brn001122334455
-th3-pcc add --host 192.168.1.50</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc6763">RFC 6763: DNS-SD</a></li>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc6762">RFC 6762: Multicast DNS</a></li>
-          <li><a href="https://developer.apple.com/bonjour/printing-specification/">Bonjour printing spec</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#using-it">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="usb" data-readme="Printers on USB">
-        <h3>Use a USB cable</h3>
-        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
-        <ol>
-          <li>Plug it in. It's listed as "on USB · cable to this computer".</li>
-          <li>Scan, print and status work as on the network. Settings need Wi-Fi.</li>
-          <li>Status comes from PJL: the screen text and the page counter.</li>
-        </ol>
-        <div class="code"><pre>th3-pcc status -p usb</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://libusb.info/">libusb</a></li>
-          <li><a href="https://www.usb.org/sites/default/files/usbprint11a021811.pdf">USB Printing Device Class 1.1</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#printers-on-usb">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="wifi" data-readme="Using it">
-        <h3>Change Wi-Fi or IP</h3>
-        <div class="where"><span class="tag">Page</span></div>
-        <ol>
-          <li>Unlock settings with the printer's admin password. It stays in memory only.</li>
-          <li>Change Wi-Fi or Network. A static IP updates the saved printer too.</li>
-          <li>After a Wi-Fi or DHCP change, Add a printer → Scan again.</li>
-        </ol>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcp1610w/uke/index.html">Brother network guide</a></li>
-          <li><a href="https://github.com/th3r-dev/printer-control-center/blob/main/docs/MANUAL.md">Setup with the printer's buttons</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#using-it">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="settings" data-readme="Every printer setting, without the printer's buttons">
-        <h3>Change any setting</h3>
-        <div class="where"><span class="tag">Page</span></div>
-        <ol>
-          <li>Open Settings. Every page of the printer's own menu is listed: 20 on a DCP-1610W.</li>
-          <li>Each form is built from that page, so new firmware settings just appear.</li>
-          <li>Settings that would lock the app out stay on.</li>
-        </ol>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcp1610w/uke/index.html">Brother: Web Based Management</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#every-printer-setting-without-the-printers-buttons">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="supplies" data-readme="Supplies">
-        <h3>Check toner</h3>
-        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
-        <ol>
-          <li>Open the printer. Status shows its screen and real percentages.</li>
-          <li>Page counter, pages scanned and jams come from Maintenance Information.</li>
-        </ol>
-        <div class="code"><pre>th3-pcc status</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcp1610w/uke/index.html">Brother network guide</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#supplies">In the README</a></li>
-        </ul></div>
-      </article>
-
-    </div>
+    <h2 id="printers-h">Which printers</h2>
+    <div class="scroll"><table class="support">
+      <thead><tr><td></td><th scope="col">Brother DCP-1610W<br><small>tested on macOS</small></th><th scope="col">Other Brother laser<br><small>DCP · HL · MFC</small></th><th scope="col">Other brands<br><small>HP · Canon · Epson…</small></th></tr></thead>
+      <tbody>
+          <tr><th scope="row">Print a file</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w"><a href="https://github.com/th3r-dev/printer-control-center/issues/4">Planned: IPP</a></span></span></td></tr>
+          <tr><th scope="row">Copy</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
+          <tr><th scope="row">Scan and read text</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
+          <tr><th scope="row">Settings pages</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
+          <tr><th scope="row">Status and toner</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
+          <tr><th scope="row">USB cable</th><td><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg><span class="w">Tested</span></span></td><td><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg><span class="w">Expected</span></span></td><td><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span class="w">Not yet</span></span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="legend" aria-hidden="true"><span class="st ok"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>Tested</span><span class="st exp"><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg>Expected</span><span class="st no"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg>Not yet</span></p>
+    <p class="muted small">Other Brother lasers use the same print format, scan protocol and web pages, but only the DCP-1610W has been tested. Other brands are found on the network and listed as not supported; printing to them over IPP is <a href="https://github.com/th3r-dev/printer-control-center/issues/4">planned</a>.</p>
   </div>
 </section>
 
-<section class="group" id="scan" aria-labelledby="scan-h">
+<section class="band" id="evidence" aria-labelledby="evidence-h">
   <div class="wrap">
-    <header><svg class="fa" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM112 256l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg><h2 id="scan-h">Scan</h2></header>
-    <div class="cards">
-
-      <article class="uc" id="scan-text" data-readme="Using it">
-        <h3>Scan to text</h3>
-        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
-        <ol>
-          <li>Put the page face down on the glass.</li>
-          <li>Scan. Thai and English are read at 300 dpi.</li>
-          <li>Copy the text, or keep the searchable PDF.</li>
-        </ol>
-        <div class="code"><pre>th3-pcc scan --lang tha+eng --format pdf</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html">Tesseract: image quality</a></li>
-          <li><a href="https://github.com/tesseract-ocr/tessdata_best">Tesseract models</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#using-it">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="batch" data-readme="Scanning many pages">
-        <h3>Scan many pages</h3>
-        <div class="where"><span class="tag">Page</span></div>
-        <ol>
-          <li>Start a batch. The app scans, waits while you swap the sheet, scans again.</li>
-          <li><kbd>Space</kbd> scan, <kbd>P</kbd> pause, <kbd>Esc</kbd> stop. The same sheet twice pauses the batch.</li>
-          <li>Finish saves in the background. Try again picks up after a restart.</li>
-        </ol>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://qpdf.readthedocs.io/en/stable/cli.html">qpdf: joining pages (Linux)</a></li>
-          <li><a href="https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html">Tesseract: command-line usage</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#scanning-many-pages">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="upright" data-readme="Pages the right way up">
-        <h3>Fix sideways pages</h3>
-        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
-        <ol>
-          <li>Leave Turn upright on. Each page is read at 0°, 90°, 180° and 270°.</li>
-          <li>The angle with the best word confidence wins and goes into every file.</li>
-        </ol>
-        <div class="code"><pre>th3-pcc copy --upright</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html">Tesseract: rotation and deskew</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#pages-the-right-way-up">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="output" data-readme="Output files and Save to">
-        <h3>Pick output files</h3>
-        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
-        <ol>
-          <li>Tick formats: PDF, XLSX, CSV, TSV, JPEG, PNG, HEIC, TIFF.</li>
-          <li>Save to a folder in your home folder, or paste a Google Drive folder link (Mac).</li>
-        </ol>
-        <div class="code"><pre>th3-pcc scan --format pdf,xlsx,csv</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html">Tesseract: TSV and PDF output</a></li>
-          <li><a href="https://support.google.com/drive/answer/10838124">Google Drive for desktop</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#output-files-and-save-to">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="busy" data-readme="When the scanner is busy">
-        <h3>Scanner busy</h3>
-        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
-        <ol>
-          <li>The app retries for 30 s, then says who has it: the printer's screen, this app's own job, or someone else.</li>
-          <li>While a job runs, Status shows it on a "Now:" line.</li>
-        </ol>
-        <div class="code"><pre>th3-pcc jobs</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcp1610w/uke/index.html">Brother: network scanning</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#when-the-scanner-is-busy">In the README</a></li>
-        </ul></div>
-      </article>
-
+    <h2 id="evidence-h">Evidence <span class="ver">v0.2.1</span></h2>
+    <div class="evgrid">
+      <div class="ev"><h3>Smoke test on both CPUs</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>amd64 and arm64, each on its own runner</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Runs as a normal user, not root</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Health check and <code>th3-pcc 0.2.1</code></span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>CUPS makes printer pages from Thai text</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Tesseract reads Thai and English</span></li></ul></div>
+      <div class="ev"><h3>Docker Hub, checked anonymously</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span><code>0.2.1</code>, <code>0.2</code>, <code>latest</code>: one index</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span><code>linux/amd64</code> and <code>linux/arm64</code></span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Pulled and run on both: <code>th3-pcc 0.2.1</code></span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Built from commit <code>91796e9</code></span></li></ul></div>
+      <div class="ev"><h3>This page</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Served by GitHub Pages: 200</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>Byte for byte the file at tag <code>v0.2.1</code></span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg><span>All 16 use cases, 20 sources answer 200</span></li></ul></div>
+      <div class="ev gap"><h3>Not covered yet</h3><ul><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>A real printer driven from Linux</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>Brother models other than the DCP-1610W</span></li><li><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg><span>Printers from other brands (<a href="https://github.com/th3r-dev/printer-control-center/issues/4">#4</a>)</span></li></ul></div>
     </div>
-  </div>
-</section>
-
-<section class="group" id="print" aria-labelledby="print-h">
-  <div class="wrap">
-    <header><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M128 0C92.7 0 64 28.7 64 64l0 96 64 0 0-96 226.7 0L384 93.3l0 66.7 64 0 0-66.7c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0L128 0zM384 352l0 32 0 64-256 0 0-64 0-16 0-16 256 0zm64 32l32 0c17.7 0 32-14.3 32-32l0-96c0-35.3-28.7-64-64-64L64 192c-35.3 0-64 28.7-64 64l0 96c0 17.7 14.3 32 32 32l32 0 0 64c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-64zM432 248a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg><h2 id="print-h">Print and copy</h2></header>
-    <div class="cards">
-
-      <article class="uc" id="print-file" data-readme="Printing, without a driver">
-        <h3>Print a file</h3>
-        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
-        <ol>
-          <li>Drop a PDF, JPEG, PNG, TIFF, HEIC or text file on the Print tab.</li>
-          <li>CUPS turns it into 600 dpi pages, encoded in Brother's own format.</li>
-          <li>If the printer shows an error, such as no paper, the job is refused first.</li>
-        </ol>
-        <div class="code"><pre>th3-pcc print handover.pdf -c 2 --pages 1-3</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://www.cups.org/doc/man-cupsfilter.html">CUPS: cupsfilter(8)</a></li>
-          <li><a href="https://man7.org/linux/man-pages/man7/filter.7.html">CUPS: filter(7)</a></li>
-          <li><a href="https://github.com/pdewacht/brlaser">brlaser: Brother laser driver</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#printing-without-a-driver">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="copy" data-readme="Scan and print (copy)">
-        <h3>Copy a page</h3>
-        <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
-        <ol>
-          <li>Put the page on the glass, press Scan and print.</li>
-          <li>Pick 1–99 copies, paper, Standard (300) or Fine (600 dpi), toner save.</li>
-          <li>The scan carries its real DPI, so the copy comes out the real size.</li>
-        </ol>
-        <div class="code"><pre>th3-pcc copy -c 3 --dpi 600 --toner-save</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://www.w3.org/TR/png-3/#11pHYs">PNG pHYs chunk</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#scan-and-print-copy">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="pattern" data-readme="Using it">
-        <h3>Print a watermark</h3>
-        <div class="where"><span class="tag">Page</span></div>
-        <ol>
-          <li>Under Print, type the words, for example <em>ตัวอย่าง DRAFT</em>.</li>
-          <li>Pick Diagonal, Rows, Large or Dense, and Light or Dark.</li>
-          <li>Print. The page is drawn in your browser, so the words aren't saved.</li>
-        </ol>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillText">MDN: Canvas fillText()</a></li>
-          <li><a href="https://www.w3.org/TR/png-3/#11pHYs">PNG: 300 dpi in pHYs</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#using-it">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="cable-first" data-readme="Wi-Fi and USB together">
-        <h3>Prefer the cable</h3>
-        <div class="where"><span class="tag">Automatic</span></div>
-        <ol>
-          <li>Plug in the network printer by USB as well. It's matched by serial number.</li>
-          <li>Scans, copies and prints take the cable. Status and settings stay on Wi-Fi.</li>
-          <li>A 300 dpi page is about 8 MB that stays off 2.4 GHz, which Bluetooth shares.</li>
-        </ol>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://support.apple.com/en-us/102319">Apple: wireless interference</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#wi-fi-and-usb-together">In the README</a></li>
-        </ul></div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section class="group" id="run" aria-labelledby="run-h">
-  <div class="wrap">
-    <header><svg class="fa" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M9.4 86.6C-3.1 74.1-3.1 53.9 9.4 41.4s32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L178.7 256 9.4 86.6zM256 416l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg><h2 id="run-h">Run it your way</h2></header>
-    <div class="cards">
-
-      <article class="uc" id="cli" data-readme="From the terminal">
-        <h3>Use the terminal</h3>
-        <div class="where"><span class="tag">Terminal</span></div>
-        <ol>
-          <li>Each command does one job. With the web app running, it goes through the app, so they never fight over the printer.</li>
-          <li><code>-p</code> takes an id or its start; <code>TH3_PCC_PRINTER</code> sets it once.</li>
-          <li>Exit 0 done, 1 the printer said no, 2 a usage problem.</li>
-        </ol>
-        <div class="code"><pre>export TH3_PCC_PRINTER=usb
-th3-pcc status &amp;&amp; th3-pcc print report.pdf || echo "refused: $?"</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html">Bash: exit status</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#from-the-terminal">In the README</a></li>
-        </ul></div>
-      </article>
-
-      <article class="uc" id="container" data-readme="Run in a container">
-        <h3>Run in a container</h3>
-        <div class="where"><span class="tag">Linux</span><span class="tag">amd64 · arm64</span></div>
-        <ol>
-          <li><code>--network host</code>, because mDNS multicast doesn't cross a bridge network.</li>
-          <li><code>--device</code> passes only the printer's USB node. Restart if it's replugged.</li>
-          <li>On a Mac, the container can't reach USB. Add a Wi-Fi printer by address.</li>
-        </ol>
-        <div class="code"><pre>podman exec th3-pcc th3-pcc add --host 192.168.1.50</pre></div>
-        <div class="src"><p>Based on</p><ul>
-          <li><a href="https://docs.podman.io/en/latest/markdown/podman-run.1.html">podman run</a></li>
-          <li><a href="https://hub.docker.com/r/th33raphat/th3-pcc">Docker Hub: th33raphat/th3-pcc</a></li>
-          <li class="readme"><a href="https://github.com/th3r-dev/printer-control-center#run-in-a-container">In the README</a></li>
-        </ul></div>
-      </article>
-
-    </div>
+    <p class="evfoot"><a href="https://github.com/th3r-dev/printer-control-center/releases/tag/v0.2.1">Release notes and full log</a> · <a href="https://github.com/th3r-dev/printer-control-center/actions/workflows/release.yml">Release runs</a></p>
   </div>
 </section>
 </main>
@@ -532,7 +616,52 @@ g.querySelectorAll('article.uc').forEach(function(a){var t=a.querySelector('h3')
 function show(gid,aid){[].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.g===gid);});list.innerHTML='';var first=null;all.forEach(function(a){var on=a.dataset.g===gid;if(on&&!first)first=a.id;});aid=aid||first;
 all.forEach(function(a){a.classList.toggle('ex-hidden',a.id!==aid);if(a.dataset.g!==gid)return;var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.textContent=a.querySelector('h3').textContent;if(a.id===aid)b.setAttribute('aria-current','true');b.onclick=function(){show(gid,a.id);history.replaceState(null,'','#'+a.id);};li.appendChild(b);list.appendChild(li);});}
 tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.g);});
-main.appendChild(ex);function route(){var h=location.hash.slice(1);var hit=all.filter(function(a){return a.id===h;})[0];var grp=groups.filter(function(g){return g.id===h;})[0];if(hit)show(hit.dataset.g,hit.id);else if(grp)show(grp.id);else if(!list.children.length)show(all[0].dataset.g);if(hit||grp)ex.scrollIntoView();}window.addEventListener('hashchange',route);route();})();
+main.insertBefore(ex, document.getElementById('install'));function route(){var h=location.hash.slice(1);var hit=all.filter(function(a){return a.id===h;})[0];var grp=groups.filter(function(g){return g.id===h;})[0];if(hit)show(hit.dataset.g,hit.id);else if(grp)show(grp.id);else if(!list.children.length)show(all[0].dataset.g);if(hit||grp)ex.scrollIntoView();}window.addEventListener('hashchange',route);route();})();
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var SEP = String.fromCharCode(30);
+  function framesOf(el){ return (el.getAttribute('data-lcd') || '').split(SEP).filter(Boolean); }
+  function player(pre, frames, ol, btn){
+    var i = 0, t = null, typing = null, on = false;
+    var steps = ol ? [].slice.call(ol.children) : [];
+    function paint(k, instant){
+      var text = frames[k]; clearInterval(typing);
+      steps.forEach(function(li, n){ li.classList.toggle('now', n === Math.min(k, steps.length - 1)); });
+      if (instant || reduce.matches){ pre.textContent = text; pre.classList.remove('caret'); return; }
+      var n = 0; pre.classList.add('caret');
+      typing = setInterval(function(){ n += 2; pre.textContent = text.slice(0, n); if (n >= text.length){ clearInterval(typing); pre.classList.remove('caret'); } }, 30);
+    }
+    function tick(){ i = (i + 1) % frames.length; paint(i); }
+    function play(){ if (on || reduce.matches) return; on = true; if (ol) ol.classList.add('playing'); t = setInterval(tick, 2600); setBtn(); }
+    function stop(){ on = false; clearInterval(t); if (ol) ol.classList.remove('playing'); setBtn(); }
+    function setBtn(){ if (!btn) return; btn.innerHTML = on ? PAUSE : PLAY; btn.setAttribute('aria-label', on ? 'Pause the walkthrough' : 'Play the walkthrough'); }
+    if (btn) btn.addEventListener('click', function(){ on ? stop() : play(); });
+    if (btn) { if (reduce.matches) btn.hidden = true; else setBtn(); }
+    return { start: function(){ i = 0; paint(0, true); if (reduce.matches){ paint(frames.length - 1, true); } else { play(); } }, stop: stop };
+  }
+  var PAUSE = '<svg class="fa" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112L0 400c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48L48 64zm192 0c-26.5 0-48 21.5-48 48l0 288c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48l-32 0z"/></svg>', PLAY = '<svg class="fa" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg>';
+  var hero = document.querySelector('.hero pre[data-lcd]');
+  if (hero) player(hero, framesOf(hero), null, null).start();
+  var players = {};
+  document.querySelectorAll('article.uc[data-lcd]').forEach(function(a){
+    var screen = a.querySelector('.screen'); if (!screen) return;
+    var pre = screen.querySelector('pre');
+    pre.setAttribute('aria-hidden', 'true');
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lcdbtn';
+    screen.appendChild(btn);
+    players[a.id] = player(pre, framesOf(a), a.querySelector('ol'), btn);
+  });
+  var current = null;
+  function sync(){
+    var vis = [].filter.call(document.querySelectorAll('article.uc[data-lcd]'), function(a){ return !a.classList.contains('ex-hidden'); })[0];
+    if (!vis || vis === current) return;
+    if (current && players[current.id]) players[current.id].stop();
+    current = vis; if (players[vis.id]) players[vis.id].start();
+  }
+  new MutationObserver(sync).observe(document.querySelector('.detail') || document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
 </script>
 </body>
 </html>

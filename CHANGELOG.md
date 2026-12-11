@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Site: each use case plays as a short LCD walkthrough, with its step highlighted, a Pause button, and reduced motion respected.
+- Site: "Which printers" table (tested, expected, not yet) and the 0.2.1 release evidence, including what isn't covered yet.
+
 ## [0.2.1]
 
 - **Image for amd64 and arm64.** `docker.io/th33raphat/th3-pcc` is now one tag for both. A `v*` tag builds each platform on its own native GitHub runner, smoke-tests it, and only then publishes `X.Y.Z`, `X.Y` and `latest`.
