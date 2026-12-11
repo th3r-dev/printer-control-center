@@ -23,6 +23,7 @@ mod jobs;
 mod print;
 mod printer;
 mod scan;
+mod wifi;
 mod settings;
 mod store;
 #[cfg(test)]
@@ -35,6 +36,7 @@ use jobs::*;
 use print::*;
 use printer::*;
 use scan::*;
+use wifi::join_over_usb;
 use settings::*;
 use store::*;
 

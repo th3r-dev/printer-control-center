@@ -320,6 +320,7 @@ dependencies = [
  "brother-netscan",
  "brother-print",
  "clap",
+ "rusb",
  "rust_xlsxwriter",
  "serde_json",
  "tiny_http",

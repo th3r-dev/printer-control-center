@@ -29,6 +29,19 @@ pub(crate) fn route(app: &std::sync::Mutex<App>, method: &str, url: &str, body: 
             app.lock().unwrap_or_else(|e| e.into_inner()).last_scan = found.clone();
             (200, json!({ "printers": found }))
         }
+        ("POST", ["api", "wifi-usb"]) => {
+            let ssid = req["ssid"].as_str().unwrap_or("").trim();
+            let key = req["password"].as_str().unwrap_or("");
+            if ssid.is_empty() {
+                return (422, json!({ "errors": { "ssid": "Enter the Wi-Fi network name." } }));
+            }
+            match join_over_usb(ssid, key, std::time::Duration::from_secs(60)) {
+                Ok(Some(ip)) => (200, json!({ "joined": true, "ip": ip.to_string(), "ssid": ssid })),
+                Ok(None) => (200, json!({ "joined": false, "ssid": ssid,
+                    "error": "Settings applied, but the printer got no address. Check the network is on, in range, and 2.4 GHz (this printer has no 5 GHz)." })),
+                Err(msg) => (502, json!({ "joined": false, "error": msg })),
+            }
+        }
         ("POST", ["api", "printers"]) => {
             let id = req["id"].as_str().unwrap_or("");
             let last_scan = app.lock().unwrap_or_else(|e| e.into_inner()).last_scan.clone();

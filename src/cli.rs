@@ -39,6 +39,13 @@ enum Cmd {
     },
     /// Forget a saved printer (the printer itself isn't touched).
     Remove { printer: Option<String> },
+    /// Connect a USB-connected printer to Wi-Fi (2.4 GHz WPA/WPA2).
+    Wifi {
+        /// Wi-Fi network name (SSID).
+        ssid: String,
+        /// Wi-Fi password.
+        password: String,
+    },
     /// What the printer's screen says, and its toner.
     Status,
     /// Print a PDF, JPEG, PNG, TIFF, HEIC or text file.
@@ -180,6 +187,13 @@ fn summary(cmd: &Cmd, v: &Value, via_server: bool) -> String {
         Cmd::Discover => printer_lines(v, true),
         Cmd::Add { .. } => format!("Saved {} as {}", v["printer"]["name"].as_str().unwrap_or("the printer"), v["printer"]["id"].as_str().unwrap_or("?")),
         Cmd::Remove { .. } => "Removed.".into(),
+        Cmd::Wifi { .. } => {
+            if v["joined"].as_bool() == Some(true) {
+                format!("Connected to {} at {}", v["ssid"].as_str().unwrap_or("?"), v["ip"].as_str().unwrap_or("?"))
+            } else {
+                v["error"].as_str().unwrap_or("Couldn't connect.").to_string()
+            }
+        }
         Cmd::Status => screen_lines(v),
         Cmd::Print { .. } | Cmd::Copy { .. } => format!(
             "Sent to the printer: {} × {}, {}",
@@ -267,6 +281,7 @@ fn request(want: &Option<String>, cmd: &Cmd, port: u16) -> Result<((u16, Value),
             let id = resolve_with(&ctx, named.as_deref().or(want.as_deref()))?;
             ctx.call("DELETE", &format!("/api/printers/{id}"), b"")
         }
+        Cmd::Wifi { ssid, password } => ctx.call("POST", "/api/wifi-usb", &body(json!({ "ssid": ssid, "password": password }))),
         Cmd::Status => ctx.call("GET", &format!("/api/printers/{}/status", printer()?), b""),
         Cmd::Jobs => ctx.call("GET", &format!("/api/printers/{}/jobs", printer()?), b""),
         Cmd::Print { file: path, copies, pages, paper, toner_save } => {

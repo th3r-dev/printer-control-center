@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Join Wi-Fi over USB.** `th3-pcc wifi "<network>" "<password>"` (and `POST /api/wifi-usb`) connects a USB-connected printer to a 2.4 GHz WPA/WPA2 network, without the printer's panel or Brother's installer. It writes the network name and key as Brother `OBJBRNET` objects over the USB printer interface, switches the interface to DHCP, restarts the radio, and waits for a lease. Verified on a DCP-1610W moving from a link-local address to a real DHCP lease.
+- **Find a saved printer at its new address.** A saved network printer whose stored address stops answering is looked up again by its mDNS name and re-saved, so it keeps working after DHCP or a network change moves it.
 - Site: each use case plays as a short LCD walkthrough, with its step highlighted, a Pause button, and reduced motion respected.
 - Site: "Which printers" table (tested, expected, not yet) and the 0.2.1 release evidence, including what isn't covered yet.
 
