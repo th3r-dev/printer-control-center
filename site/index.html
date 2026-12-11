@@ -51,13 +51,7 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .top nav ul { list-style: none; display: flex; gap: var(--s5); margin: 0; padding: 0; }
 .top nav a { border-bottom: 2px solid transparent; }
 .top nav a:hover { border-bottom-color: var(--accent); }
-@media (max-width: 719px) {
-  .top { position: sticky; top: 0; z-index: 5; }
-  .top .wrap { flex-direction: column; align-items: stretch; gap: 0; }
-  .top nav { overflow-x: auto; margin: 0 calc(-1 * var(--s4)); padding: 0 var(--s4); }
-  .top nav ul { gap: var(--s4); white-space: nowrap; }
-  html { scroll-padding-top: 110px; }
-}
+@media (max-width: 719px) { html { scroll-padding-top: 72px; } .top { position: sticky; top: 0; z-index: 5; } .top nav ul { gap: var(--s3); white-space: nowrap; } .app { font-size: 0.875rem; white-space: nowrap; } .app svg { width: 24px; height: 24px; } .top nav li:last-child { display: none; } }
 
 .hero { padding: var(--s7) 0 var(--s6); }
 .hero .wrap { display: grid; gap: var(--s6); align-items: center; }
@@ -83,8 +77,9 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .step-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-right: var(--s2); font-size: 0.875rem; }
 
 .code { position: relative; margin: var(--s2) 0 var(--s3); }
-.code pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s3); padding-right: 76px; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.8125rem/1.6 var(--mono); }
-.copy { position: absolute; top: var(--s2); right: var(--s2); min-height: 32px; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: 600 0.75rem var(--sans); cursor: pointer; }
+.code { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--code-bg); overflow: hidden; }
+.code pre { margin: 0; padding: var(--s3); border-top: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; font: 0.8125rem/1.6 var(--mono); }
+.copy { order: -1; align-self: flex-end; margin: var(--s1); min-height: 32px; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: 600 0.75rem var(--sans); cursor: pointer; }
 .copy:hover { border-color: var(--accent); }
 
 .jump { padding: var(--s6) 0 var(--s4); }
@@ -102,7 +97,7 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .uc ol { margin: 0 0 var(--s3); padding-left: 1.25em; }
 .uc li { margin-bottom: var(--s1); }
 .where { display: flex; gap: var(--s2); margin-bottom: var(--s3); }
-.tag { font-size: 0.75rem; font-weight: 600; padding: 2px var(--s2); border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.tag { font-size: 0.8125rem; font-weight: 600; padding: 2px var(--s2); border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 .src { margin-top: auto; padding-top: var(--s3); border-top: 1px solid var(--line); font-size: 0.875rem; }
 .src p { margin: 0 0 var(--s1); color: var(--muted); font-weight: 600; }
 .src ul { list-style: none; margin: 0; padding: 0; }
@@ -111,6 +106,56 @@ code { font-family: var(--mono); font-size: 0.875em; }
 
 footer { padding: var(--s6) 0 var(--s7); color: var(--muted); font-size: 0.875rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: space-between; border-top: 1px solid var(--line); padding-top: var(--s5); }
+
+.fa { width: 1em; height: 1em; fill: currentColor; flex: none; }
+.group header .fa { width: 28px; height: 28px; color: var(--accent); }
+
+.explorer { padding: var(--s6) 0 var(--s7); }
+.tabs { display: flex; gap: var(--s2); flex-wrap: wrap; margin: var(--s4) 0 var(--s5); }
+.tabs button { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: 600 0.9375rem var(--sans); cursor: pointer; }
+.tabs button .fa { color: var(--accent); }
+.tabs button[aria-selected=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.tabs button[aria-selected=true] .fa { color: var(--on-accent); }
+.pane { display: grid; gap: var(--s5); }
+@media (min-width: 880px) { .pane { grid-template-columns: 300px 1fr; } }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); align-content: start; }
+.list button { width: 100%; text-align: left; min-height: 48px; padding: var(--s2) var(--s3); border: 0; border-left: 3px solid transparent; background: none; color: var(--ink); font: 500 1rem/1.35 var(--sans); cursor: pointer; border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.list button:hover { background: var(--surface); }
+.list button[aria-current=true] { border-left-color: var(--accent); background: var(--surface); font-weight: 700; }
+.group { padding: 0; } .group > .wrap { padding: 0; max-width: none; } .group header { display: none !important; }
+.cards { display: block; }
+.uc { padding: 0; overflow: hidden; }
+.uc .screen { background: var(--bezel); padding: var(--s3); }
+.uc .screen pre { margin: 0; background: var(--lcd); color: var(--lcd-ink); border-radius: var(--r-sm); font: 600 1.125rem/1.35 var(--mono); padding: var(--s2) var(--s3); white-space: pre-wrap; }
+.uc .inner { padding: var(--s5); display: grid; gap: var(--s3); }
+.uc h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.uc ol { font-size: 1.0625rem; }
+.uc .src { margin-top: var(--s2); }
+.ex-hidden { display: none !important; }
+
+.uc .src p { display: none; }
+.uc .src ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
+.uc .src li, .uc .src li.readme { margin: 0; }
+.tabs { margin-bottom: var(--s4); }
+@media (max-width: 639px) {
+  .list { display: flex; overflow-x: auto; gap: var(--s2); padding-bottom: var(--s2); margin: 0 calc(-1 * var(--s4)); padding-inline: var(--s4); }
+  .list li { flex: none; margin: 0; }
+  .list button { white-space: nowrap; border-left: 0; border: 1px solid var(--line); border-radius: 999px; min-height: 40px; background: var(--surface); }
+  .list button[aria-current=true] { border-color: var(--accent); color: var(--accent); }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--s4)); padding-inline: var(--s4); }
+  .tabs button { flex: none; }
+}
+.hero .wrap { align-items: start; }
+@media (max-width: 879px) { .hero { padding-top: var(--s5); } .device { order: -1; justify-self: start; } .device .lcd pre { font-size: 1.125rem; } }
+@media (max-width: 639px) {
+  .copy { min-height: 44px; padding: 0 var(--s4); }
+  .tabs { display: grid !important; grid-template-columns: 1fr 1fr; overflow: visible !important; margin-inline: 0 !important; padding-inline: 0 !important; }
+  .list { flex-wrap: wrap; overflow: visible !important; margin: 0 !important; padding-inline: 0 !important; }
+  .list button { white-space: normal !important; }
+}
+.device { margin-top: var(--s2); }
+.btn.primary { min-height: 48px; }
+.textlink { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s3); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -121,10 +166,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: 
     <nav aria-label="Sections">
       <ul>
         <li><a href="#install">Install</a></li>
-        <li><a href="#setup">Set up</a></li>
-        <li><a href="#scan">Scan</a></li>
-        <li><a href="#print">Print</a></li>
-        <li><a href="#run">Run it</a></li>
+        <li><a href="#setup">Use cases</a></li>
         <li><a href="https://github.com/th3r-dev/printer-control-center">GitHub</a></li>
       </ul>
     </nav>
@@ -139,7 +181,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: 
       <p class="lead">Scan, copy, print and change settings from your phone or the terminal. No driver.</p>
       <div class="actions">
         <a class="btn primary" href="#install">Install</a>
-        <a class="btn ghost" href="#setup">See what it does</a>
+        <a class="textlink" href="#setup">See what it does</a>
       </div>
     </div>
     <div class="device" aria-hidden="true">
@@ -176,25 +218,13 @@ cargo install --path . &amp;&amp; macos/build-app.sh</pre></div>
   </div>
 </section>
 
-<nav class="jump" aria-label="Use cases">
-  <div class="wrap">
-    <h2>What do you want to do?</h2>
-    <ul>
-      <li><a href="#setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><span>Set up</span></a></li>
-      <li><a href="#scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M4 12h16"/></svg><span>Scan</span></a></li>
-      <li><a href="#print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span>Print and copy</span></a></li>
-      <li><a href="#run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 4 4-4 4M12 17h7"/></svg><span>Run it your way</span></a></li>
-    </ul>
-  </div>
-</nav>
-
 <section class="group" id="setup" aria-labelledby="setup-h">
   <div class="wrap">
-    <header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><h2 id="setup-h">Set up</h2></header>
+    <header><svg class="fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M54.2 202.9C123.2 136.7 216.8 96 320 96s196.8 40.7 265.8 106.9c12.8 12.2 33 11.8 45.2-.9s11.8-33-.9-45.2C549.7 79.5 440.4 32 320 32S90.3 79.5 9.8 156.7C-2.9 169-3.3 189.2 8.9 202s32.5 13.2 45.2 .9zM320 256c56.8 0 108.6 21.1 148.2 56c13.3 11.7 33.5 10.4 45.2-2.8s10.4-33.5-2.8-45.2C459.8 219.2 393 192 320 192s-139.8 27.2-190.5 72c-13.3 11.7-14.5 31.9-2.8 45.2s31.9 14.5 45.2 2.8c39.5-34.9 91.3-56 148.2-56zm64 160a64 64 0 1 0 -128 0 64 64 0 1 0 128 0z"/></svg><h2 id="setup-h">Set up</h2></header>
     <div class="cards">
 
       <article class="uc" id="add" data-readme="Using it">
-        <h3>Find the printer and add it</h3>
+        <h3>Add a printer</h3>
         <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
         <ol>
           <li>Add a printer → Brother → its series.</li>
@@ -202,7 +232,8 @@ cargo install --path . &amp;&amp; macos/build-app.sh</pre></div>
           <li>It's saved as one small file. The admin password never is.</li>
         </ol>
         <div class="code"><pre>th3-pcc discover
-th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
+th3-pcc add brn001122334455
+th3-pcc add --host 192.168.1.50</pre></div>
         <div class="src"><p>Based on</p><ul>
           <li><a href="https://www.rfc-editor.org/rfc/rfc6763">RFC 6763: DNS-SD</a></li>
           <li><a href="https://www.rfc-editor.org/rfc/rfc6762">RFC 6762: Multicast DNS</a></li>
@@ -212,7 +243,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="usb" data-readme="Printers on USB">
-        <h3>Use a printer on a USB cable</h3>
+        <h3>Use a USB cable</h3>
         <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
         <ol>
           <li>Plug it in. It's listed as "on USB · cable to this computer".</li>
@@ -228,7 +259,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="wifi" data-readme="Using it">
-        <h3>Move the printer to new Wi-Fi or a fixed IP</h3>
+        <h3>Change Wi-Fi or IP</h3>
         <div class="where"><span class="tag">Page</span></div>
         <ol>
           <li>Unlock settings with the printer's admin password. It stays in memory only.</li>
@@ -243,7 +274,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="settings" data-readme="Every printer setting, without the printer's buttons">
-        <h3>Change any setting without the printer's buttons</h3>
+        <h3>Change any setting</h3>
         <div class="where"><span class="tag">Page</span></div>
         <ol>
           <li>Open Settings. Every page of the printer's own menu is listed: 20 on a DCP-1610W.</li>
@@ -257,7 +288,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="supplies" data-readme="Supplies">
-        <h3>Check toner, drum and page count</h3>
+        <h3>Check toner</h3>
         <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
         <ol>
           <li>Open the printer. Status shows its screen and real percentages.</li>
@@ -276,11 +307,11 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
 
 <section class="group" id="scan" aria-labelledby="scan-h">
   <div class="wrap">
-    <header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M4 12h16"/></svg><h2 id="scan-h">Scan</h2></header>
+    <header><svg class="fa" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM112 256l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg><h2 id="scan-h">Scan</h2></header>
     <div class="cards">
 
       <article class="uc" id="scan-text" data-readme="Using it">
-        <h3>Turn a paper page into text you can copy</h3>
+        <h3>Scan to text</h3>
         <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
         <ol>
           <li>Put the page face down on the glass.</li>
@@ -296,7 +327,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="batch" data-readme="Scanning many pages">
-        <h3>Scan a stack of pages into one PDF</h3>
+        <h3>Scan many pages</h3>
         <div class="where"><span class="tag">Page</span></div>
         <ol>
           <li>Start a batch. The app scans, waits while you swap the sheet, scans again.</li>
@@ -311,7 +342,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="upright" data-readme="Pages the right way up">
-        <h3>Fix pages put on the glass sideways</h3>
+        <h3>Fix sideways pages</h3>
         <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
         <ol>
           <li>Leave Turn upright on. Each page is read at 0°, 90°, 180° and 270°.</li>
@@ -325,7 +356,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="output" data-readme="Output files and Save to">
-        <h3>Get Excel, CSV or images, saved where you want</h3>
+        <h3>Pick output files</h3>
         <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
         <ol>
           <li>Tick formats: PDF, XLSX, CSV, TSV, JPEG, PNG, HEIC, TIFF.</li>
@@ -340,7 +371,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="busy" data-readme="When the scanner is busy">
-        <h3>Find out why the scanner says busy</h3>
+        <h3>Scanner busy</h3>
         <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
         <ol>
           <li>The app retries for 30 s, then says who has it: the printer's screen, this app's own job, or someone else.</li>
@@ -359,11 +390,11 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
 
 <section class="group" id="print" aria-labelledby="print-h">
   <div class="wrap">
-    <header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><h2 id="print-h">Print and copy</h2></header>
+    <header><svg class="fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M128 0C92.7 0 64 28.7 64 64l0 96 64 0 0-96 226.7 0L384 93.3l0 66.7 64 0 0-66.7c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0L128 0zM384 352l0 32 0 64-256 0 0-64 0-16 0-16 256 0zm64 32l32 0c17.7 0 32-14.3 32-32l0-96c0-35.3-28.7-64-64-64L64 192c-35.3 0-64 28.7-64 64l0 96c0 17.7 14.3 32 32 32l32 0 0 64c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-64zM432 248a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg><h2 id="print-h">Print and copy</h2></header>
     <div class="cards">
 
       <article class="uc" id="print-file" data-readme="Printing, without a driver">
-        <h3>Print a PDF or photo with no driver installed</h3>
+        <h3>Print a file</h3>
         <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
         <ol>
           <li>Drop a PDF, JPEG, PNG, TIFF, HEIC or text file on the Print tab.</li>
@@ -380,7 +411,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="copy" data-readme="Scan and print (copy)">
-        <h3>Copy a page, with more options than the Copy button</h3>
+        <h3>Copy a page</h3>
         <div class="where"><span class="tag">Page</span><span class="tag">Terminal</span></div>
         <ol>
           <li>Put the page on the glass, press Scan and print.</li>
@@ -395,7 +426,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="pattern" data-readme="Using it">
-        <h3>Print a watermark pattern across a whole page</h3>
+        <h3>Print a watermark</h3>
         <div class="where"><span class="tag">Page</span></div>
         <ol>
           <li>Under Print, type the words, for example <em>ตัวอย่าง DRAFT</em>.</li>
@@ -410,7 +441,7 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
       </article>
 
       <article class="uc" id="cable-first" data-readme="Wi-Fi and USB together">
-        <h3>Keep big scans off Wi-Fi when a cable is plugged in</h3>
+        <h3>Prefer the cable</h3>
         <div class="where"><span class="tag">Automatic</span></div>
         <ol>
           <li>Plug in the network printer by USB as well. It's matched by serial number.</li>
@@ -429,11 +460,11 @@ th3-pcc add brn001122334455      # or: add --host 192.168.1.50</pre></div>
 
 <section class="group" id="run" aria-labelledby="run-h">
   <div class="wrap">
-    <header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 4 4-4 4M12 17h7"/></svg><h2 id="run-h">Run it your way</h2></header>
+    <header><svg class="fa" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M9.4 86.6C-3.1 74.1-3.1 53.9 9.4 41.4s32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L178.7 256 9.4 86.6zM256 416l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg><h2 id="run-h">Run it your way</h2></header>
     <div class="cards">
 
       <article class="uc" id="cli" data-readme="From the terminal">
-        <h3>Do it from the terminal or a script</h3>
+        <h3>Use the terminal</h3>
         <div class="where"><span class="tag">Terminal</span></div>
         <ol>
           <li>Each command does one job. With the web app running, it goes through the app, so they never fight over the printer.</li>
@@ -449,7 +480,7 @@ th3-pcc status &amp;&amp; th3-pcc print report.pdf || echo "refused: $?"</pre></
       </article>
 
       <article class="uc" id="container" data-readme="Run in a container">
-        <h3>Run it in a container next to the printer</h3>
+        <h3>Run in a container</h3>
         <div class="where"><span class="tag">Linux</span><span class="tag">amd64 · arm64</span></div>
         <ol>
           <li><code>--network host</code>, because mDNS multicast doesn't cross a bridge network.</li>
@@ -491,6 +522,17 @@ document.querySelectorAll('.code').forEach(function (box) {
   });
   box.appendChild(b);
 });
+
+(function(){var main=document.getElementById('main');var groups=[].slice.call(document.querySelectorAll('section.group'));if(!groups.length)return;
+var ex=document.createElement('section');ex.className='explorer';ex.setAttribute('aria-labelledby','ex-h');
+ex.innerHTML='<div class="wrap"><h2 id="ex-h">What do you want to do?</h2><div class="tabs" role="tablist"></div><div class="pane"><ul class="list"></ul><div class="detail"></div></div></div>';
+var tabs=ex.querySelector('.tabs'),list=ex.querySelector('.list'),detail=ex.querySelector('.detail');var all=[];
+groups.forEach(function(g){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML=g.querySelector('header .fa').outerHTML+g.querySelector('h2').textContent;b.dataset.g=g.id;tabs.appendChild(b);
+g.querySelectorAll('article.uc').forEach(function(a){var t=a.querySelector('h3').textContent;var s=document.createElement('div');s.className='screen';s.innerHTML='<pre></pre>';s.firstChild.textContent=t;var inner=document.createElement('div');inner.className='inner';while(a.firstChild)inner.appendChild(a.firstChild);a.appendChild(s);a.appendChild(inner);a.dataset.g=g.id;all.push(a);detail.appendChild(a);});g.remove();});
+function show(gid,aid){[].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.g===gid);});list.innerHTML='';var first=null;all.forEach(function(a){var on=a.dataset.g===gid;if(on&&!first)first=a.id;});aid=aid||first;
+all.forEach(function(a){a.classList.toggle('ex-hidden',a.id!==aid);if(a.dataset.g!==gid)return;var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.textContent=a.querySelector('h3').textContent;if(a.id===aid)b.setAttribute('aria-current','true');b.onclick=function(){show(gid,a.id);history.replaceState(null,'','#'+a.id);};li.appendChild(b);list.appendChild(li);});}
+tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.g);});
+main.appendChild(ex);function route(){var h=location.hash.slice(1);var hit=all.filter(function(a){return a.id===h;})[0];var grp=groups.filter(function(g){return g.id===h;})[0];if(hit)show(hit.dataset.g,hit.id);else if(grp)show(grp.id);else if(!list.children.length)show(all[0].dataset.g);if(hit||grp)ex.scrollIntoView();}window.addEventListener('hashchange',route);route();})();
 </script>
 </body>
 </html>
