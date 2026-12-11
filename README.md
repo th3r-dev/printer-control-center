@@ -9,6 +9,8 @@ A small local web app for finding and setting up Brother printers (built on a DC
 
 It shows the printer's status and toner level, changes which Wi-Fi network the printer joins, sets its IP address (Auto, DHCP or Static), and turns a scanned page into text and a searchable PDF (Thai and English). It works by filling in the printer's own web forms, so it can do what that page can do and nothing more.
 
+**[Use cases](https://th3r-dev.github.io/printer-control-center/)**: every feature as a job, with its command and the docs behind it. **Image:** `docker.io/th33raphat/th3-pcc` (amd64 and arm64).
+
 ## Install on a Mac
 
 ```sh
@@ -45,7 +47,8 @@ cargo test
 The image is Linux (Debian), so it uses ImageMagick, `pdftoppm` and `qpdf` where a Mac uses `sips` and Automator. Its CUPS raster filters stand in for the ones built into macOS.
 
 ```sh
-podman build --format docker -t th3-pcc .     # docker format keeps the HEALTHCHECK
+podman pull docker.io/th33raphat/th3-pcc:0.2.1   # amd64 or arm64, picked for this machine
+podman build --format docker -t th3-pcc .        # or build it; docker format keeps the HEALTHCHECK
 ```
 
 **On a Linux machine next to the printer** (USB and discovery both work):
@@ -278,6 +281,19 @@ Printers are found with a one-shot mDNS query for `_pdl-datastream`, `_ipp` and 
 - **USB** is tested on a DCP-1610W from a Mac: find, status, resolutions and a scan through the app. Printing over USB through the app hasn't been tried on the printer yet. The toner level isn't available over USB. The build links libusb (LGPL-2.1-or-later) statically, which fits the GPL that brother-print already brings.
 - **Printing needs the sibling `brother-print` crate** ([brother-print](https://github.com/th3r-dev/brother-print), GPL-2.0-or-later, a Rust port of brlaser). Because of it, a build of this app that you share is covered by the GPL.
 - **Security.** The server answers anyone on the same network, but settings still need the printer's admin password. See [Known firmware weakness](docs/MANUAL.md#known-firmware-weakness) for why the printer's password alone isn't a strong lock.
+
+## Releases
+
+Push a tag `vX.Y.Z` on `main` that matches `Cargo.toml` and has a section in [CHANGELOG.md](CHANGELOG.md):
+
+- `release.yml` builds the image on a native amd64 runner and a native arm64 runner.
+- Each image runs `scripts/smoke.sh` before anything is pushed.
+- The merge step publishes `X.Y.Z`, `X.Y` and `latest` as one multi-arch tag, then creates the GitHub release.
+- `pages.yml` deploys `site/`.
+- Running `release.yml` by hand is a dry run: it builds and tests, and pushes nothing.
+- To roll back `latest`, run `release.yml` again on the previous tag.
+
+Docker Hub access comes from the `DOCKERHUB_TOKEN` secret of the `release` environment.
 
 ## Credits
 
