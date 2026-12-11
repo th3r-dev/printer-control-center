@@ -738,6 +738,23 @@ footer .fa { margin-right: 4px; }
               <p class="vh" id="addr-hint">The printer has to be on this Wi-Fi. It shows its address under Menu › Network › WLAN › WLAN Status.</p>
             </div>
           </form>
+          <form class="addr" id="wifi-form" novalidate>
+            <h2>Not on Wi-Fi yet? Connect it over USB</h2>
+            <p class="hint">Plug the printer in with a USB cable first. The network must be 2.4&nbsp;GHz — this printer has no 5&nbsp;GHz radio.</p>
+            <div class="field">
+              <label for="wifi-ssid">Wi-Fi network</label>
+              <input id="wifi-ssid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Network name" aria-describedby="wifi-ssid-err">
+              <p class="field-error" id="wifi-ssid-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="wifi-pass">Wi-Fi password</label>
+              <div class="with-btn">
+                <input id="wifi-pass" type="password" autocomplete="off" aria-describedby="wifi-msg">
+                <button type="submit" class="secondary" id="wifi-btn">Connect</button>
+              </div>
+            </div>
+            <p class="msg" id="wifi-msg" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </div>
@@ -1790,6 +1807,28 @@ $("addr-form").addEventListener("submit", async (e) => {
     // The not-found message already says where the printer shows its address.
     $("addr-hint").hidden = r.status === 404;
     $("addr").focus();
+  }
+});
+
+// Set the printer's Wi-Fi over the USB cable, so it can then be used on the network.
+$("wifi-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  clearErrors(form);
+  const ssid = $("wifi-ssid").value.trim();
+  const msg = $("wifi-msg");
+  if (!ssid) { setError("wifi-ssid", "Enter the Wi-Fi network name."); $("wifi-ssid").focus(); return; }
+  const btn = $("wifi-btn");
+  busy(btn, true, "Connecting…");
+  say(msg, "Writing the network to the printer and waiting for it to join… up to a minute.", "");
+  const r = await api("/api/wifi-usb", { body: { ssid, password: $("wifi-pass").value }, ms: 90000 });
+  busy(btn, false);
+  if (r.status === 200 && r.data.joined) {
+    say(msg, `Connected to ${r.data.ssid} at ${r.data.ip}. Scan again to open it.`, "ok");
+  } else if (r.data.errors && r.data.errors.ssid) {
+    setError("wifi-ssid", r.data.errors.ssid); $("wifi-ssid").focus();
+  } else {
+    say(msg, errText(r, "The printer didn't answer in time. Check the USB cable, then try again."), "err");
   }
 });
 
