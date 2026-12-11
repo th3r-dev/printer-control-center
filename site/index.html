@@ -146,7 +146,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: 
   .tabs button { flex: none; }
 }
 .hero .wrap { align-items: start; }
-@media (max-width: 879px) { .hero { padding-top: var(--s5); } .device { order: -1; justify-self: start; } .device .lcd pre { font-size: 1.125rem; } }
+@media (max-width: 879px) { .hero { padding-top: var(--s5); } .device { justify-self: start; } .device .lcd pre { font-size: 1.125rem; } }
 @media (max-width: 639px) {
   .copy { min-height: 44px; padding: 0 var(--s4); }
   .tabs { display: grid !important; grid-template-columns: 1fr 1fr; overflow: visible !important; margin-inline: 0 !important; padding-inline: 0 !important; }
@@ -204,6 +204,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: 
 .code pre { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
 .uc .inner > *, .install .grid > *, .pane > *, .detail, .uc { min-width: 0; }
 .code { min-width: 0; max-width: 100%; }
+.support { max-width: 880px; }
+.support tbody th { width: 34%; }
+.evgrid { align-items: start; }
+@media (max-width: 879px) { .hero .wrap { gap: var(--s5); } .device .lcd pre { font-size: 1rem; } .device .lights { display: none; } }
 </style>
 </head>
 <body>
