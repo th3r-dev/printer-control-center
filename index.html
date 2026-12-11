@@ -1,0 +1,3380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1f22" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="PCC">
+<title>Printer Control Center</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 width=%2264%22 height=%2264%22%3E%3Crect x=%222%22 y=%2213%22 width=%2260%22 height=%2238%22 rx=%228%22 fill=%22%232b2e31%22/%3E%3Crect x=%222.75%22 y=%2213.75%22 width=%2258.5%22 height=%2236.5%22 rx=%227.25%22 fill=%22none%22 stroke=%22%235b6167%22 stroke-width=%221.5%22/%3E%3Crect x=%228%22 y=%2219%22 width=%2248%22 height=%2226%22 rx=%222.5%22 fill=%22%23c5cfb3%22/%3E%3Crect x=%2213%22 y=%2224%22 width=%2230%22 height=%226%22 rx=%221%22 fill=%22%231b2216%22/%3E%3Crect x=%2213%22 y=%2234%22 width=%2214%22 height=%226%22 rx=%221%22 fill=%22%231b2216%22/%3E%3Crect x=%2231%22 y=%2234%22 width=%226%22 height=%226%22 fill=%22%231b2216%22 opacity=%220.45%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAG30lEQVR4nOzdW2wUZRiA4a/baQnS7rZLPTWIVEuhBdG0MQSIBVFBlBhFikaJihdGwcSzF54iBpGgMQLegESCtEDC2RuUEGgL2EBpvQAWI1WK0XJwu3QXIi3dLQ4SEgh87FD3n13K+6R3+7dJv7yZmZ2dnbFCbWEBLscjgII4oCIOqIgDKuKAijigIg6oiAMq4oCKOKAiDqiIAyrigIo4oCIOqIgDKuKAijigIg6oiAMq4oCKOKAiDqiIAyrigIo4oCIOqIgDKuKAijigIg6oiAMq4oCKOKAiDqiIAyrigIo4oCIOqIgDKuKAijigIg6oiAMq4oCKOKAiDqiIAyrigMqSpAodPx5uC0ci4VhXl+C8dI/H6/X5cnz+3FxJniTEEYlEampqqmu3NTY0RqNRgc6yrNKy0jGjy0eXl3u9XnFXmpvPeAsGg5VVyzds+J4mrpZdyeOPP/b8c8/n5PjELS7FceLkiWXfVa1dt66jo0PQXb17937qqYopUyqys7LFPDfiiMViH8/8pLq6RpAIEyc++tabb1pWuhhmPI729vYPPvxo585dgsQZMWLEzI8/sjckYpLxt7KzZs2mjISrq6ubM2euGGY2jm+XLKmprRUYsGXr1srK5WKSwTgCgcDSpcsExnyzeHFzc7MYYzCOr+Yt6OLUlkn2eOcv+FqMMRXH5s1b9u/fLzCsvn63PWoxw1Qcq1avErjC3KiNxBFsbQ0E2Gy4xB61fepZDDDy2cr2bTucL77pZv89pYMLiwb0vqGXQKSj/XTTr4cadweOHQ05/JVd9fWPTJggiWYkjgNNBxyunPz0+HETRgkuNuyeQZOmjNu0ccfqlT86Wd/U1CQGGNmthEKOkn/40fso4wrs4dgjcrLy8OEjYoCROI4cORp3TU5u9qQpDwmuyB6RPai4y5wMvBvMbDlaW+OuGVg0QOCAk0E5GXg3GIkjs1f8Q8uCwn4CB27rf3PcNU4G3g1Ju0zw1D/tAgc6ozFJEi4whoo4oCIOqJL81YQrOHni5K5dPweDTs8SJp2V7hl6V3HRoELpKVI3jvffm324xcjbd4NWrH/t9ZdG3TdceoQU3a00H/zj2ivjPzt29JxrIlN3y3GNSktLk56CA1KoiAMq4oCKOKAiDqiIAyrigCpF4+jXL9+X4/a9ShKieEiR9BQpGoeVYb0yfVr/26+lC4IyMjLGTxg75v6ec1Vs6p4hLS0bZv8IkodjDqiIAyrigIo4oCIOqIgDKuKAKnXPc+zd+0v1lu3BvxPzRb/0dGvosOJx48f06XPDpa92dnbWVP8U94/cffeQG2/Kk+tGisYR7YzO+3JhOByRxNmzJ5CRaU2cOO7Sl86ckVOn4n8DL5q8L58lRYruVvbs2Z/YMs6p214vcCxFtxy5uUZu/56T695d5XsADkihIg6oiAMq4oCKOKAiDqiIA6oUjWNAQf9b8+PfKO1qjRx5r8Cx1P1s5dPZ7yXw5i3n7qwysOjOy77q8XgGFcW/6UpWdh+5nqRuHFnZWWMfcHT/3v/PstKLBt8puBjHHFARB1TEARVxQJW0A9IjLUYeLtTzJHFQRuLIysqKu+ZQ818CB5wMysnAu8HIbsXvz4275tjR0OZNdYIrskfk5GFet9yS+BOGYiiOvn6/k2VrVm46+PufAsWhgy1rnD3Gy+9s4FfLyG6lpGTIxh/i/1exWOyzmYvK7h1SMrTQn+ezz0QJzl5cHQu1tgX2/tZQv8/hrwwsHCgGpIXawpJowWDwiUmTBW5Zv25t376J33gY2a3k5eWVlBQLXGGP2kQZYu48R8XkCoErzI3aVBwPPjj2jjsKBIYVFBTYoxYzDJ4hnf7KywLDZkw3OGSDcQwfPryi4kmBMfZ47SGLMWY/W3l1xozR5eUCA0aNGmmPV0wy8lb2Qh0dHa+9/sa+fQFB4hQPHrxgwfxevTLFJONxyNnvsJ9ZuHBR1fIVgkR4cdq0F154zoWn/rgRxzkNDY1zP/+ipaVF0F35+fnvvvN2WVmpuMK9OGynT5+uqlqxrLKys7NTcDUyMjKmTn1m6rPPZmaa3ZVcyNU4zolEIjW1tdU1tY0NjdFoVKCzLKu0rHTM6HL7uN7rdftm8EmI40Kh48fDbeFIJBzr6hKcl+7xeL0+X47Pnxv/4gdzkhwHUhnXkEJFHFARB1TEARVxQEUcUBEHVMQBFXFARRxQEQdUxAEVcUBFHFARB1TEARVxQEUcUBEHVMQBFXFARRxQEQdUxAEVcUBFHFARB1TEARVxQEUcUBEHVMQBFXFARRxQEQdUxAEVcUBFHFARB1TEARVxQEUcUBEHVMQBFXFARRxQEQdUxAEVcUD1LwAAAP//2xGQqQAAAAZJREFUAwBE/L2gmXddrQAAAABJRU5ErkJggg==">
+<style>
+/* Tokens. Ground and bezel come from the DCP-1610W's light-grey body and
+   charcoal panel, so its green screen is the one coloured object. */
+:root {
+  --bg: #eef0f1;
+  --surface: #ffffff;
+  --ink: #1b1d1f;
+  --muted: #565c62;
+  --line: #d3d7da;
+  --field-border: #767d84;
+  --accent: #1f4f9c;
+  --accent-hover: #173d7a;
+  --accent-soft: #e3eaf6;
+  --on-accent: #ffffff;
+  --ok: #1e6b37;
+  --warn: #8a5200;
+  --err: #b02a1f;
+  --err-soft: #fbeceb;
+  --bezel: #2b2e31;
+  --lcd: #c5cfb3;
+  --lcd-ink: #1b2216;
+  --track: #d3d7da;
+  --bar: #3b4045;
+  --mark-edge: #5b6167;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-lg: 8px; --r-md: 6px; --r-sm: 3px;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131517;
+    --surface: #1c1f22;
+    --ink: #e8eaec;
+    --muted: #a3a9ae;
+    --line: #353a3f;
+    --field-border: #868d93;
+    --accent: #8db0f0;
+    --accent-hover: #b0c9f5;
+    --accent-soft: #1d2a40;
+    --on-accent: #0f1420;
+    --ok: #6fcf8f;
+    --warn: #e6ad4f;
+    --err: #ff8c80;
+    --err-soft: #3a1f1d;
+    --bezel: #0b0c0d;
+    --lcd: #27311f;
+    --lcd-ink: #cfe6a8;
+    --track: #353a3f;
+    --bar: #cfd3d6;
+    --mark-edge: #5b6167;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 var(--sans); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--s4); }
+@media (min-width: 640px) { .wrap { padding: 0 var(--s5); } }
+
+h1 { font-size: 1.5rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+@media (min-width: 1024px) { h1 { font-size: 1.75rem; } }
+h1:focus, h2:focus { outline: none; }
+h2 { font-size: 1.125rem; line-height: 1.3; margin: 0 0 var(--s3); }
+h3 { font-size: 1rem; line-height: 1.3; margin: var(--s5) 0 var(--s2); }
+p { margin: 0 0 var(--s3); }
+ul, ol { margin: 0 0 var(--s3); padding-left: 1.25em; }
+li { margin-bottom: var(--s1); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+code, kbd, .mono { font-family: var(--mono); font-size: 0.9375em; font-variant-numeric: tabular-nums; }
+kbd {
+  font-family: var(--sans); font-weight: 600;
+  display: inline-block; min-width: 1.75em; text-align: center;
+  border: 1px solid var(--field-border); border-bottom-width: 2px; border-radius: var(--r-sm);
+  padding: 0 var(--s1); background: var(--surface); white-space: nowrap; font-size: 0.875rem;
+}
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.muted { color: var(--muted); }
+.hint { color: var(--muted); font-size: 0.875rem; margin: var(--s1) 0 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: var(--s2); top: -100px; z-index: 10; background: var(--surface); padding: var(--s2) var(--s3); }
+.skip:focus { top: var(--s2); }
+
+/* Header */
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 56px; }
+.top a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.top .app { font-weight: 700; gap: var(--s2); }
+.mark-bezel { fill: var(--bezel); stroke: var(--mark-edge); stroke-width: 1.5; }
+.top nav ul { list-style: none; display: flex; gap: var(--s5); margin: 0; padding: 0; }
+.top nav li { margin: 0; }
+.top nav a { border-bottom: 2px solid transparent; }
+.top nav a:hover { border-bottom-color: var(--line); }
+.top nav a[aria-current] { font-weight: 600; border-bottom-color: var(--accent); }
+@media (max-width: 639px) { .top nav { display: none; } }
+
+main.wrap { padding-top: var(--s5); padding-bottom: var(--s7); }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s3) var(--s4); flex-wrap: wrap; margin-bottom: var(--s5); }
+.page-head .sub { margin: var(--s1) 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.back { margin: 0 0 var(--s2); }
+.back a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; }
+
+/* Buttons */
+button, a.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  font: inherit; font-weight: 600; min-height: 44px; min-width: 44px; padding: 0 var(--s5);
+  border-radius: var(--r-md); border: 1px solid var(--accent);
+  background: var(--accent); color: var(--on-accent); text-decoration: none; cursor: pointer;
+}
+button:hover, a.button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+button:active, a.button:active { transform: translateY(1px); }
+.secondary, a.button.secondary { background: var(--surface); color: var(--ink); border-color: var(--field-border); }
+.secondary:hover, a.button.secondary:hover { background: var(--surface); border-color: var(--ink); }
+button.danger { background: var(--surface); color: var(--err); border-color: var(--err); }
+button.danger:hover { background: var(--err-soft); border-color: var(--err); }
+button.small { padding: 0 var(--s4); }
+button:disabled, button:disabled:hover { background: var(--track); border-color: var(--track); color: var(--muted); cursor: not-allowed; transform: none; }
+.linkish:disabled, .linkish:disabled:hover { background: none; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { button:active, a.button:active { transform: none; } }
+
+/* Messages */
+.msg { margin: var(--s3) 0 0; overflow-wrap: anywhere; }
+.msg:empty { display: none; }
+.msg.ok { color: var(--ok); }
+.msg.err { color: var(--err); font-weight: 600; }
+.msg a { margin-left: var(--s1); }
+.alert { border: 1px solid var(--err); background: var(--err-soft); border-radius: var(--r-lg); padding: var(--s4); margin-bottom: var(--s5); }
+.alert p:first-child { font-weight: 600; color: var(--err); }
+.alert ul { margin-bottom: var(--s3); }
+#lcd-off { margin-bottom: var(--s3); }
+.alert > :last-child { margin-bottom: 0; }
+
+/* The printer's own 2 x 16 screen, in its charcoal bezel. */
+.lcd { display: inline-block; max-width: 100%; background: var(--bezel); border-radius: var(--r-lg); padding: var(--s2); }
+.lcd pre {
+  margin: 0; background: var(--lcd); color: var(--lcd-ink); border-radius: var(--r-sm);
+  font: 600 1.5rem/1.35 var(--mono); width: calc(16ch + 2 * var(--s3)); max-width: 100%;
+  min-height: calc(2.7em + 2 * var(--s2)); padding: var(--s2) var(--s3);
+  white-space: pre; overflow: hidden;
+}
+.lcd.small pre { font-size: 1.0625rem; }
+.lcd.dim pre { opacity: 0.45; }
+.level { display: flex; align-items: center; gap: var(--s2); font-weight: 600; margin: var(--s3) 0 0; }
+.level::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; }
+[data-level="ok"] { color: var(--ok); }
+[data-level="warning"] { color: var(--warn); }
+[data-level="error"] { color: var(--err); }
+[data-level="unknown"] { color: var(--muted); }
+[data-level="warning"]::before { border-radius: 0; transform: rotate(45deg) scale(0.85); }
+[data-level="error"]::before { border-radius: 1px; }
+[data-level="unknown"]::before { background: transparent; border: 2px solid currentColor; }
+
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--s2) var(--s4); margin: var(--s4) 0 0; align-items: center; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.toner { display: flex; align-items: center; gap: var(--s3); }
+.supplies dd.toner .bar { flex: 1 1 auto; min-width: 40px; max-width: 120px; }
+.supplies dd.toner > span:last-child { min-width: 5.5em; font-variant-numeric: tabular-nums; }
+.st-grid { display: grid; gap: var(--s4); }
+.st-grid dl.facts { margin-top: 0; }
+.st-grid .hint { margin-top: var(--s2); }
+@media (max-width: 639px) {
+  .p-status .lcd pre { font-size: 1.25rem; }
+  .p-status .level { margin-top: var(--s2); }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .st-grid { grid-template-columns: auto 1fr; gap: var(--s6); align-items: start; }
+}
+.bar { flex: 1; max-width: 180px; height: 8px; background: var(--track); border-radius: var(--r-sm); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--bar); }
+.bar.low span { background: var(--warn); }
+.toner .low-text { color: var(--warn); font-weight: 600; }
+
+/* Cards */
+.grid { list-style: none; margin: 0 0 var(--s5); padding: 0; display: grid; gap: var(--s4); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); } }
+.card {
+  position: relative; display: flex; flex-direction: column; gap: var(--s1);
+  margin: 0; padding: var(--s4) var(--s5) var(--s5); min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+}
+.card h2, .card h3 { font-size: 1.125rem; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
+.card .meta { color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+.card .count { margin: var(--s3) 0 0; font-weight: 600; }
+.card .count.none { color: var(--muted); font-weight: 400; }
+.card .action { margin-top: var(--s4); align-self: flex-start; }
+.card .go { margin-top: auto; padding-top: var(--s4); color: var(--accent); font-weight: 600; }
+.link-card .go { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; padding: 0 var(--s5); margin-top: var(--s4); border: 1px solid var(--field-border); border-radius: var(--r-md); color: var(--ink); background: var(--surface); }
+.link-card:hover .go { border-color: var(--ink); text-decoration: none; }
+.link-card .go { margin-top: auto; }
+.link-card > :nth-last-child(2) { margin-bottom: var(--s4); }
+.link-card:hover .go { text-decoration: underline; text-underline-offset: 3px; }
+.card.quiet { background: transparent; border-style: dashed; align-self: start; }
+.card.off { align-self: start; }
+.card.quiet .go { display: none; }
+@media (max-width: 1023px) { .steps .k.has-v { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (min-width: 1024px) {
+  #home-list { grid-template-columns: 1fr; }
+  #home-list .printer-card {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 14rem) auto;
+    grid-template-areas: "lcd name st go" "lcd meta st go" "lcd file st go";
+    column-gap: var(--s6); row-gap: var(--s1); align-items: start; padding: var(--s4) var(--s5);
+  }
+  #home-list .lcd { grid-area: lcd; margin: 0; }
+  #home-list h2 { grid-area: name; }
+  #home-list .where { grid-area: meta; }
+  #home-list .st { grid-area: st; }
+  #home-list .state { margin: 0; }
+  #home-list .file-line { grid-area: file; margin: 0; }
+  #home-list .go { grid-area: go; margin: 0; }
+}
+.seg { display: inline-flex; margin-top: var(--s5); }
+.seg button { border-radius: 0; color: var(--ink); background: var(--surface); border-color: var(--field-border); }
+.seg button:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+.seg button:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; margin-left: -1px; }
+.seg button:hover { background: var(--surface); border-color: var(--ink); }
+.seg button[aria-pressed="true"], .seg button[aria-pressed="true"]:hover { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--ink); font-weight: 700; position: relative; }
+.off-mark { color: var(--muted); font-weight: 600; }
+.notice { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-lg); padding: var(--s4); margin-bottom: var(--s5); }
+.notice p:first-child { font-weight: 600; }
+.notice > :last-child { margin-bottom: 0; }
+.lcd.off pre { background: #3a4036; }
+.link-card { cursor: pointer; }
+.link-card a.stretch { color: var(--ink); text-decoration: none; }
+.link-card a.stretch::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
+.link-card a.stretch:focus-visible { outline: none; }
+.link-card a.stretch:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+.link-card:hover { border-color: var(--field-border); }
+.link-card:hover a.stretch { text-decoration: underline; }
+.link-card .above { position: relative; z-index: 1; }
+.card.off { background: transparent; border-style: dashed; }
+.card.off h2 { color: var(--ink); }
+.series-code { font-size: 1.375rem !important; letter-spacing: 0.02em; }
+.models { margin: var(--s2) 0 0; font-family: var(--mono); font-size: 0.875rem; color: var(--ink); overflow-wrap: anywhere; }
+.badge { align-self: flex-start; font-size: 0.8125rem; font-weight: 600; line-height: 1.6; color: var(--ok); border: 1px solid currentColor; border-radius: var(--r-sm); padding: 0 var(--s2); }
+.printer-card .lcd { align-self: flex-start; margin-bottom: var(--s3); }
+.printer-card .state { margin: var(--s2) 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.printer-card .state.level { margin-top: var(--s2); }
+.file-line { margin: var(--s2) 0 0; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+.file-line code { color: var(--ink); }
+.group-h { margin: var(--s5) 0 var(--s3); }
+.note { color: var(--muted); max-width: 70ch; overflow-wrap: anywhere; }
+.note code { color: var(--ink); }
+.empty { background: var(--surface); border: 1px dashed var(--field-border); border-radius: var(--r-lg); padding: var(--s5); margin-bottom: var(--s5); }
+.empty p:first-child { font-weight: 600; }
+.empty .actions { margin-top: var(--s4); }
+.actions { display: flex; align-items: center; gap: var(--s3) var(--s5); flex-wrap: wrap; }
+.actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Add a printer: steps */
+.steps { list-style: none; display: flex; flex-wrap: wrap; align-items: center; padding: 0; margin: 0 0 var(--s4); }
+.steps li { display: flex; align-items: center; margin: 0; }
+.steps li + li::before { content: "›"; content: "›" / ""; padding: 0 var(--s3); color: var(--muted); }
+.steps span.done, .steps span.cur, .steps span.todo { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; }
+.steps .k { color: var(--muted); }
+.steps .v { font-weight: 600; }
+.steps a.v { color: var(--accent); display: inline-flex; align-items: center; min-height: 44px; }
+.steps [aria-current] .k { color: var(--ink); font-weight: 600; }
+.steps .todo { color: var(--muted); }
+.add-aside .note { font-size: 0.875rem; margin: 0; }
+.scan-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; margin: var(--s2) 0 var(--s5); }
+.scan-bar p { margin: 0; }
+.scan-bar p.err { color: var(--err); font-weight: 600; }
+.add-foot { margin-top: var(--s2); }
+.addr { margin-top: var(--s5); }
+.addr .field { margin-bottom: 0; }
+.add-foot p { margin: 0 0 var(--s2); }
+@media (max-width: 1023px) { .add-aside .note { display: none; } }
+@media (min-width: 1024px) {
+  .add-layout { display: grid; grid-template-columns: 240px 1fr; gap: var(--s7); align-items: start; }
+  .add-aside { position: sticky; top: var(--s5); border-right: 1px solid var(--line); padding-right: var(--s5); }
+  .steps { flex-direction: column; align-items: stretch; margin-bottom: var(--s5); }
+  .steps li { border-left: 3px solid var(--line); padding-left: var(--s3); }
+  .steps li[data-cur] { border-left-color: var(--accent); }
+  .steps li + li::before { content: none; }
+  .steps span.done, .steps span.cur, .steps span.todo { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding: var(--s2) 0; }
+  .add-aside .back { display: none; }
+}
+
+/* Printer page */
+.p-layout { display: grid; gap: var(--s5); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s5); min-width: 0; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s3); }
+.panel-head h2 { margin: 0; }
+.lcd-caption { color: var(--muted); font-size: 0.875rem; margin: 0 0 var(--s2); }
+.file-path { display: block; margin: var(--s3) 0; padding: var(--s3); background: var(--bg); border-radius: var(--r-md); overflow-wrap: break-word; font-size: 0.875rem; color: var(--muted); }
+.file-path b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.tasks { border-bottom: 1px solid var(--line); margin-bottom: var(--s5); overflow-x: auto; }
+.tasks ul { list-style: none; display: flex; gap: var(--s5); margin: 0; padding: 0; }
+.tasks li { margin: 0; flex: none; }
+.tasks a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tasks a:hover { color: var(--ink); border-bottom-color: var(--line); }
+.tasks a[aria-current] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.task > h2 { font-size: 1.25rem; }
+.p-work { max-width: 48rem; }
+.browser { margin-top: var(--s5); }
+.set-nav h3 { font-size: 0.875rem; color: var(--muted); margin: var(--s4) 0 var(--s1); }
+.set-nav h3:first-child { margin-top: 0; }
+.set-nav ul { list-style: none; margin: 0; padding: 0; }
+.set-nav li { margin: 0; }
+.set-nav li a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.set-nav li a::after { content: "›"; content: "›" / ""; margin-left: auto; padding-left: var(--s2); color: var(--muted); }
+.set-nav li a:hover { background: var(--accent-soft); text-decoration: underline; }
+.set-nav li a[aria-current] { background: var(--accent-soft); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+.set-nav .linkish { margin-top: var(--s3); }
+.set-nav:focus { outline: none; }
+.set-page h3 { font-size: 1.25rem; margin: 0 0 var(--s4); }
+.set-page .group { margin-top: 0; max-width: 34rem; }
+.set-page form { max-width: 34rem; }
+.fgroup { margin-bottom: var(--s5); }
+.fgroup h4 { font-size: 0.875rem; color: var(--muted); margin: 0 0 var(--s3); padding-bottom: var(--s1); border-bottom: 1px solid var(--line); }
+.switch { display: flex; align-items: center; gap: var(--s3); min-height: 44px; font-weight: 400; margin: 0; cursor: pointer; }
+.switch input { appearance: none; -webkit-appearance: none; flex: none; width: 44px; height: 26px; margin: 0; border-radius: 13px; background: var(--track); border: 1px solid var(--field-border); position: relative; cursor: pointer; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 1px solid var(--field-border); transition: transform 0.15s; }
+.switch input:checked { background: var(--accent); border-color: var(--accent); }
+.switch input:checked::after { transform: translateX(18px); border-color: var(--accent); }
+.switch input:disabled { opacity: 0.6; cursor: not-allowed; }
+.lock-tag { display: inline-block; font-weight: 600; color: var(--ink); border: 1px solid var(--field-border); border-radius: var(--r-sm); padding: 0 var(--s1); font-size: 0.8125rem; }
+.is-changed > label:first-child:not(.switch)::after, .is-changed > legend::after, .is-changed .switch > span::after {
+  content: "Changed"; margin-left: var(--s2); font-size: 0.75rem; font-weight: 600; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: var(--r-sm); padding: 0 var(--s1); vertical-align: 2px;
+}
+@media (prefers-reduced-motion: reduce) { .switch input::after { transition: none; } }
+.save-bar { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: var(--s3) 0; margin-top: var(--s3); }
+.save-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s4); }
+.save-row #gen-count { font-variant-numeric: tabular-nums; }
+@media (max-width: 1023px) {
+  .browser[data-view="page"] .set-nav { display: none; }
+  .browser[data-view="list"] .set-page { display: none; }
+}
+@media (min-width: 1024px) {
+  .browser { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s6); align-items: start; }
+  .set-nav { position: sticky; top: var(--s4); }
+  .set-back { display: none; }
+}
+.supply-low { color: var(--warn); font-weight: 600; }
+.maint { margin-top: var(--s4); border-top: 1px solid var(--line); padding-top: var(--s2); }
+.maint summary, .maint details summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; list-style: none; }
+.maint summary::-webkit-details-marker { display: none; }
+.maint summary::before { content: ""; display: inline-block; width: .7em; height: .9em; margin-right: .3em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'%3E%3Cpath fill='black' d='M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z'/%3E%3C/svg%3E") no-repeat center/contain; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'%3E%3Cpath fill='black' d='M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z'/%3E%3C/svg%3E") no-repeat center/contain; color: var(--muted); }
+.maint details[open] > summary::before, .maint[open] > summary::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath fill='black' d='M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath fill='black' d='M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z'/%3E%3C/svg%3E"); }
+.maint h4 { font-size: 0.875rem; color: var(--muted); margin: var(--s3) 0 var(--s1); }
+.maint dl.facts { margin-top: 0; font-size: 0.9375rem; grid-template-columns: minmax(0, 11rem) 1fr; }
+.maint dd { font-variant-numeric: tabular-nums; }
+.maint details summary { font-weight: 400; color: var(--muted); font-size: 0.9375rem; }
+.mini-supplies { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin: var(--s1) 0 0; color: var(--muted); font-size: 0.9375rem; }
+.mini-supplies span.item { display: inline-flex; align-items: center; gap: var(--s2); }
+.mini-supplies .bar { width: 40px; flex: none; height: 6px; }
+.task .lede { color: var(--muted); max-width: 60ch; }
+.task form { max-width: none; }
+
+@media (min-width: 1024px) {
+  .p-layout { grid-template-columns: minmax(320px, 380px) 1fr; grid-template-areas: "status work" "this work"; grid-template-rows: auto 1fr; gap: var(--s5) var(--s7); align-items: start; }
+  .p-status { grid-area: status; }
+  .p-this { grid-area: this; }
+  .p-work { grid-area: work; }
+  textarea { min-height: 20em; }
+}
+.p-work .group { margin-top: var(--s5); }
+.p-work .group h3 { font-size: 1.125rem; margin: 0 0 var(--s4); }
+.unlocked { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; background: var(--accent-soft); border-radius: var(--r-md); padding: var(--s2) var(--s2) var(--s2) var(--s4); }
+.unlocked p { margin: 0; font-weight: 600; }
+.menu-path { display: inline; }
+.p-work ol li, .p-work ul li { margin-bottom: var(--s2); }
+.key-list { display: grid; grid-template-columns: max-content 1fr; gap: var(--s3) var(--s4); align-items: baseline; margin: 0 0 var(--s3); }
+.key-list dd { margin: 0; }
+@media (max-width: 399px) { .tasks ul { gap: var(--s4); } .tasks a { font-size: 0.9375rem; } }
+
+/* Forms */
+form { max-width: 34rem; }
+.field { margin-bottom: var(--s5); }
+label, legend { display: block; font-weight: 600; margin-bottom: var(--s2); padding: 0; }
+input[type="text"], input[type="password"], input[type="number"], select, textarea {
+  display: block; width: 100%; min-height: 44px; padding: var(--s2) var(--s3);
+  font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--field-border); border-radius: var(--r-md);
+}
+input[inputmode="decimal"] { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+textarea { resize: vertical; min-height: 12em; line-height: 1.6; }
+input[type="file"] { display: block; width: 100%; max-width: 100%; min-height: 44px; font: inherit; font-size: 1rem; color: var(--ink); cursor: pointer; }
+input[type="file"]::file-selector-button {
+  font: inherit; font-weight: 600; min-height: 44px; padding: 0 var(--s4); margin-right: var(--s3);
+  border: 1px solid var(--field-border); border-radius: var(--r-md); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover { border-color: var(--ink); }
+input:disabled, select:disabled { opacity: 0.6; cursor: not-allowed; }
+input[aria-invalid="true"] { border-color: var(--err); border-width: 2px; }
+.with-btn { display: flex; gap: var(--s2); }
+.with-btn input { flex: 1; min-width: 0; }
+fieldset { border: 0; margin: 0 0 var(--s5); padding: 0; min-width: 0; }
+fieldset[aria-invalid="true"] .choices { outline: 2px solid var(--err); outline-offset: 4px; border-radius: var(--r-sm); }
+.choices { display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
+.choices label { display: flex; align-items: center; gap: var(--s3); min-height: 44px; margin: 0; font-weight: 400; cursor: pointer; }
+input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+select, label[for] { cursor: pointer; }
+.field-error { color: var(--err); margin: var(--s2) 0 0; }
+.field-error + .hint { margin-top: var(--s2); }
+.ocr-result { margin-top: var(--s6); }
+.saved-line { font-weight: 600; overflow-wrap: anywhere; margin-bottom: var(--s1); }
+.saved-line code { font-weight: 400; }
+.upload { margin-top: var(--s6); border-top: 1px solid var(--line); padding-top: var(--s2); }
+.upload summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--ink); }
+.upload[open] summary { margin-bottom: var(--s3); }
+.upload summary::-webkit-details-marker, .settings-file summary::-webkit-details-marker { display: none; }
+.upload summary { list-style: none; }
+.settings-file summary { list-style: none; }
+.upload summary::before, .settings-file > summary::before { content: ""; display: inline-block; width: .7em; height: .9em; margin-right: .3em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'%3E%3Cpath fill='black' d='M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z'/%3E%3C/svg%3E") no-repeat center/contain; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'%3E%3Cpath fill='black' d='M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z'/%3E%3C/svg%3E") no-repeat center/contain; color: var(--muted); }
+.upload[open] summary::before, .settings-file[open] > summary::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath fill='black' d='M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath fill='black' d='M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z'/%3E%3C/svg%3E"); }
+.field-row { display: grid; gap: 0 var(--s5); }
+@media (min-width: 640px) { .field-row { grid-template-columns: 1fr 1fr; } }
+.linkish { background: none; border: 0; padding: 0; min-width: 0; min-height: 44px; color: var(--accent); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.linkish:hover { background: none; text-decoration-thickness: 2px; }
+.hint .linkish { font-size: inherit; min-height: 44px; vertical-align: middle; }
+.save-note { margin: 0 0 var(--s3); }
+.saveto-label { font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.saveto-label.folder { font-family: var(--mono); font-size: 0.9375rem; }
+.saveto { margin: 0 0 var(--s5); }
+.saveto-head { margin: 0 0 var(--s1); }
+.label-like { font-weight: 600; }
+.saveto-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s4); }
+.saveto form { margin-top: var(--s3); max-width: 34rem; }
+.settings-file { margin: 0 0 var(--s2); }
+.settings-file summary { min-height: 44px; flex-wrap: wrap; display: flex; align-items: center; gap: var(--s1); cursor: pointer; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+.settings-file summary code { color: var(--ink); }
+.settings-file .file-path { margin-top: 0; }
+.settings-file button { margin-top: var(--s2); }
+
+footer.wrap { border-top: 1px solid var(--line); padding-top: var(--s4); padding-bottom: var(--s6); color: var(--muted); font-size: 0.875rem; }
+
+/* Scan options, output checkboxes, result card */
+.scan-flow { display: flex; flex-direction: column; }
+.scan-opts { order: 1; }
+.scan-go { order: 2; }
+@media (max-width: 639px) { .scan-go { order: 0; margin-bottom: var(--s4); } }
+.scan-opts > summary { min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s2); cursor: pointer; list-style: none; margin-bottom: var(--s3); padding: var(--s2) var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.scan-opts > summary:hover { border-color: var(--accent); }
+.scan-opts > summary::-webkit-details-marker { display: none; }
+.scan-opts > summary::before { content: ""; display: inline-block; width: .7em; height: .9em; margin-right: .3em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'%3E%3Cpath fill='black' d='M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z'/%3E%3C/svg%3E") no-repeat center/contain; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'%3E%3Cpath fill='black' d='M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z'/%3E%3C/svg%3E") no-repeat center/contain; color: var(--accent); }
+.opts-edit { margin-left: auto; color: var(--accent); font-weight: 600; font-size: 0.875rem; }
+.scan-opts[open] .opts-edit { display: none; }
+#combine-set:disabled { opacity: 0.6; }
+.scan-opts[open] > summary::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath fill='black' d='M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath fill='black' d='M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z'/%3E%3C/svg%3E"); }
+.opts-sum { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+.scan-opts[open] .opts-sum { display: none; }
+#formats { margin-top: var(--s5); }
+.hint.said { color: var(--ink); font-weight: 600; }
+.fmt-groups { display: grid; gap: var(--s3) var(--s5); }
+@media (min-width: 640px) { .fmt-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fmt-h { font-size: 0.875rem; color: var(--muted); font-weight: 600; margin: 0; }
+.checks { display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+.check { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; margin: 0; font-weight: 400; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.check input:disabled { cursor: not-allowed; }
+.fmt-group .hint { margin-top: 0; }
+.result-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s4) var(--s5); margin: var(--s3) 0 var(--s5); }
+.result-card:focus { outline: none; }
+.preview { margin: var(--s4) 0 0; }
+.copy-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s4) var(--s5); margin: 0 0 var(--s5); }
+.copy-box h3 { margin-top: 0; }
+.copy-box .switch { margin-top: var(--s2); }
+.copy-box .actions { margin-top: var(--s3); }
+.pt-grid { display: flex; flex-wrap: wrap; gap: var(--s5); align-items: flex-start; }
+.pt-controls { flex: 1 1 16rem; }
+.pt-styles { display: flex; flex-wrap: wrap; gap: var(--s2); border: 0; padding: 0; margin: var(--s3) 0 var(--s4); }
+.pt-styles legend { font-weight: 600; margin-bottom: var(--s2); padding: 0; }
+.pt-styles label { display: flex; flex-direction: column; align-items: center; gap: var(--s1); margin: 0; cursor: pointer; font-size: 0.875rem; }
+.pt-styles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pt-styles canvas { width: 60px; height: 85px; background: #fff; border: 1px solid var(--field-border); border-radius: var(--r-sm); }
+.pt-styles input:checked ~ canvas { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.pt-styles input:checked ~ span { font-weight: 700; }
+.pt-styles input:focus-visible ~ canvas { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pt-page { width: min(100%, 15rem); height: auto; aspect-ratio: 210 / 297; background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.preview a { display: inline-block; border-radius: var(--r-sm); }
+.preview img, .bp-preview img, .bp-thumbs img { display: block; height: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.preview img { max-width: 100%; max-height: 70vh; }
+.preview figcaption, .bp-preview figcaption { margin-top: var(--s1); }
+.bp-preview { margin: var(--s4) 0 0; }
+.bp-preview img { max-width: 100%; max-height: 45vh; }
+.bp-thumbs { display: flex; gap: var(--s2); overflow-x: auto; list-style: none; margin: var(--s3) 0 0; padding: 0 0 var(--s1); }
+.bp-thumbs li { flex: none; text-align: center; font-size: 12px; color: var(--muted, inherit); }
+.bp-thumbs a { display: block; border-radius: var(--r-sm); }
+.bp-thumbs img { height: 96px; width: auto; }
+.result-card .saved-line { margin: 0; }
+.result-card .saved-line code { white-space: nowrap; }
+.result-card #ocr-meta { margin: var(--s1) 0 0; }
+.result-card #ocr-text-wrap { margin: var(--s4) 0 var(--s3); }
+.dl-links { display: inline-flex; flex-wrap: wrap; gap: 0 var(--s4); }
+.dl-links button { min-height: 44px; }
+
+/* Status: compact on phones */
+.st-sum { display: none; margin: 0; color: var(--muted); }
+.st-more { display: none; }
+@media (max-width: 639px) {
+  .p-status { padding: var(--s4); }
+  .p-status .panel-head { margin-bottom: var(--s2); }
+  .p-status .lcd-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .p-status .lcd pre { font-size: 1.0625rem; min-height: 0; }
+  .st-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+  .st-grid > div:first-child { display: contents; }
+  .p-status .lcd { margin-bottom: var(--s1); justify-self: start; }
+  .p-status .level { margin: 0; }
+  .st-sum { display: block; font-size: 0.9375rem; }
+  .st-more-body { grid-column: 1 / -1; }
+  .p-status:not(.open) .st-more-body, .p-status:not(.open) .maint { display: none; }
+  .st-more { display: inline-flex; margin-top: var(--s1); }
+}
+.p-down { margin-bottom: var(--s5); }
+.p-down ul { margin-bottom: var(--s3); }
+
+/* Print */
+.dropzone { display: flex; flex-direction: column; gap: var(--s1); width: 100%; min-height: 120px; padding: var(--s5); background: var(--surface); color: var(--ink); border: 2px dashed var(--field-border); border-radius: var(--r-lg); font-weight: 400; }
+.dropzone:hover { background: var(--accent-soft); border-color: var(--accent); }
+.dz-main { font-weight: 600; font-size: 1.0625rem; }
+.dz-sub { color: var(--muted); }
+.jobs-h { font-size: 1rem; margin: var(--s6) 0 var(--s2); }
+.jobs { list-style: none; margin: 0; padding: 0; }
+.jobs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--line); margin: 0; }
+.jobs .jn { font-weight: 600; overflow-wrap: anywhere; }
+.jobs .jt { color: var(--muted); font-variant-numeric: tabular-nums; }
+.jobs .jr { grid-column: 1 / -1; color: var(--muted); font-size: 0.9375rem; }
+.jobs .jr.err { color: var(--err); }
+.print-dlg { width: min(34rem, calc(100vw - 2 * var(--s4))); max-height: calc(100dvh - 2 * var(--s4)); padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); }
+.print-dlg::backdrop, .view-dlg::backdrop { background: rgba(15, 17, 19, 0.5); }
+/* File preview: the file fills the dialog under a one-line header. */
+.view-dlg { width: min(64rem, calc(100vw - 2 * var(--s4))); height: calc(100dvh - 2 * var(--s4)); max-height: none; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); }
+.view-dlg[open] { display: flex; flex-direction: column; }
+.vd-head { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-bottom: 1px solid var(--line); }
+.vd-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.vd-head form { margin: 0; max-width: none; }
+.vd-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.vd-body iframe { display: block; width: 100%; height: 100%; border: 0; }
+.vd-body img { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #fff; }
+.vd-body .hint { margin: var(--s4); }
+.vd-body table { border-collapse: collapse; font-size: 0.875rem; }
+.vd-body th, .vd-body td { border: 1px solid var(--line); padding: var(--s1) var(--s2); text-align: left; vertical-align: top; white-space: nowrap; }
+.vd-body th { position: sticky; top: 0; background: var(--bg); }
+.print-dlg h2 { font-size: 1.25rem; margin: 0 0 var(--s4); overflow-wrap: anywhere; }
+.print-dlg form { max-width: none; display: flex; flex-direction: column; min-height: 100%; padding: var(--s5) var(--s5) 0; }
+.pd-opts { margin: 0; }
+.pd-opts:disabled .switch { cursor: not-allowed; }
+.pd-state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); margin: 0 0 var(--s4); }
+.pd-state .lcd { flex: none; }
+.pd-level { flex: 1 1 12rem; min-width: 0; }
+.pd-level .level { margin: 0; }
+.pd-warn { margin: var(--s1) 0 0; color: var(--err); font-weight: 600; overflow-wrap: anywhere; }
+/* The action row stays in view however long the queue gets. */
+.pd-actions { position: sticky; bottom: 0; margin: auto calc(-1 * var(--s5)) 0; padding: var(--s3) var(--s5); background: var(--surface); border-top: 1px solid var(--line); }
+@media (max-width: 639px) {
+  .print-dlg, .view-dlg { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .print-dlg form { padding: var(--s4) var(--s4) 0; }
+  .pd-actions { margin-left: calc(-1 * var(--s4)); margin-right: calc(-1 * var(--s4)); padding: var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1024px) {
+  .bp-actions { flex-wrap: nowrap; gap: var(--s3); }
+  .bp-actions button { padding: 0 var(--s4); white-space: nowrap; }
+}
+.queue { list-style: none; margin: 0 0 var(--s4); padding: 0; border-top: 1px solid var(--line); }
+.queue li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--line); margin: 0; }
+.queue .qn { font-weight: 600; overflow-wrap: anywhere; }
+.queue .qs { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.queue .qr { grid-column: 1 / -1; font-size: 0.9375rem; color: var(--muted); }
+.queue .qr.ok { color: var(--ok); }
+.queue .qr.err { color: var(--err); }
+.drop-ov { position: fixed; inset: 0; z-index: 20; pointer-events: none; display: flex; align-items: center; justify-content: center; padding: var(--s4); background: rgba(31, 79, 156, 0.12); border: 4px dashed var(--accent); }
+.drop-ov p { margin: 0; padding: var(--s4) var(--s5); background: var(--surface); color: var(--ink); border-radius: var(--r-lg); font-weight: 600; font-size: 1.125rem; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15); text-align: center; overflow-wrap: anywhere; }
+.drop-ov.home { align-items: flex-start; background: transparent; }
+.printer-card.drop-on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent); }
+html { scroll-padding-bottom: 96px; }
+@media (max-width: 639px) { .save-bar { position: static; } }
+footer.wrap { border-top: 0; padding-top: 0; }
+footer.wrap p { border-top: 1px solid var(--line); padding-top: var(--s4); }
+
+/* Many pages (batch) */
+.seg-radio { display: inline-flex; border: 0; padding: 0; margin: 0 0 var(--s4); }
+.seg-radio label { margin: 0; }
+.seg-radio input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg-radio span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--field-border); background: var(--surface); cursor: pointer; font-weight: 600; }
+.seg-radio label:first-of-type span { border-radius: var(--r-md) 0 0 var(--r-md); }
+.seg-radio label:last-of-type span { border-radius: 0 var(--r-md) var(--r-md) 0; margin-left: -1px; }
+.seg-radio input:checked + span { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); position: relative; }
+.seg-radio input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; position: relative; }
+#task-scan[data-kind="one"] .batch-only, #task-scan[data-kind="many"] .single-only { display: none !important; }
+.batch-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s5); margin-bottom: var(--s5); }
+.bp-page { font-size: 2rem; font-weight: 700; line-height: 1.1; margin: 0; font-variant-numeric: tabular-nums; }
+.bp-state { font-size: 1.375rem; font-weight: 600; margin: var(--s2) 0 var(--s3); }
+.bp-state.warn { color: var(--warn); }
+.bp-bar { height: 10px; background: var(--track); border-radius: 5px; overflow: hidden; margin-bottom: var(--s3); }
+.bp-bar span { display: block; height: 100%; width: 0; background: var(--accent); }
+.bp-actions { margin: var(--s4) 0 var(--s2); }
+.bp-actions kbd { margin-left: var(--s1); }
+@media (hover: none) { .bp-actions kbd { display: none; } }
+button:not(.secondary) kbd { background: transparent; color: inherit; border-color: currentColor; }
+.bp-files { list-style: none; margin: var(--s3) 0 0; padding: 0; }
+.bp-files li { margin: 0; }
+.bp-files button { min-height: 44px; }
+/* Background work: batches being saved after Finish, and what they saved. */
+.work-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.work-list > li { margin: 0; padding: var(--s3) var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.work-list p { margin: 0 0 var(--s1); overflow-wrap: anywhere; }
+.work-list .bp-bar { margin: var(--s2) 0; }
+.work-state[data-state="saving"] { color: var(--accent); font-weight: 600; }
+.work-state[data-state="saved"] { color: var(--ok); font-weight: 600; }
+.work-state[data-state="failed"], .work-state[data-state="interrupted"] { color: var(--err); font-weight: 600; }
+.work-list .err { color: var(--err); }
+.work-files { display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+.work-files button { min-height: 44px; }
+.work-list .actions { margin-top: var(--s1); }
+
+.empty-printer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); }
+.lcd.ghost { opacity: .35; }
+.lcd.off { position: relative; }
+.lcd.off pre { background: #2b302a; color: transparent; }
+.lcd.off.usb::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath fill='%23e86b5f' d='M96 0C78.3 0 64 14.3 64 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM288 0c-17.7 0-32 14.3-32 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l0 32c0 77.4 55 142 128 156.8l0 67.2c0 17.7 14.3 32 32 32s32-14.3 32-32l0-67.2c12.3-2.5 24.1-6.4 35.1-11.5c-2.1-10.8-3.1-21.9-3.1-33.3c0-80.3 53.8-148 127.3-169.2c.5-2.2 .7-4.5 .7-6.8c0-17.7-14.3-32-32-32L32 160zM432 512a144 144 0 1 0 0-288 144 144 0 1 0 0 288zm59.3-180.7L454.6 368l36.7 36.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L432 390.6l-36.7 36.7c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6L409.4 368l-36.7-36.7c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0L432 345.4l36.7-36.7c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6z'/%3E%3C/svg%3E") !important; }
+.lcd.off::after { content: ""; position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'%3E%3Cpath fill='%23e86b5f' d='M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L489.3 358.2l90.5-90.5c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114l-96 96-31.9-25C430.9 239.6 420.1 175.1 377 132c-52.2-52.3-134.5-56.2-191.3-11.7L38.8 5.1zM239 162c30.1-14.9 67.7-9.9 92.8 15.3c20 20 27.5 48.3 21.7 74.5L239 162zM406.6 416.4L220.9 270c-2.1 39.8 12.2 80.1 42.2 110c38.9 38.9 94.4 51 143.6 36.3zm-290-228.5L60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5l61.8-61.8-50.6-39.9z'/%3E%3C/svg%3E"); }
+a.find { display: inline-flex; align-items: center; gap: var(--s1); font-weight: 600; border: 1px solid var(--field-border); border-radius: var(--r-md); padding: 2px var(--s3); text-decoration: none; color: var(--ink); background: var(--surface); }
+.p-down.compact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); padding: var(--s3) var(--s4); }
+.p-down.compact .down-word { margin: 0; font-size: 1.375rem; font-weight: 700; color: var(--err); }
+.p-down.compact .actions { margin-left: auto; }
+.down-icon { width: 40px; height: 40px; flex: none; background: no-repeat center/contain; }
+.down-icon.net { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'%3E%3Cpath fill='%23b3261e' d='M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L489.3 358.2l90.5-90.5c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114l-96 96-31.9-25C430.9 239.6 420.1 175.1 377 132c-52.2-52.3-134.5-56.2-191.3-11.7L38.8 5.1zM239 162c30.1-14.9 67.7-9.9 92.8 15.3c20 20 27.5 48.3 21.7 74.5L239 162zM406.6 416.4L220.9 270c-2.1 39.8 12.2 80.1 42.2 110c38.9 38.9 94.4 51 143.6 36.3zm-290-228.5L60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5l61.8-61.8-50.6-39.9z'/%3E%3C/svg%3E"); }
+.down-icon.usb { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath fill='%23b3261e' d='M96 0C78.3 0 64 14.3 64 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM288 0c-17.7 0-32 14.3-32 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l0 32c0 77.4 55 142 128 156.8l0 67.2c0 17.7 14.3 32 32 32s32-14.3 32-32l0-67.2c12.3-2.5 24.1-6.4 35.1-11.5c-2.1-10.8-3.1-21.9-3.1-33.3c0-80.3 53.8-148 127.3-169.2c.5-2.2 .7-4.5 .7-6.8c0-17.7-14.3-32-32-32L32 160zM432 512a144 144 0 1 0 0-288 144 144 0 1 0 0 288zm59.3-180.7L454.6 368l36.7 36.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L432 390.6l-36.7 36.7c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6L409.4 368l-36.7-36.7c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0L432 345.4l36.7-36.7c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6z'/%3E%3C/svg%3E"); }
+.pick { position: relative; padding-left: calc(var(--s5) + 56px); min-height: 96px; }
+.pick-mark { position: absolute; left: var(--s4); top: var(--s4); width: 48px; height: 34px; border-radius: 6px; background: #2b302a; box-shadow: inset 0 0 0 5px #3a4036; }
+.pick-mark::after { content: ""; position: absolute; inset: 9px 9px auto 9px; height: 7px; border-radius: 1px; background: #c5cfb3; }
+.muted-card { opacity: .8; }
+.muted-card .pick-mark::after { background: #5d6656; }
+.p-down.compact .actions { margin: 0; }
+.p-down.compact .why { flex: 1 1 100%; }
+.p-down.compact .why summary { cursor: pointer; color: var(--muted); }
+.glass { display: block; margin: 0 0 var(--s3); width: 168px; height: 62px; }
+.glass .g-body { fill: var(--line); } .glass .g-glass { fill: #9fc3d6; } .glass .g-page { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; } .glass .g-arrow { fill: none; stroke: var(--accent); stroke-width: 2; }
+.chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 var(--s2); margin: 0 var(--s1) var(--s1) 0; font-size: 0.8125rem; color: var(--ink); background: var(--surface); }
+.chip .fa { width: .8em; height: .8em; margin-right: 4px; fill: var(--muted); vertical-align: -1px; }
+.work-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.work-head .icon-x { margin-left: auto; min-width: 32px; min-height: 32px; padding: 0; border-radius: 50%; font-size: 1.1rem; line-height: 1; background: transparent; color: var(--muted); border: 1px solid transparent; }
+.work-head .icon-x:hover { border-color: var(--field-border); color: var(--ink); }
+.fa { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.125em; flex: none; }
+.back .fa { margin-right: 6px; }
+footer .fa { margin-right: 4px; }
+.work-head .fa.stack { width: 16px; height: 16px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="app" href="#/"><svg class="mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><rect x="2" y="13" width="60" height="38" rx="8" class="mark-bezel"/><rect x="8" y="19" width="48" height="26" rx="2.5" fill="#c5cfb3"/><rect x="13" y="24" width="30" height="6" rx="1" fill="#1b2216"/><rect x="13" y="34" width="14" height="6" rx="1" fill="#1b2216"/><rect x="31" y="34" width="6" height="6" fill="#1b2216" opacity="0.45"/></svg>Printer Control Center</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#/" id="nav-home">Saved printers</a></li>
+        <li><a href="#/add" id="nav-add">Add a printer</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <!-- Saved printers -->
+  <div id="v-home" hidden>
+    <div class="page-head">
+      <h1 tabindex="-1">Saved printers</h1>
+      <a class="button" id="home-add" href="#/add" hidden>Add a printer</a>
+    </div>
+    <p class="msg ok" id="home-msg" role="status" aria-live="polite"></p>
+    <p id="home-loading" class="muted">Loading saved printers…</p>
+    <div class="alert" id="home-error" hidden>
+      <p id="home-error-msg"></p>
+      <button type="button" id="home-retry">Try again</button>
+    </div>
+    <div class="empty empty-printer" id="home-empty" hidden>
+      <div class="lcd small dim ghost" aria-hidden="true"><pre> </pre></div>
+      <a class="button" href="#/add">Add a printer</a>
+    </div>
+    <ul class="grid" id="home-list"></ul>
+    <p class="note vh" id="home-files" hidden><span>Each printer is one file in </span><code id="home-dir" title="Each printer is one file here. Remove printer deletes only that file, never anything on the printer."></code></p>
+  </div>
+
+  <!-- Add a printer: brand, series, printers found -->
+  <div id="v-add" hidden>
+    <div class="add-layout">
+      <div class="add-aside">
+        <p class="back"><a href="#/"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>Saved printers</a></p>
+        <nav aria-label="Add a printer steps">
+          <ol class="steps" id="steps"></ol>
+        </nav>
+      </div>
+      <div class="add-main">
+        <h1 id="add-h" tabindex="-1">Choose a brand</h1>
+        <div class="scan-bar">
+          <p id="scan-status" role="status" aria-live="polite"></p>
+          <button type="button" id="scan-again" class="linkish">Scan again</button>
+        </div>
+
+        <div id="add-brand">
+          <ul class="grid" id="brand-list"></ul>
+        </div>
+
+        <div id="add-series" hidden>
+          <ul class="grid" id="series-list"></ul>
+          <div class="add-foot">
+            <p><a href="#/add/brother/all">Show every printer found</a></p>
+          </div>
+        </div>
+
+        <div id="add-found" hidden>
+          <div id="found-list"></div>
+          <div class="empty" id="found-empty" hidden>
+            <p id="found-empty-text"></p>
+            <div class="actions">
+              <button type="button" id="found-rescan">Scan again</button>
+              <a href="#/add/brother" id="found-other">Choose another series</a>
+              <a href="#/add/brother/all" id="found-all">Show every printer found</a>
+            </div>
+          </div>
+          <form class="addr" id="addr-form" novalidate>
+            <div class="field">
+              <label for="addr" id="addr-label">Address</label>
+              <div class="with-btn">
+                <input id="addr" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.50" aria-describedby="addr-err addr-hint">
+                <button type="submit" class="secondary" id="addr-btn">Find it</button>
+              </div>
+              <p class="field-error" id="addr-err" hidden></p>
+              <p class="vh" id="addr-hint">The printer has to be on this Wi-Fi. It shows its address under Menu › Network › WLAN › WLAN Status.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- One saved printer -->
+  <div id="v-printer" hidden>
+    <p class="back"><a href="#/"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>Saved printers</a></p>
+    <div class="page-head">
+      <div>
+        <h1 id="p-name" tabindex="-1"></h1>
+        <p class="sub" id="p-sub"><span id="p-model"></span><span id="p-where"></span><span class="off-mark vh" id="p-off" hidden> · not answering</span></p>
+      </div>
+    </div>
+    <div class="alert" id="p-missing" hidden>
+      <p id="p-missing-msg"></p>
+      <div class="actions"><a class="button" href="#/add">Add a printer</a><a href="#/">Saved printers</a></div>
+    </div>
+
+    <div id="st-down" class="alert p-down compact" hidden>
+      <span class="down-icon" id="down-icon" aria-hidden="true"></span>
+      <p class="down-word" id="down-word"></p>
+      <p class="vh" id="down-msg"></p>
+      <div class="actions">
+        <button type="button" id="retry">Refresh</button>
+      </div>
+      <details class="why"><summary>Why?</summary>
+      <ul id="down-net">
+        <li>the printer is on and its screen is lit</li>
+        <li>this computer and the printer are on the same Wi-Fi</li>
+        <li>the printer still has this address. If it moved, <a href="#/add/brother/all">scan again</a> to find it.</li>
+      </ul>
+      <ul id="down-usb" hidden>
+        <li>the printer is on and its screen is lit</li>
+        <li>the USB cable is plugged into the printer and into this computer</li>
+        <li>no other program on this computer is using the printer, such as Image Capture or a print queue</li>
+      </ul>
+      <p><a id="down-buttons" href="#/">Panel buttons</a></p>
+      </details>
+    </div>
+    <div id="p-body" class="p-layout">
+      <section class="panel p-status" id="p-status" aria-labelledby="st-h">
+        <div class="panel-head">
+          <h2 id="st-h">Status</h2>
+          <button type="button" id="refresh" class="secondary small">Refresh</button>
+        </div>
+        <p id="st-live" class="vh" role="status" aria-live="polite"></p>
+
+        <p id="st-loading" class="muted">Checking the printer…</p>
+
+        <div id="st-up" hidden>
+          <div class="st-grid">
+            <div>
+              <p class="lcd-caption" id="lcd-cap">On the printer's screen</p>
+              <div class="lcd" id="lcd-box" role="img" aria-labelledby="lcd-cap lcd"><pre id="lcd"></pre></div>
+              <p class="level" id="level" data-level="unknown">Status unknown</p>
+              <p class="hint now" id="now-line" aria-live="polite" hidden></p>
+            </div>
+            <p class="st-sum" id="st-sum"></p>
+            <div class="st-more-body" id="st-more-body">
+              <dl class="facts supplies" id="supplies-list"></dl>
+              <p class="hint">Checked <span id="checked"></span></p>
+            </div>
+          </div>
+          <button type="button" class="linkish st-more" id="st-more" aria-expanded="false" aria-controls="st-more-body maint">Supplies and counters</button>
+          <details class="maint" id="maint" hidden>
+            <summary>Maintenance</summary>
+            <div id="maint-body"></div>
+          </details>
+        </div>
+
+        <div id="st-off" hidden>
+          <div class="lcd off" aria-hidden="true"><pre>
+
+</pre></div>
+          <p class="level" data-level="error">Not answering</p>
+        </div>
+      </section>
+
+
+      <div class="p-work">
+        <nav class="tasks" aria-label="Printer tasks">
+          <ul>
+            <li><a id="t-scan" href="#/">Scan</a></li>
+            <li><a id="t-print" href="#/">Print</a></li>
+            <li><a id="t-settings" href="#/">Settings</a></li>
+            <li><a id="t-buttons" href="#/">Panel buttons</a></li>
+          </ul>
+        </nav>
+
+        <!-- Scan to text -->
+        <section class="task" id="task-scan" aria-labelledby="ocr-h" data-kind="one">
+          <h2 class="vh" id="ocr-h" tabindex="-1">Scan</h2>
+          <svg class="glass" viewBox="0 0 120 44" width="120" height="44" role="img" aria-label="Put the page face down on the glass. The paper tray can be empty."><rect x="2" y="16" width="116" height="26" rx="4" class="g-body"/><rect x="10" y="10" width="100" height="8" rx="2" class="g-glass"/><rect x="34" y="2" width="52" height="10" rx="1" class="g-page"/><path d="M60 -2v10m-4-4 4 4 4-4" class="g-arrow"/></svg>
+          <fieldset class="seg-radio" id="kind-set">
+            <legend class="vh">How many pages</legend>
+            <label><input type="radio" name="kind" value="one" checked><span>One page</span></label>
+            <label><input type="radio" name="kind" value="many"><span>Many pages</span></label>
+          </fieldset>
+          <div class="scan-flow">
+            <div class="alert" id="opt-error" hidden>
+              <p id="opt-error-msg"></p>
+              <div class="actions"><button type="button" class="secondary" id="opt-retry">Try again</button></div>
+            </div>
+            <details class="scan-opts" id="scan-opts">
+              <summary><span class="label-like">Scan options</span> <span class="opts-sum" id="opts-sum"></span> <span class="opts-edit" aria-hidden="true">Change</span></summary>
+              <form id="scan-form" novalidate>
+                <div class="field-row">
+                  <fieldset id="mode-set">
+                    <legend>Mode</legend>
+                    <div class="choices">
+                      <label><input type="radio" name="scan-mode" value="gray" checked> Gray</label>
+                      <label><input type="radio" name="scan-mode" value="color"> Color</label>
+                    </div>
+                  </fieldset>
+                  <div class="field">
+                    <label for="dpi">Resolution</label>
+                    <select id="dpi" aria-describedby="dpi-err dpi-hint" disabled></select>
+                    <p class="field-error" id="dpi-err" hidden></p>
+                    <p class="hint" id="opt-loading" hidden>Checking which resolutions this scanner supports… about 25&nbsp;s, first time only.</p>
+                    <p class="hint" id="dpi-hint">300 dpi reads text best. <button type="button" class="linkish" id="opt-check">Reload resolutions</button></p>
+                  </div>
+                </div>
+                <div class="field-row batch-only">
+                  <fieldset id="combine-set" aria-describedby="combine-hint">
+                    <legend>PDF</legend>
+                    <div class="choices">
+                      <label><input type="radio" name="combine" value="1" checked> One PDF for the whole batch</label>
+                      <label><input type="radio" name="combine" value="0"> One PDF per page</label>
+                    </div>
+                    <p class="hint" id="combine-hint">Other output files are saved for each page.</p>
+                  </fieldset>
+                  <div class="field">
+                    <label for="interval">Next scan starts after</label>
+                    <select id="interval" aria-describedby="interval-hint">
+                      <option value="5">5 seconds</option>
+                      <option value="8" selected>8 seconds</option>
+                      <option value="12">12 seconds</option>
+                      <option value="20">20 seconds</option>
+                      <option value="0">Only when I press Space or Scan next</option>
+                    </select>
+                    <p class="hint" id="interval-hint">Time to swap the paper on the glass.</p>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="ocr-lang">Language on the page</label>
+                    <select id="ocr-lang">
+                      <option value="tha+eng" selected>Thai and English</option>
+                      <option value="eng">English</option>
+                      <option value="tha">Thai</option>
+                    </select>
+                  </div>
+                </div>
+                <label class="switch"><input type="checkbox" id="auto-rotate" role="switch" checked aria-describedby="auto-rotate-hint"><span>Turn pages the right way up</span></label>
+                <p class="hint" id="auto-rotate-hint">Reads each page at every angle and keeps the one that reads best. Adds a few seconds when a page was placed sideways or upside down.</p>
+                <fieldset id="formats" aria-describedby="formats-hint formats-err">
+                  <legend>Output files</legend>
+                  <div class="fmt-groups">
+                    <div class="fmt-group">
+                      <p class="fmt-h">Document</p>
+                      <div class="checks"><label class="check"><input type="checkbox" name="fmt" value="pdf" checked> PDF (searchable)</label>
+                        <label class="check"><input type="checkbox" name="fmt" value="tsv"> TSV (Tesseract words)</label></div>
+                      <p class="hint">PDF: text under the page image, so it can be searched and copied. TSV: every word with its position and confidence.</p>
+                    </div>
+                    <div class="fmt-group">
+                      <p class="fmt-h">Table of the text</p>
+                      <div class="checks">
+                        <label class="check"><input type="checkbox" name="fmt" value="xlsx"> XLSX</label>
+                        <label class="check"><input type="checkbox" name="fmt" value="csv"> CSV</label>
+                      </div>
+                      <p class="hint">Each line of text becomes a row; wide gaps split columns.</p>
+                    </div>
+                    <div class="fmt-group">
+                      <p class="fmt-h">Image</p>
+                      <div class="checks">
+                        <label class="check"><input type="checkbox" name="fmt" value="jpeg"> JPEG</label>
+                        <label class="check"><input type="checkbox" name="fmt" value="png"> PNG</label>
+                        <label class="check"><input type="checkbox" name="fmt" value="heic"> HEIC</label>
+                        <label class="check"><input type="checkbox" name="fmt" value="tiff"> TIFF</label>
+                      </div>
+                      <p class="hint">Only the picture of the page.</p>
+                    </div>
+                  </div>
+                  <p class="field-error" id="formats-err" hidden></p>
+                  <p class="hint" id="formats-hint" aria-live="polite">Choose one or more. One always stays ticked.</p>
+                </fieldset>
+              </form>
+              <div class="saveto" aria-labelledby="file-h">
+                <p class="saveto-head"><span class="label-like" id="file-h">Save to</span></p>
+                <div class="saveto-line">
+                  <span class="saveto-label" id="saveto-label">Loading…</span>
+                  <button type="button" id="saveto-change" class="linkish" aria-expanded="false" aria-controls="saveto-form">Change<span class="vh"> where scans are saved</span></button>
+                </div>
+                <p class="hint" id="saveto-kind">Scans from this printer are saved here.</p>
+                <p class="msg" id="saveto-msg" role="status" aria-live="polite"></p>
+            <form id="saveto-form" novalidate hidden>
+              <div class="field">
+                <label for="target">Folder or Google Drive link</label>
+                <input id="target" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="target-err target-hint">
+                <p class="field-error" id="target-err" hidden></p>
+                <p class="hint" id="target-hint">A folder in your home folder, like ~/Documents/Scans, or a Google Drive folder link.</p>
+              </div>
+              <div class="actions">
+                <button type="submit" id="saveto-btn">Use this place</button>
+                <button type="button" class="linkish" id="saveto-cancel">Cancel</button>
+              </div>
+            </form>
+              </div>
+            </details>
+            <div class="scan-go" id="scan-go">
+              <button type="submit" form="scan-form" id="scan-btn" class="single-only" disabled>Scan and read text</button>
+              <button type="button" id="batch-start" class="batch-only" disabled>Start scanning</button>
+              <p class="msg" id="scan-msg" role="status" aria-live="polite"></p>
+              <div id="scan-anchor"></div>
+            </div>
+          </div>
+          <div class="batch-panel" id="batch-panel" hidden>
+            <p class="bp-page" id="bp-page">Page 0</p>
+            <p class="bp-state" id="bp-state" role="status" aria-live="polite"></p>
+            <div class="bp-bar" aria-hidden="true"><span id="bp-bar"></span></div>
+            <p class="hint" id="bp-ocr"></p>
+            <div class="actions bp-actions">
+              <button type="button" id="bp-next">Scan next now <kbd>Space</kbd></button>
+              <button type="button" class="secondary" id="bp-stop" hidden>Stop this scan <kbd>Esc</kbd></button>
+              <button type="button" class="secondary" id="bp-pause">Pause <kbd>P</kbd></button>
+              <button type="button" class="secondary" id="bp-undo">Undo last page</button>
+              <button type="button" class="secondary" id="bp-finish">Finish</button>
+            </div>
+            <label class="switch bp-mute"><input type="checkbox" id="bp-mute" role="switch"><span>Mute the same-page beep</span></label>
+            <figure class="bp-preview" id="bp-preview" hidden>
+              <img id="bp-preview-img" alt="" decoding="async">
+              <figcaption class="hint" id="bp-preview-cap"></figcaption>
+            </figure>
+            <ol class="bp-thumbs" id="bp-thumbs" aria-label="Latest pages"></ol>
+            <ul class="bp-files" id="bp-files"></ul>
+          </div>
+          <div class="result-card" id="ocr-result" tabindex="-1" hidden>
+            <p class="saved-line" id="ocr-saved" hidden></p>
+            <p class="hint" id="ocr-meta" hidden></p>
+            <figure class="preview" id="ocr-preview" hidden>
+              <a id="ocr-preview-link"><img id="ocr-preview-img" alt="Preview of the scanned page" decoding="async"></a>
+              <figcaption class="hint">Preview. Select it to open the page full size.</figcaption>
+            </figure>
+            <div class="field" id="ocr-text-wrap">
+              <label for="ocr-text">Text from the page</label>
+              <textarea id="ocr-text" rows="12" readonly lang="th" spellcheck="false"></textarea>
+            </div>
+            <div class="actions">
+              <button type="button" id="ocr-copy">Copy text</button>
+              <span class="dl-links" id="ocr-dl"></span>
+            </div>
+            <p class="msg ok" id="copy-msg" role="status" aria-live="polite"></p>
+          </div>
+          <section class="work" id="work" aria-labelledby="work-h" hidden>
+            <h3 class="jobs-h" id="work-h">Background work</h3>
+            <p class="msg" id="work-msg" role="status" aria-live="polite"></p>
+            <ul class="work-list" id="work-list"></ul>
+          </section>
+          <details class="upload single-only" id="upload">
+            <summary>Or read a file you already scanned</summary>
+            <form id="ocr-form" novalidate>
+              <div class="field">
+                <label for="ocr-file">Scanned page</label>
+                <input id="ocr-file" type="file" accept="image/jpeg,image/png,image/heic,image/tiff,application/pdf" aria-describedby="ocr-file-err ocr-file-hint">
+                <p class="field-error" id="ocr-file-err" hidden></p>
+                <p class="hint" id="ocr-file-hint">JPEG, PNG, HEIC, TIFF or PDF (first page only), up to 25&nbsp;MB. Uses the scan options above.</p>
+              </div>
+              <button type="submit" id="ocr-btn" class="secondary">Read text</button>
+              <p class="msg" id="ocr-msg" role="status" aria-live="polite"></p>
+              <div id="ocr-anchor"></div>
+            </form>
+          </details>
+        </section>
+
+        <!-- Print -->
+        <section class="task" id="task-print" aria-labelledby="print-h" hidden>
+          <h2 class="vh" id="print-h" tabindex="-1">Print</h2>
+          <section class="copy-box" aria-labelledby="cp-h">
+            <h3 id="cp-h">Scan and print</h3>
+            <p class="lede">Put the page face down on the glass. The app scans it and prints it straight away, like the printer's Copy button with more options.</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="cp-copies">Copies</label>
+                <input id="cp-copies" type="number" min="1" max="99" value="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="cp-paper">Paper</label>
+                <select id="cp-paper"></select>
+              </div>
+              <div class="field">
+                <label for="cp-dpi">Quality</label>
+                <select id="cp-dpi">
+                  <option value="300" selected>Standard (300 dpi)</option>
+                  <option value="600">Fine (600 dpi, slower)</option>
+                </select>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" id="cp-toner" role="switch"><span>Toner save</span></label>
+            <label class="switch"><input type="checkbox" id="cp-rotate" role="switch"><span>Turn the page upright first (adds a few seconds)</span></label>
+            <div class="actions"><button type="button" id="cp-btn">Scan and print</button></div>
+            <p class="msg" id="cp-msg" role="status" aria-live="polite"></p>
+            <figure class="preview" id="cp-preview" hidden>
+              <img id="cp-preview-img" alt="The page that was copied" decoding="async">
+              <figcaption class="hint">The page that was copied.</figcaption>
+            </figure>
+          </section>
+          <section class="copy-box" aria-labelledby="pt-h">
+            <h3 id="pt-h">Print a pattern</h3>
+            <div class="pt-grid">
+              <div class="pt-controls">
+                <div class="field">
+                  <label for="pt-text">Words</label>
+                  <input id="pt-text" type="text" maxlength="60" autocomplete="off" placeholder="DRAFT">
+                </div>
+                <fieldset class="pt-styles">
+                  <legend>Pattern</legend>
+                  <label><input type="radio" name="pt-style" value="diagonal" checked><canvas width="60" height="85" aria-hidden="true"></canvas><span>Diagonal</span></label>
+                  <label><input type="radio" name="pt-style" value="rows"><canvas width="60" height="85" aria-hidden="true"></canvas><span>Rows</span></label>
+                  <label><input type="radio" name="pt-style" value="large"><canvas width="60" height="85" aria-hidden="true"></canvas><span>Large</span></label>
+                  <label><input type="radio" name="pt-style" value="dense"><canvas width="60" height="85" aria-hidden="true"></canvas><span>Dense</span></label>
+                </fieldset>
+                <fieldset class="seg-radio" id="pt-shade">
+                  <legend class="vh">Shade</legend>
+                  <label><input type="radio" name="pt-shade" value="light" checked><span>Light</span></label>
+                  <label><input type="radio" name="pt-shade" value="dark"><span>Dark</span></label>
+                </fieldset>
+                <div class="actions"><button type="button" id="pt-btn" disabled>Print…</button></div>
+              </div>
+              <canvas class="pt-page" id="pt-page" width="620" height="877" role="img" aria-label="Page preview: empty"></canvas>
+            </div>
+          </section>
+          <h3>Print files</h3>
+          <p class="lede">Drop files anywhere on this page, or choose them here. PDF, JPEG, PNG, TIFF, HEIC or plain text, up to 25&nbsp;MB each.</p>
+          <button type="button" class="dropzone" id="print-pick"><span class="dz-main">Choose files to print</span><span class="dz-sub">or drop them anywhere on this page</span></button>
+          <input type="file" id="print-file" multiple hidden accept="application/pdf,image/jpeg,image/png,image/tiff,image/heic,image/heif,text/plain,.pdf,.jpg,.jpeg,.png,.tif,.tiff,.heic,.heif,.txt">
+          <h3 class="jobs-h">Sent this session</h3>
+          <p class="muted" id="jobs-empty">Nothing printed yet.</p>
+          <ul class="jobs" id="jobs"></ul>
+        </section>
+
+        <!-- Wi-Fi and IP -->
+        <section class="task" id="task-settings" aria-labelledby="un-h" hidden>
+          <h2 class="vh" id="un-h" tabindex="-1">Settings</h2>
+          <p class="muted" id="set-down" hidden>Settings need the printer to answer. Until it does, use <a id="down-buttons2" href="#/">Panel buttons</a>.</p>
+          <div class="notice" id="set-usb" hidden>
+            <p>Settings need the printer on Wi-Fi: its settings pages aren't available over USB.</p>
+            <p>Join the printer to Wi-Fi with its buttons (see <a id="usb-buttons" href="#/">Panel buttons</a>), add it again from the network, and change its settings there. Scanning and printing keep working over USB.</p>
+          </div>
+          <form id="unlock-form" novalidate>
+            <p class="lede">Unlock with the printer's admin password to change its settings here instead of on its buttons: Wi-Fi, IP address, copy, print and the rest of its menu.</p>
+            <div class="field">
+              <label for="admin-pw">Printer admin password</label>
+              <input id="admin-pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-describedby="admin-pw-hint password-err">
+              <p class="field-error" id="password-err" hidden></p>
+              <p class="hint" id="admin-pw-hint">Kept only while this printer's page is open. Forgot it? A Network Reset sets it back to <code>initpass</code>: see <a id="pw-buttons" href="#/">Panel buttons</a>.</p>
+            </div>
+            <button type="submit" id="unlock-btn">Unlock settings</button>
+          </form>
+          <div class="unlocked" id="unlocked" hidden>
+            <p>Settings unlocked</p>
+            <button type="button" id="lock" class="secondary small">Lock</button>
+          </div>
+          <p class="msg" id="unlock-msg" role="status" aria-live="polite"></p>
+          <div class="browser" id="browser" data-view="list" hidden>
+            <nav class="set-nav" id="set-nav" aria-label="Printer settings" tabindex="-1">
+              <p class="muted" id="pages-loading" hidden>Reading the printer's settings menu… about 40&nbsp;s, first time only.</p>
+              <div class="alert" id="pages-error" hidden>
+                <p id="pages-error-msg"></p>
+                <button type="button" class="secondary" id="pages-retry">Try again</button>
+              </div>
+              <div id="set-list"></div>
+              <button type="button" class="linkish" id="pages-refresh">Reload the printer's menu</button>
+            </nav>
+            <div class="set-page" id="set-page">
+              <p class="back set-back"><a id="set-back" href="#/"><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>All settings</a></p>
+
+          <div class="group" id="wifi-sec" hidden>
+            <h3 id="wifi-h" tabindex="-1">Wi-Fi</h3>
+            <form id="wifi-form" novalidate>
+              <div class="field">
+                <label for="ssid">Network name</label>
+                <input id="ssid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ssid-hint ssid-err">
+                <p class="field-error" id="ssid-err" hidden></p>
+                <p class="hint" id="ssid-hint">2.4&nbsp;GHz networks only. The printer can't see 5&nbsp;GHz.</p>
+              </div>
+              <div class="field">
+                <label for="passphrase">Wi-Fi password</label>
+                <div class="with-btn">
+                  <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="passphrase-hint passphrase-err">
+                  <button type="button" id="pp-toggle" class="secondary small" aria-controls="passphrase">Show<span class="vh"> password</span></button>
+                </div>
+                <p class="field-error" id="passphrase-err" hidden></p>
+                <p class="hint" id="passphrase-hint">8 to 63 characters.</p>
+              </div>
+              <p class="hint save-note">After saving, the printer leaves its current Wi-Fi and joins this one. It drops off this page for a minute or two.</p>
+              <button type="submit" id="wifi-btn">Save Wi-Fi</button>
+              <p class="msg" id="wifi-msg" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="group" id="net-sec" hidden>
+            <h3 id="net-h" tabindex="-1">IP address</h3>
+            <form id="net-form" novalidate>
+              <fieldset id="method" aria-describedby="method-hint method-err">
+                <legend>Boot method</legend>
+                <div class="choices">
+                  <label><input type="radio" name="method" value="auto"> Auto</label>
+                  <label><input type="radio" name="method" value="dhcp"> DHCP</label>
+                  <label><input type="radio" name="method" value="static"> Static</label>
+                </div>
+                <p class="field-error" id="method-err" hidden></p>
+                <p class="hint" id="method-hint">Auto and DHCP take an address from your router. Static keeps the one you type here.</p>
+              </fieldset>
+              <div id="static-fields" hidden>
+                <div class="field">
+                  <label for="ip">IP address</label>
+                  <input id="ip" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.50" aria-describedby="ip-err">
+                  <p class="field-error" id="ip-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="mask">Subnet mask</label>
+                  <input id="mask" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="255.255.255.0" aria-describedby="mask-err">
+                  <p class="field-error" id="mask-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="gateway">Gateway</label>
+                  <input id="gateway" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.1" aria-describedby="gateway-hint gateway-err">
+                  <p class="field-error" id="gateway-err" hidden></p>
+                  <p class="hint" id="gateway-hint">Your router's address.</p>
+                </div>
+              </div>
+              <p class="hint save-note" id="net-note"></p>
+              <button type="submit" id="net-btn">Save IP settings</button>
+              <p class="msg" id="net-msg" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+              <div class="group" id="gen-sec" hidden>
+                <h3 id="gen-h" tabindex="-1"></h3>
+                <p class="muted" id="gen-loading" hidden>Reading this page from the printer…</p>
+                <p class="msg err" id="gen-error"></p>
+                <form id="gen-form" novalidate>
+                  <div id="gen-fields"></div>
+                  <div class="save-bar">
+                    <p class="hint save-note" id="gen-note" hidden>Saving takes the printer off the network for a moment.</p>
+                    <div class="save-row">
+                      <button type="submit" id="gen-save" disabled>Save changes</button>
+                      <span class="muted" id="gen-count">No changes</span>
+                      <button type="button" class="linkish" id="gen-undo" hidden>Undo changes</button>
+                    </div>
+                    <p class="msg" id="gen-msg" role="status" aria-live="polite"></p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel buttons -->
+        <section class="task" id="task-buttons" aria-labelledby="btn-h" hidden>
+          <h2 class="vh" id="btn-h" tabindex="-1">Panel buttons</h2>
+          <p class="lede">For when this page can't reach the printer. Menu names are from the DCP-1610W.</p>
+          <dl class="key-list">
+            <dt><kbd><svg class="fa" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M182.6 137.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/></svg><span class="vh">Up</span></kbd> <kbd><svg class="fa" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z"/></svg><span class="vh">Down</span></kbd></dt><dd>Move through a list, or change a letter or number</dd>
+            <dt><kbd>OK</kbd></dt><dd>Select, confirm, go to the next character</dd>
+            <dt><kbd>Back</kbd></dt><dd>Up one level</dd>
+            <dt><kbd>Stop/Exit</kbd></dt><dd>Leave the menu</dd>
+          </dl>
+
+          <h3>Join a Wi-Fi network</h3>
+          <ol>
+            <li>Press <span class="menu-path"><kbd>Menu</kbd> › Network › WLAN › Setup Wizard</span>.</li>
+            <li>Pick your network with <kbd><svg class="fa" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M182.6 137.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/></svg><span class="vh">Up</span></kbd> <kbd><svg class="fa" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z"/></svg><span class="vh">Down</span></kbd> and press <kbd>OK</kbd>.</li>
+            <li>Type the password one character at a time: <kbd><svg class="fa" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M182.6 137.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/></svg><span class="vh">Up</span></kbd> <kbd><svg class="fa" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z"/></svg><span class="vh">Down</span></kbd> changes it, <kbd>OK</kbd> goes to the next one.</li>
+            <li>Wait for Connected.</li>
+          </ol>
+
+          <h3>Set a fixed IP address</h3>
+          <ol>
+            <li>Press <span class="menu-path"><kbd>Menu</kbd> › Network › WLAN › TCP/IP › Boot Method</span> and choose Static.</li>
+            <li>In the same TCP/IP menu, set IP Address, Subnet Mask and Gateway. <kbd>OK</kbd> moves to the next of the four numbers.</li>
+          </ol>
+
+          <h3>Check the connection</h3>
+          <p><span class="menu-path"><kbd>Menu</kbd> › Network › WLAN › WLAN Status</span></p>
+
+          <h3>Reset every network setting</h3>
+          <p><span class="menu-path"><kbd>Menu</kbd> › Network › Network Reset</span>. This clears Wi-Fi, the IP address and the admin password, which goes back to <code>initpass</code>.</p>
+        </section>
+      </div>
+
+      <section class="panel p-this" aria-labelledby="this-h">
+        <h2 id="this-h">This printer</h2>
+        <details class="settings-file">
+          <summary>Settings file: <code id="p-fname"></code></summary>
+          <code class="file-path" id="p-file"></code>
+          <p class="hint">Holds the printer's name, model and address, never the admin password.</p>
+        </details>
+        <button type="button" id="remove" class="danger small">Remove printer</button>
+
+      </section>
+    </div>
+  </div>
+</main>
+
+<dialog class="print-dlg" id="print-dlg" aria-labelledby="pd-h">
+  <form id="print-form" novalidate>
+    <h2 id="pd-h">Print on <span id="pd-printer"></span></h2>
+    <div class="pd-state">
+      <div class="lcd small dim" id="pd-lcd-box" role="img" aria-label="Printer screen: checking"><pre id="pd-lcd"></pre></div>
+      <div class="pd-level">
+        <p class="level" id="pd-level" data-level="unknown">Checking the printer…</p>
+        <p class="pd-warn" id="pd-warn" hidden></p>
+      </div>
+    </div>
+    <ul class="queue" id="pd-queue"></ul>
+    <fieldset class="pd-opts" id="pd-opts">
+    <legend class="vh">Print settings</legend>
+    <div class="field-row">
+      <div class="field">
+        <label for="copies">Copies</label>
+        <input id="copies" type="number" min="1" max="99" value="1" inputmode="numeric" aria-describedby="copies-err">
+        <p class="field-error" id="copies-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="pages">Pages</label>
+        <input id="pages" type="text" inputmode="numeric" autocomplete="off" aria-describedby="pages-err pages-hint">
+        <p class="field-error" id="pages-err" hidden></p>
+        <p class="hint" id="pages-hint">Blank prints every page, or e.g. 1-3, 5</p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="paper">Paper</label>
+      <select id="paper" aria-describedby="paper-err">
+        <option value="A4" selected>A4</option>
+        <option value="Letter">Letter</option>
+        <option value="Legal">Legal</option>
+        <option value="A5">A5</option>
+        <option value="A6">A6</option>
+        <option value="B5">B5</option>
+        <option value="B6">B6</option>
+        <option value="Executive">Executive</option>
+        <option value="EnvDL">Envelope DL</option>
+        <option value="EnvC5">Envelope C5</option>
+        <option value="EnvMonarch">Envelope Monarch</option>
+      </select>
+      <p class="field-error" id="paper-err" hidden></p>
+    </div>
+    <div class="field">
+      <label class="switch"><input type="checkbox" id="toner-save" role="switch"><span>Toner save</span></label>
+    </div>
+    </fieldset>
+    <p class="msg" id="pd-msg" role="status" aria-live="polite"></p>
+    <div class="actions pd-actions">
+      <button type="submit" id="pd-print">Print</button>
+      <button type="button" class="secondary" id="pd-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="view-dlg" id="view-dlg" aria-labelledby="vd-h">
+  <div class="vd-head">
+    <h2 id="vd-h"></h2>
+    <form method="dialog"><button class="secondary">Close</button></form>
+  </div>
+  <div class="vd-body" id="vd-body"></div>
+</dialog>
+
+<div class="drop-ov" id="drop-ov" hidden><p id="drop-ov-text">Drop to print</p></div>
+
+<footer class="wrap">
+  <p title="Runs on this computer and talks only to printers on this network or on its USB ports."><svg class="fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"/></svg> Local only<span class="vh">: runs on this computer and talks only to printers on this network or on its USB ports</span></p>
+</footer>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const enc = encodeURIComponent;
+const LEVELS = { ok: "Ready", warning: "Warning", error: "Needs attention", unknown: "Status unknown" };
+const IPV4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+const APP_DOWN = "Can't reach Printer Control Center. Check that it's still running on the computer, then try again.";
+const SERIES = [
+  { code: "DCP", desc: "Print, copy and scan" },
+  { code: "HL", desc: "Print only" },
+  { code: "MFC", desc: "Print, copy, scan and fax" },
+];
+const TASKS = ["scan", "print", "settings", "buttons"];
+
+let saved = [];            // saved printers (GET /api/printers)
+let savedLoaded = false;
+let scan = { state: "idle", printers: [], error: "", at: 0 };
+let view = "";
+let routeSeq = 0;
+let addStep = "brand";
+let addSeries = "";
+let cur = null;            // printer shown on the printer page
+let task = "scan";         // which task is open on the printer page
+let password = null;       // that printer's admin password: memory only, cleared on leaving
+let checking = false;
+let statusSeq = 0;
+let isUp = false;
+let lastCheck = 0;
+let lastAnnounced = "";
+
+// body: a plain object is sent as JSON, a File/Blob as the raw request body.
+async function api(path, { body, method, ms } = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms || (body ? 45000 : 15000));
+  const opts = { method: method || (body ? "POST" : "GET"), cache: "no-store", signal: ctrl.signal };
+  if (body) {
+    const raw = body instanceof Blob;
+    opts.headers = { "Content-Type": raw ? (body.type || "application/octet-stream") : "application/json" };
+    opts.body = raw ? body : JSON.stringify(body);
+  }
+  try {
+    const res = await fetch(path, opts);
+    const data = await res.json().catch(() => ({}));
+    return { status: res.status, data };
+  } catch (e) {
+    return { status: 0, data: {}, timedOut: e.name === "AbortError" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function errText(r, slow) {
+  if (r.status === 0) return r.timedOut ? slow : APP_DOWN;
+  const base = r.data.error || `Unexpected reply (HTTP ${r.status}). Try again.`;
+  return r.data.activity ? `${base} ${activityText(r.data.activity)}` : base;
+}
+
+// "The printer's screen says "Stack Copies:01". Running from this app: Scanning a page (from 192.168.1.71, 40 s)."
+function activityText(a) {
+  const parts = [];
+  const lcd = String(a.lcd || "").trim();
+  if (lcd) parts.push(`The printer's screen says "${lcd}".`);
+  const jobs = Array.isArray(a.jobs) ? a.jobs : [];
+  if (jobs.length) parts.push("Running from this app: " + jobs.map(jobText).join("; ") + ".");
+  return parts.join(" ");
+}
+const jobText = (j) => `${j.kind} (from ${j.from}, ${j.seconds < 60 ? j.seconds + " s" : Math.round(j.seconds / 60) + " min"})`;
+
+// Build DOM from scan data without innerHTML (names come from the network).
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...kids.flat().filter((c) => c != null && c !== false));
+  return el;
+}
+
+function say(el, text, kind, link) {
+  el.className = "msg" + (kind ? " " + kind : "");
+  el.textContent = text;
+  if (link) el.append(h("a", { href: link.href }, link.text));
+}
+
+function busy(btn, on, label) {
+  if (on) { btn.dataset.label = btn.textContent; btn.textContent = label; }
+  else if (btn.dataset.label) btn.textContent = btn.dataset.label;
+  btn.disabled = on;
+}
+
+const levelOf = (l) => (LEVELS[l] ? l : "unknown");
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const nameOf = (p) => p.name || p.model || p.id;
+const isUsb = (p) => !!p && p.transport === "usb";
+// "at 192.168.1.50", or "on USB · cable to this computer"
+const whereOf = (p) => isUsb(p)
+  ? [" on ", h("span", { class: "mono" }, "USB"), " · cable to this computer"]
+  : [" at ", h("span", { class: "mono" }, p.host || "unknown address")];
+const fileName = (f) => String(f || "").split(/[\\/]/).pop();
+const dirOf = (f) => String(f || "").replace(/[\\/][^\\/]*$/, "");
+
+// Word-wrap into 16-character lines, like the printer's LCD.
+function lcdLines(text) {
+  const lines = [];
+  let line = "";
+  for (let w of String(text || "").split(/\s+/).filter(Boolean)) {
+    while (w.length > 16) {
+      if (line) { lines.push(line); line = ""; }
+      lines.push(w.slice(0, 16));
+      w = w.slice(16);
+    }
+    if (!w) continue;
+    if (!line) line = w;
+    else if (line.length + 1 + w.length <= 16) line += " " + w;
+    else { lines.push(line); line = w; }
+  }
+  if (line) lines.push(line);
+  while (lines.length < 2) lines.push("");
+  return lines.join("\n");
+}
+
+// --- routing ----------------------------------------------------------------
+
+async function route(initial) {
+  const seq = ++routeSeq;
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map((s) => {
+    try { return decodeURIComponent(s); } catch (_) { return s; }
+  });
+  const next = parts[0] === "add" ? "add" : parts[0] === "p" && parts[1] ? "printer" : "home";
+  const samePrinter = next === "printer" && view === "printer" && cur && cur.id === parts[1];
+  if (next !== "printer" || (cur && cur.id !== parts[1])) leavePrinter();
+  view = next;
+  for (const v of ["home", "add", "printer"]) $("v-" + v).hidden = v !== view;
+  for (const [id, v] of [["nav-home", "home"], ["nav-add", "add"]]) {
+    if (view === v) $(id).setAttribute("aria-current", "page"); else $(id).removeAttribute("aria-current");
+  }
+  if (view !== "home") say($("home-msg"), "");
+
+  if (view === "home") await showHome(seq);
+  else if (view === "add") showAdd(parts[1], parts[2]);
+  else {
+    showTask(TASKS.includes(parts[2]) ? parts[2] : "scan");
+    setKey = task === "settings" ? parts[3] || "" : "";
+    await showPrinter(parts[1], seq);
+    if (task === "scan" && cur && seq === routeSeq) { loadScanOptions(false); loadWork(); }
+    if (task === "settings" && cur && seq === routeSeq) showSettingsView();
+    if (task === "print" && cur && seq === routeSeq) renderJobs();
+  }
+
+  if (initial || seq !== routeSeq) return;
+  if (samePrinter && task === "settings" && password && setKey) pageHeading().focus();
+  else if (samePrinter) $("task-" + task).querySelector("h2").focus();
+  else $("v-" + view).querySelector("h1").focus();
+}
+
+window.addEventListener("hashchange", () => route(false));
+
+async function loadSaved() {
+  const r = await api("/api/printers");
+  if (r.status === 200) {
+    saved = r.data.printers || [];
+    savedLoaded = true;
+  }
+  return r;
+}
+
+const isSaved = (p) => (savedLoaded ? saved.some((s) => s.id === p.id) : !!p.saved);
+
+// --- saved printers -----------------------------------------------------------
+
+async function showHome(seq) {
+  document.title = "Saved printers · Printer Control Center";
+  $("home-loading").hidden = savedLoaded;
+  $("home-error").hidden = true;
+  if (savedLoaded) renderHome();
+  const before = JSON.stringify(saved);
+  const r = await loadSaved();
+  if (seq !== routeSeq) return;
+  $("home-loading").hidden = true;
+  if (r.status !== 200) {
+    $("home-error-msg").textContent = errText(r, "Loading took too long. Try again.");
+    $("home-error").hidden = false;
+    $("home-list").replaceChildren();
+    $("home-empty").hidden = true;
+    $("home-add").hidden = true;
+    $("home-files").hidden = true;
+    return;
+  }
+  if (JSON.stringify(saved) !== before || !$("home-list").children.length) renderHome();
+}
+
+function renderHome() {
+  $("home-empty").hidden = saved.length > 0;
+  $("home-add").hidden = saved.length === 0;
+  $("home-list").replaceChildren(...saved.map(homeCard));
+  const dir = saved.length ? dirOf(saved[0].file) : "";
+  $("home-files").hidden = !dir;
+  $("home-dir").textContent = dir;
+}
+
+// The printer's Title Case ("Auto Power Off") in the app's sentence case. Only plain
+// capitalised words change, so Wi-Fi, NetBIOS, IPv6 and TCP/IP stay as they are.
+const sentence = (t) => String(t || "").split(" ").map((w, i) => (i && /^[A-Z][a-z]+$/.test(w) ? w.toLowerCase() : w)).join(" ");
+
+// Every supply the printer reports (toner, drum, or one per ink), else the toner estimate.
+function suppliesOf(d) {
+  const list = Array.isArray(d.supplies) && d.supplies.length ? d.supplies
+    : typeof d.toner === "number" ? [{ name: "Toner", percent: d.toner }] : [];
+  return list.map((x) => ({ name: sentence(x.name || "Supply"), pct: Math.max(0, Math.min(100, Math.round(Number(x.percent) || 0))) }));
+}
+const isLow = (pct) => pct <= 20;
+const pctText = (pct) => `${pct}%` + (isLow(pct) ? ", low" : "");
+function bar(pct) {
+  return h("span", { class: "bar" + (isLow(pct) ? " low" : ""), "aria-hidden": "true" }, h("span", { style: `width:${pct}%` }));
+}
+
+const FA = {"rotate": {"vb": "0 0 512 512", "d": "M105.1 202.6c7.7-21.8 20.2-42.3 37.8-59.8c62.5-62.5 163.8-62.5 226.3 0L386.3 160 352 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l111.5 0c0 0 0 0 0 0l.4 0c17.7 0 32-14.3 32-32l0-112c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 35.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5zM39 289.3c-5 1.5-9.8 4.2-13.7 8.2c-4 4-6.7 8.8-8.1 14c-.3 1.2-.6 2.5-.8 3.8c-.3 1.7-.4 3.4-.4 5.1L16 432c0 17.7 14.3 32 32 32s32-14.3 32-32l0-35.1 17.6 17.5c0 0 0 0 0 0c87.5 87.4 229.3 87.4 316.7 0c24.4-24.4 42.1-53.1 52.9-83.8c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.5 62.5-163.8 62.5-226.3 0l-.1-.1L125.6 352l34.4 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L48.4 288c-1.6 0-3.2 .1-4.8 .3s-3.1 .5-4.6 1z"}, "lock": {"vb": "0 0 448 512", "d": "M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"}, "xmark": {"vb": "0 0 384 512", "d": "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"}, "folder": {"vb": "0 0 512 512", "d": "M64 480H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H288c-10.1 0-19.6-4.7-25.6-12.8L243.2 57.6C231.1 41.5 212.1 32 192 32H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64z"}, "offline": {"vb": "0 0 640 512", "d": "M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L489.3 358.2l90.5-90.5c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114l-96 96-31.9-25C430.9 239.6 420.1 175.1 377 132c-52.2-52.3-134.5-56.2-191.3-11.7L38.8 5.1zM239 162c30.1-14.9 67.7-9.9 92.8 15.3c20 20 27.5 48.3 21.7 74.5L239 162zM406.6 416.4L220.9 270c-2.1 39.8 12.2 80.1 42.2 110c38.9 38.9 94.4 51 143.6 36.3zm-290-228.5L60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5l61.8-61.8-50.6-39.9z"}, "unplugged": {"vb": "0 0 576 512", "d": "M96 0C78.3 0 64 14.3 64 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM288 0c-17.7 0-32 14.3-32 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l0 32c0 77.4 55 142 128 156.8l0 67.2c0 17.7 14.3 32 32 32s32-14.3 32-32l0-67.2c12.3-2.5 24.1-6.4 35.1-11.5c-2.1-10.8-3.1-21.9-3.1-33.3c0-80.3 53.8-148 127.3-169.2c.5-2.2 .7-4.5 .7-6.8c0-17.7-14.3-32-32-32L32 160zM432 512a144 144 0 1 0 0-288 144 144 0 1 0 0 288zm59.3-180.7L454.6 368l36.7 36.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L432 390.6l-36.7 36.7c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6L409.4 368l-36.7-36.7c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0L432 345.4l36.7-36.7c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6z"}, "copy": {"vb": "0 0 448 512", "d": "M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"}, "back": {"vb": "0 0 448 512", "d": "M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"}, "right": {"vb": "0 0 256 512", "d": "M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z"}, "down": {"vb": "0 0 320 512", "d": "M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z"}};
+function fa(name, cls) {
+  const NS = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", FA[name].vb);
+  s.setAttribute("class", "fa" + (cls ? " " + cls : ""));
+  s.setAttribute("aria-hidden", "true");
+  s.setAttribute("focusable", "false");
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", FA[name].d);
+  s.append(p);
+  return s;
+}
+function homeCard(p) {
+  const screen = h("pre", null, lcdLines(""));
+  const lcd = h("div", { class: "lcd small dim", role: "img", "aria-label": "Printer screen: not checked yet" }, screen);
+  const state = h("p", { class: "state muted" }, "Checking…");
+  const toner = h("p", { class: "meta toner-line" });
+  api(`/api/printers/${enc(p.id)}/status`).then((r) => {
+    if (!state.isConnected) return;
+    if (r.status === 200) {
+      const level = levelOf(r.data.level);
+      screen.textContent = lcdLines(r.data.lcd);
+      lcd.classList.remove("dim");
+      lcd.setAttribute("aria-label", "Printer screen: " + (r.data.lcd || "blank"));
+      state.className = "state level";
+      state.dataset.level = level;
+      state.textContent = LEVELS[level];
+      const sup = suppliesOf(r.data);
+      toner.className = "mini-supplies toner-line";
+      toner.replaceChildren(...(sup.length ? sup.map((x) => h("span", { class: "item" + (isLow(x.pct) ? " supply-low" : "") },
+        x.name, bar(x.pct), pctText(x.pct))) : [r.data.supplies_note || "Supplies unknown"]));
+    } else {
+      lcd.setAttribute("aria-label", "Printer screen: not reachable");
+      state.className = "state level";
+      state.dataset.level = "error";
+      const why = isUsb(p) ? errText(r, "No answer over USB in time.") : `Can't reach it at ${p.host}.`;
+      lcd.classList.add("off", isUsb(p) ? "usb" : "net");
+      state.textContent = isUsb(p) ? "Unplugged" : "Offline";
+      state.title = why;
+      state.append(h("span", { class: "vh" }, ": " + why));
+      toner.replaceChildren(isUsb(p) ? "" : h("a", { class: "above find", href: "#/add/brother/all", "aria-label": "Scan again to find its new address", title: "Scan again to find its new address" }, fa("rotate"), "Find"));
+    }
+  });
+  return h("li", { class: "card link-card printer-card", "data-id": p.id, title: "File " + (fileName(p.file) || "unknown") },
+    lcd,
+    h("h2", null, h("a", { class: "stretch", href: "#/p/" + enc(p.id) }, nameOf(p))),
+    h("p", { class: "meta where" }, p.model || "Printer", ...whereOf(p)),
+    h("div", { class: "st" }, state, toner),
+    h("span", { class: "go", "aria-hidden": "true" }, "Open"));
+}
+
+$("home-retry").addEventListener("click", () => route(false));
+
+// --- add a printer ----------------------------------------------------------
+
+function showAdd(brand, series) {
+  if (brand && brand.toLowerCase() !== "brother") { location.replace("#/add"); return; }
+  addStep = !brand ? "brand" : !series ? "series" : "found";
+  addSeries = (series || "").toUpperCase();
+  document.title = "Add a printer · Printer Control Center";
+  if (!savedLoaded) loadSaved().then(() => { if (view === "add") renderAdd(); });
+  const stale = Date.now() - scan.at > 60000;
+  if (scan.state === "idle" || (addStep === "brand" && stale)) startScan();
+  else renderAdd();
+}
+
+async function startScan() {
+  if (scan.state === "scanning") return;
+  scan.state = "scanning";
+  renderAdd();
+  const r = await api("/api/discover", { ms: 30000 });
+  scan.at = Date.now();
+  if (r.status === 200) {
+    scan.state = "done";
+    scan.printers = r.data.printers || [];
+  } else {
+    scan.state = "error";
+    scan.error = errText(r, "The scan took too long. Try again.");
+  }
+  if (view === "add") renderAdd();
+}
+
+$("scan-again").addEventListener("click", startScan);
+$("found-rescan").addEventListener("click", startScan);
+
+const isBrother = (p) => String(p.brand || "").toLowerCase() === "brother";
+const inSeries = (p, code) => isBrother(p) && String(p.series).toUpperCase() === code;
+
+function countText(n) {
+  if (scan.state === "scanning") return "Scanning…";
+  return n ? `${n} found` : "None found";
+}
+
+function linkCard(href, title, desc, n, extra, titleClass) {
+  const quiet = !n && scan.state !== "scanning";
+  return h("li", { class: "card link-card pick" + (quiet ? " muted-card" : ""), title: desc },
+    h("span", { class: "pick-mark", "aria-hidden": "true" }),
+    h("h2", { class: titleClass }, h("a", { class: "stretch", href }, title)),
+    h("p", { class: "vh" }, desc),
+    h("p", { class: "count" + (quiet ? " none" : "") }, countText(n)),
+    extra,
+    h("span", { class: "go", "aria-hidden": "true" }, "Choose " + title));
+}
+
+function renderSteps() {
+  const series = addSeries === "ALL" ? "Any series" : addSeries;
+  const steps = [
+    ["brand", "Brand", "#/add", addStep === "brand" ? "" : "Brother"],
+    ["series", "Series", "#/add/brother", addStep === "found" ? series : ""],
+    ["found", "Printer", null, ""],
+  ];
+  const at = steps.findIndex((s) => s[0] === addStep);
+  $("steps").replaceChildren(...steps.map(([, label, href, value], i) => {
+    const k = h("span", { class: value ? "k has-v" : "k" }, label);
+    return h("li", { "data-cur": i === at },
+      i < at ? h("span", { class: "done" }, k, h("a", { class: "v", href, "aria-label": `${label}: ${value}, change` }, value))
+        : i === at ? h("span", { class: "cur", "aria-current": "step" }, k, value && h("span", { class: "v" }, value))
+        : h("span", { class: "todo" }, k));
+  }));
+}
+
+function renderAdd() {
+  renderSteps();
+  $("scan-again").hidden = false;
+  const scanning = scan.state === "scanning";
+  const btn = $("scan-again");
+  btn.disabled = scanning;
+  btn.textContent = scanning ? "Scanning…" : "Scan again";
+  btn.className = !scanning && !scan.printers.length ? "" : "linkish";
+  $("found-rescan").disabled = scanning;
+  const st = $("scan-status");
+  st.className = scan.state === "error" ? "err" : "";
+  st.textContent = scanning ? "Scanning the network for printers…"
+    : scan.state === "error" ? `Couldn't scan the network. ${scan.error}`
+    : scan.printers.length ? `Found ${plural(scan.printers.length, "printer")}.`
+    : "No printers found on this network or USB.";
+
+  $("add-brand").hidden = addStep !== "brand";
+  $("add-series").hidden = addStep !== "series";
+  $("add-found").hidden = addStep !== "found";
+  const brother = scan.printers.filter(isBrother);
+
+  if (addStep === "brand") {
+    $("add-h").textContent = "Choose a brand";
+    const others = {};
+    for (const p of scan.printers) if (!isBrother(p)) {
+      const b = p.brand || "Unknown brand";
+      others[b] = (others[b] || 0) + 1;
+    }
+    $("brand-list").replaceChildren(
+      linkCard("#/add/brother", "Brother", "Status, supplies, scanning and every setting", brother.length,
+        h("p", { class: "models" }, "DCP · HL · MFC"), "series-code"),
+      ...Object.keys(others).sort().map((b) => h("li", { class: "card off" },
+        h("h2", null, b),
+        h("p", { class: "meta" }, "Found on this network, but can't be set up here yet."),
+        h("p", { class: "count" }, `${others[b]} on this network`))));
+  } else if (addStep === "series") {
+    $("add-h").textContent = "Choose a series";
+    const count = (code) => brother.filter((p) => inSeries(p, code)).length;
+    const order = SERIES.slice().sort((a, b) => (count(b.code) > 0) - (count(a.code) > 0));
+    $("series-list").replaceChildren(...order.map((s) => {
+      const found = brother.filter((p) => inSeries(p, s.code));
+      const models = [...new Set(found.map((p) => p.model).filter(Boolean))];
+      return linkCard("#/add/brother/" + s.code.toLowerCase(), s.code, s.desc, found.length,
+        models.length ? h("p", { class: "models" }, models.join(", ")) : null, "series-code");
+    }));
+  } else {
+    renderFound();
+  }
+}
+
+function renderFound() {
+  const all = addSeries === "ALL";
+  $("add-h").textContent = all ? "Every printer found" : `Choose your ${addSeries} printer`;
+  const list = all ? scan.printers : scan.printers.filter((p) => inSeries(p, addSeries));
+  const box = $("found-list");
+  if (all) {
+    const groups = {};
+    for (const p of list) (groups[p.series ? String(p.series).toUpperCase() : "Other models"] ||= []).push(p);
+    const order = Object.keys(groups).sort((a, b) => (a === "Other models") - (b === "Other models") || a.localeCompare(b));
+    box.replaceChildren(...order.flatMap((g) => [
+      h("h2", { class: "group-h" }, g),
+      h("ul", { class: "grid" }, groups[g].map((p) => printerCard(p, "h3"))),
+    ]));
+  } else {
+    box.replaceChildren(h("ul", { class: "grid" }, list.map((p) => printerCard(p, "h2"))));
+  }
+  const empty = scan.state !== "scanning" && list.length === 0;
+  $("found-empty").hidden = !empty;
+  $("addr-label").textContent = list.length ? "Not in the list? Enter the printer's address" : "Or enter the printer's address";
+  $("found-all").hidden = all || !scan.printers.length;
+  $("scan-again").hidden = empty;
+  $("found-empty-text").textContent = all ? "No printers found." : `No ${addSeries} printers found.`;
+  $("found-other").hidden = all || !scan.printers.length;
+  if (empty && !scan.printers.length) {
+    $("add-h").textContent = "No printers answered";
+    $("found-empty-text").textContent = "Nothing on this network or USB answered the scan.";
+    $("scan-status").textContent = "";
+  }
+  if (empty && !all && scan.state === "done" && scan.printers.length) {
+    $("scan-status").textContent = `${plural(scan.printers.length, "printer")} found, none are ${addSeries}.`;
+  }
+}
+
+function printerCard(p, hTag) {
+  const msg = h("p", { class: "msg", role: "status" });
+  const isIn = isSaved(p);
+  const file = isIn ? (saved.find((s) => s.id === p.id) || p).file : "";
+  let action;
+  if (isIn) {
+    action = h("a", { class: "button secondary action", href: "#/p/" + enc(p.id) }, "Open");
+  } else if (!p.supported) {
+    action = h("p", { class: "meta action" }, "Can't be set up here yet.");
+  } else {
+    action = h("button", { type: "button", class: "action", onclick: (e) => addPrinter(p, e.currentTarget, msg) }, "Add this printer");
+  }
+  return h("li", { class: p.supported ? "card" : "card off" },
+    h(hTag, null, nameOf(p)),
+    isIn && h("span", { class: "badge" }, "Saved"),
+    h("p", { class: "meta" }, p.model || p.brand || "Printer", ...whereOf(p)),
+    p.supported && h("p", { class: "file-line" },
+      isIn ? "Saved as " : "Adding saves ", h("code", null, fileName(file) || `${p.id}.json`), " on this computer."),
+    action, msg);
+}
+
+async function addPrinter(p, btn, msg) {
+  say(msg, "");
+  busy(btn, true, "Adding…");
+  const r = await api("/api/printers", { body: { id: p.id } });
+  busy(btn, false);
+  if (r.status === 200 && r.data.printer) {
+    saved = saved.filter((s) => s.id !== r.data.printer.id).concat(r.data.printer);
+    location.hash = "#/p/" + enc(r.data.printer.id);
+  } else {
+    say(msg, errText(r, "No answer in time. Try again."), "err");
+  }
+}
+
+// For when the scan misses it: the server reads that address's status page.
+$("addr-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  clearErrors(form);
+  $("addr-hint").hidden = false;
+  const host = $("addr").value.trim();
+  if (!IPV4.test(host)) { setError("addr", "Enter four numbers with dots between them, like 192.168.1.50."); $("addr").focus(); return; }
+  const btn = $("addr-btn");
+  busy(btn, true, "Finding…");
+  const r = await api("/api/printers/by-address", { body: { host } });
+  busy(btn, false);
+  if (r.status === 200 && r.data.printer) {
+    saved = saved.filter((s) => s.id !== r.data.printer.id).concat(r.data.printer);
+    location.hash = "#/p/" + enc(r.data.printer.id);
+  } else {
+    setError("addr", (r.data.errors && r.data.errors.host) || errText(r, `No answer from ${host} in time. Check the address, then try again.`));
+    // The not-found message already says where the printer shows its address.
+    $("addr-hint").hidden = r.status === 404;
+    $("addr").focus();
+  }
+});
+
+// --- printer page -----------------------------------------------------------
+
+const P = (rest) => `/api/printers/${enc(cur.id)}/${rest}`;
+
+function showTask(name) {
+  task = name;
+  for (const t of TASKS) {
+    $("task-" + t).hidden = t !== name;
+    if (t === name) $("t-" + t).setAttribute("aria-current", "page"); else $("t-" + t).removeAttribute("aria-current");
+  }
+}
+
+function setTaskLinks(id) {
+  const base = "#/p/" + enc(id);
+  $("t-scan").href = base;
+  $("t-print").href = base + "/print";
+  $("t-settings").href = base + "/settings";
+  $("set-back").href = base + "/settings";
+  $("t-buttons").href = base + "/buttons";
+  $("pw-buttons").href = base + "/buttons";
+  $("down-buttons").href = base + "/buttons";
+  $("down-buttons2").href = base + "/buttons";
+  $("usb-buttons").href = base + "/buttons";
+}
+
+async function showPrinter(id, seq) {
+  if (cur && cur.id === id) return;
+  if (!savedLoaded || !saved.some((s) => s.id === id)) {
+    const r = await loadSaved();
+    if (seq !== routeSeq) return;
+    if (r.status !== 200) return printerMissing(errText(r, "Loading took too long. Try again."));
+  }
+  const p = saved.find((s) => s.id === id);
+  if (!p) return printerMissing("This printer isn't saved on this computer. Add it again to use it here.");
+  cur = p;
+  $("p-missing").hidden = true;
+  $("p-body").hidden = false;
+  $("p-sub").hidden = false;
+  $("p-name").textContent = nameOf(p);
+  $("p-model").textContent = p.model || "Printer";
+  showHost();
+  $("down-net").hidden = isUsb(p);
+  $("down-usb").hidden = !isUsb(p);
+  const f = p.file || "";
+  // Break the folder only after a slash, and keep the file name whole.
+  const dirParts = f ? dirOf(f).split("/").flatMap((d) => [d + "/", h("wbr")]) : [];
+  $("p-file").replaceChildren(...dirParts, h("b", null, fileName(f) || "unknown"));
+  $("p-fname").textContent = fileName(f) || p.id + ".json";
+  resetScan();
+  loadSaveTo();
+  setTaskLinks(p.id);
+  document.title = `${nameOf(p)} · Printer Control Center`;
+  isUp = false;
+  checking = false;
+  refresh();
+}
+
+function printerMissing(text) {
+  $("p-name").textContent = "Printer not found";
+  document.title = "Printer not found · Printer Control Center";
+  $("p-sub").hidden = true;
+  $("p-body").hidden = true;
+  $("p-missing").hidden = false;
+  $("p-missing-msg").textContent = text;
+}
+
+function showHost() {
+  $("p-where").replaceChildren(...(cur ? whereOf(cur) : []));
+}
+
+function leavePrinter() {
+  if (!cur) return;
+  cur = null;
+  statusSeq++;
+  resetSettings();
+  showStatus("loading");
+  openSaveTo(false, false);
+  say($("saveto-msg"), "");
+  if (batch.id && !batch.paused) pauseBatch("Paused because you left this printer's page.");
+  stopWork();
+  lastAnnounced = "";
+}
+
+$("remove").addEventListener("click", async () => {
+  const p = cur;
+  const name = $("p-name").textContent;
+  if (!confirm(`Remove "${name}" from this computer?\n\nThis deletes its settings file:\n${p.file || p.id + ".json"}\n\nSaved scans and the printer itself aren't changed.`)) return;
+  const btn = $("remove");
+  busy(btn, true, "Removing…");
+  const r = await api(`/api/printers/${enc(p.id)}`, { method: "DELETE" });
+  busy(btn, false);
+  if (r.status === 200) {
+    saved = saved.filter((s) => s.id !== p.id);
+    location.hash = "#/";
+    setTimeout(() => say($("home-msg"), `Removed "${name}" and deleted its file.`, "ok"), 0);
+  } else {
+    alert(errText(r, "No answer in time. Try again."));
+  }
+});
+
+// --- status -----------------------------------------------------------------
+
+// Counters and the rest of the maintenance page; the serial number stays one more click away.
+function renderMaintenance(sections) {
+  // The printer splits some tables into several sections with one title; show each title once.
+  const list = [];
+  for (const x of Array.isArray(sections) ? sections : []) {
+    if (!x || !Array.isArray(x.rows) || !x.rows.length) continue;
+    const same = list.find((y) => y.title === x.title);
+    if (same) same.rows = same.rows.concat(x.rows); else list.push({ title: x.title || "", rows: x.rows.slice() });
+  }
+  $("maint").hidden = !list.length;
+  const rows = (x) => h("dl", { class: "facts" }, x.rows.flatMap((r) => [h("dt", null, sentence(r.label)), h("dd", null, String(r.value || ""))]));
+  $("maint-body").replaceChildren(...list.map((x) => /node information/i.test(x.title || "")
+    ? h("details", null, h("summary", null, `${sentence(x.title)} (serial number)`), rows(x))
+    : h("div", null, x.title ? h("h4", null, sentence(x.title)) : null, rows(x))));
+}
+
+function announce(text) {
+  if (text === lastAnnounced) return;
+  lastAnnounced = text;
+  $("st-live").textContent = text;
+}
+
+function showStatus(which) {
+  $("st-loading").hidden = which !== "loading";
+  $("st-up").hidden = which !== "up";
+  $("st-down").hidden = which !== "down";
+  $("st-off").hidden = which !== "down";
+  $("st-off").querySelector(".lcd").classList.toggle("usb", isUsb(cur));
+  $("p-off").hidden = which !== "down";
+  // The banner's Refresh is the one to press while the printer is down.
+  $("refresh").hidden = which === "down";
+  // One banner says the printer is down; the tabs only add a line where it matters.
+  // A USB printer's settings pages are only on the network: explain instead of unlocking.
+  const usb = isUsb(cur);
+  $("set-usb").hidden = !usb;
+  $("set-down").hidden = which !== "down" || password !== null || usb;
+  $("unlock-form").hidden = password !== null || which === "down" || usb;
+  if (which === "down") $("opt-error").hidden = true;
+}
+
+async function refresh() {
+  if (!cur || checking) return;
+  checking = true;
+  const seq = ++statusSeq;
+  for (const id of ["refresh", "retry"]) { $(id).disabled = true; $(id).textContent = "Checking…"; }
+  if (!isUp) { showStatus("loading"); announce("Checking the printer…"); }
+
+  const r = await api(P("status"));
+  if (seq !== statusSeq) return; // left this printer meanwhile
+
+  checking = false;
+  lastCheck = Date.now();
+  for (const id of ["refresh", "retry"]) { $(id).disabled = false; $(id).textContent = "Refresh"; }
+
+  if (r.status === 200) {
+    const d = r.data;
+    isUp = true;
+    const level = levelOf(d.level);
+    $("lcd").textContent = lcdLines(d.lcd);
+    $("level").dataset.level = level;
+    $("level").textContent = LEVELS[level];
+    const sup = suppliesOf(d);
+    const low = sup.filter((x) => isLow(x.pct));
+    // Over USB there's no toner level, only the page counter (also the only maintenance row).
+    const pages = typeof d.page_count === "number" ? d.page_count.toLocaleString() : "";
+    const note = !sup.length && d.supplies_note ? d.supplies_note : "";
+    $("st-sum").textContent = sup.length ? sup.map((x) => `${x.name} ${pctText(x.pct)}`).join(" · ")
+      : [pages && `Page counter ${pages}`, note].filter(Boolean).join(" · ");
+    $("st-sum").className = "st-sum" + (low.length ? " supply-low" : "");
+    $("supplies-list").replaceChildren(...(sup.length ? sup : [{ name: "Toner", pct: null }]).flatMap((x) => [
+      h("dt", null, x.name),
+      h("dd", { class: "toner" }, x.pct === null ? note || "Unknown"
+        : [bar(x.pct), h("span", { class: isLow(x.pct) ? "supply-low" : "" }, pctText(x.pct))]),
+    ]), ...(pages ? [h("dt", null, "Page counter"), h("dd", null, pages)] : []));
+    renderMaintenance(pages && isUsb(cur) ? [] : d.maintenance);
+    loadJobs(seq);
+    $("checked").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    showStatus("up");
+    if (task === "scan" && !scanOpts && $("opt-loading").hidden) loadScanOptions(false);
+    announce(`Printer screen says ${d.lcd || "nothing"}. ${LEVELS[level]}.`);
+  } else {
+    isUp = false;
+    const msg = r.status === 502 && !isUsb(cur) ? `Can't reach the printer at ${cur.host}.` : errText(r, "The printer didn't answer in time.");
+    $("down-msg").textContent = msg;
+    $("down-word").textContent = isUsb(cur) ? "Unplugged" : "Offline";
+    $("down-icon").className = "down-icon " + (isUsb(cur) ? "usb" : "net");
+    showStatus("down");
+    announce(msg);
+  }
+}
+
+// "Now: Scanning a page (from 192.168.1.71, 40 s)" while this app uses the printer.
+async function loadJobs(seq) {
+  const r = await api(P("jobs"), { ms: 10000 });
+  if (seq !== statusSeq) return;
+  const jobs = r.status === 200 && Array.isArray(r.data.jobs) ? r.data.jobs : [];
+  $("now-line").textContent = jobs.length ? "Now: " + jobs.map(jobText).join("; ") : "";
+  $("now-line").hidden = !jobs.length;
+}
+
+// Scan and print: the copy the app makes.
+$("cp-paper").replaceChildren(...[...$("paper").options].map((o) => o.cloneNode(true)));
+$("cp-paper").value = "A4";
+$("cp-btn").addEventListener("click", async () => {
+  const btn = $("cp-btn"), msg = $("cp-msg");
+  const copies = Number($("cp-copies").value);
+  if (!(copies >= 1 && copies <= 99)) { say(msg, "Copies: 1 to 99.", "err"); $("cp-copies").focus(); return; }
+  btn.disabled = true;
+  btn.textContent = "Scanning, then printing…";
+  say(msg, "Scanning the page on the glass, then sending it to the printer. About 15 to 30 seconds.");
+  const r = await api(P("copy"), { body: { copies, paper: $("cp-paper").value, dpi: Number($("cp-dpi").value),
+    toner_save: $("cp-toner").checked, auto_rotate: $("cp-rotate").checked }, ms: 300000 });
+  btn.disabled = false;
+  btn.textContent = "Scan and print";
+  if (r.status === 200) {
+    const d = r.data;
+    say(msg, `Sent to the printer: ${d.sheets} sheet × ${d.copies} ${d.copies > 1 ? "copies" : "copy"}, ${d.paper}.${turnedText(d.rotated)}`, "ok");
+    if (d.preview) { $("cp-preview-img").src = d.preview; $("cp-preview").hidden = false; }
+  } else {
+    say(msg, errText(r, "The scanner or printer didn't answer in time."), "err");
+  }
+});
+
+$("refresh").addEventListener("click", refresh);
+$("st-more").addEventListener("click", () => {
+  const open = !$("p-status").classList.contains("open");
+  $("p-status").classList.toggle("open", open);
+  $("st-more").setAttribute("aria-expanded", String(open));
+  $("st-more").textContent = open ? "Hide supplies and counters" : "Supplies and counters";
+});
+$("retry").addEventListener("click", refresh);
+setInterval(() => { if (view === "printer" && !document.hidden) refresh(); }, 30000);
+document.addEventListener("visibilitychange", () => {
+  if (view === "printer" && !document.hidden && Date.now() - lastCheck > 30000) refresh();
+});
+
+// --- field errors -----------------------------------------------------------
+
+function setError(name, text) {
+  const err = $(name + "-err");
+  const input = name === "password" ? $("admin-pw") : $(name);
+  if (!err || !input) return false;
+  err.textContent = text;
+  err.hidden = false;
+  input.setAttribute("aria-invalid", "true");
+  return true;
+}
+
+function clearErrors(scope) {
+  scope.querySelectorAll(".field-error").forEach((el) => { el.hidden = true; el.textContent = ""; });
+  scope.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+}
+
+// Show {field: message} next to each field; returns messages with no field here.
+function showErrors(form, errors) {
+  const leftover = [];
+  for (const [name, text] of Object.entries(errors)) {
+    if (!form.querySelector("#" + name + "-err") || !setError(name, text)) leftover.push(text);
+  }
+  const first = form.querySelector("[aria-invalid='true']");
+  if (first) (first.tagName === "FIELDSET" ? first.querySelector("input") : first).focus();
+  return leftover;
+}
+
+// --- unlock / lock ----------------------------------------------------------
+
+function resetSettings() {
+  password = null;
+  $("passphrase").value = "";
+  $("wifi-sec").hidden = true;
+  $("net-sec").hidden = true;
+  $("unlocked").hidden = true;
+  $("browser").hidden = true;
+  pages = null;
+  pageData = null;
+  $("unlock-form").hidden = isUsb(cur);
+  $("admin-pw").value = "";
+  for (const id of ["unlock-form", "wifi-form", "net-form"]) clearErrors($(id));
+  for (const id of ["unlock-msg", "wifi-msg", "net-msg"]) say($(id), "");
+}
+
+function lock(errorText) {
+  resetSettings();
+  if (errorText) {
+    setError("password", errorText);
+    say($("unlock-msg"), "Settings locked. Enter the admin password again.", "err");
+  } else {
+    say($("unlock-msg"), "Settings locked.");
+  }
+  $("admin-pw").focus();
+}
+
+function fill(settings) {
+  $("ssid").value = (settings.wifi && settings.wifi.ssid) || "";
+  const net = settings.network || {};
+  document.querySelectorAll("input[name=method]").forEach((r) => { r.checked = r.value === net.method; });
+  $("ip").value = net.ip || "";
+  $("mask").value = net.mask || "";
+  $("gateway").value = net.gateway || "";
+  toggleStatic();
+}
+
+$("unlock-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const btn = $("unlock-btn");
+  clearErrors(form);
+  say($("unlock-msg"), "");
+  const pw = $("admin-pw").value;
+  if (!pw) { setError("password", "Enter the printer's admin password."); $("admin-pw").focus(); return; }
+
+  const forId = cur.id;
+  busy(btn, true, "Unlocking…");
+  const r = await api(P("settings"), { body: { password: pw } });
+  busy(btn, false);
+  if (!cur || cur.id !== forId) return; // left this printer meanwhile
+
+  if (r.status === 200) {
+    password = pw;
+    $("admin-pw").value = "";
+    fill(r.data);
+    form.hidden = true;
+    $("unlocked").hidden = false;
+    $("browser").hidden = false;
+    $("set-down").hidden = true;
+    say($("unlock-msg"), "");
+    showSettingsView();
+    loadPages(false);
+    (setKey ? pageHeading() : $("set-nav")).focus();
+  } else if (r.status === 401) {
+    setError("password", "That password didn't work. Check it and try again.");
+    $("admin-pw").focus();
+  } else {
+    say($("unlock-msg"), errText(r, "The printer didn't answer in time. Check that it's on, then try again."), "err");
+  }
+});
+
+$("lock").addEventListener("click", () => lock());
+
+// --- all settings: any page of the printer's menu, drawn from its fields --------
+
+let setKey = "";           // "" (list), "wifi", "ip", or a page path from the printer
+let pages = null;          // [{path, title, section, disconnects}] for cur
+let pageData = null;       // the page on screen: {path, title, disconnects, groups}
+const wide = matchMedia("(min-width: 1024px)");
+const keyHref = (k) => `#/p/${enc(cur.id)}/settings/${enc(k)}`;
+
+function pageHeading() {
+  const k = setKey || "wifi";
+  return k === "wifi" ? $("wifi-h") : k === "ip" ? $("net-h") : $("gen-h");
+}
+
+function showSettingsView() {
+  if (!cur || !password) return;
+  const key = setKey || (wide.matches ? "wifi" : "");
+  $("browser").dataset.view = key ? "page" : "list";
+  $("wifi-sec").hidden = key !== "wifi";
+  $("net-sec").hidden = key !== "ip";
+  $("gen-sec").hidden = !key || key === "wifi" || key === "ip";
+  renderList(key);
+  if (!$("gen-sec").hidden && (!pageData || pageData.path !== key)) loadPage(key);
+}
+wide.addEventListener("change", () => { if (view === "printer" && task === "settings") showSettingsView(); });
+
+function renderList(key) {
+  const link = (k, title) => h("li", null, h("a", { href: keyHref(k), "aria-current": k === key ? "page" : null }, title));
+  const sections = [["Quick", [["wifi", "Wi-Fi"], ["ip", "IP address"]]]];
+  const groups = [];
+  for (const pg of pages || []) {
+    let sec = groups.find((x) => x[0] === pg.section);
+    if (!sec) groups.push(sec = [pg.section || "Other", []]);
+    sec[1].push([pg.path, sentence(pg.title) || pg.path]);
+  }
+  // A section with one page would only repeat its own name; those share one group.
+  const single = groups.filter((g) => g[1].length === 1).flatMap((g) => g[1]);
+  for (const g of groups) if (g[1].length > 1) sections.push(g);
+  if (single.length) sections.push(["Printer menu", single]);
+  $("set-list").replaceChildren(...sections.flatMap(([name, items]) => [h("h3", null, name), h("ul", null, items.map(([k, t]) => link(k, t)))]));
+}
+
+async function loadPages(refresh) {
+  const forId = cur.id;
+  $("pages-error").hidden = true;
+  $("pages-loading").hidden = false;
+  $("pages-refresh").disabled = true;
+  const r = await api(P("pages"), { body: { password, refresh: !!refresh }, ms: 120000 });
+  if (!cur || cur.id !== forId || !password) return;
+  $("pages-loading").hidden = true;
+  $("pages-refresh").disabled = false;
+  if (r.status === 200) {
+    pages = r.data.pages || [];
+    showSettingsView();
+  } else if (r.status === 401) {
+    lock((r.data.errors && r.data.errors.password) || "Unlock settings again.");
+  } else {
+    $("pages-error-msg").textContent = errText(r, "The printer didn't answer in time. Check that it's on, then try again.");
+    $("pages-error").hidden = false;
+  }
+}
+$("pages-retry").addEventListener("click", () => loadPages(false));
+$("pages-refresh").addEventListener("click", () => loadPages(true));
+
+async function loadPage(path) {
+  const forId = cur.id;
+  const info = (pages || []).find((x) => x.path === path);
+  $("gen-h").textContent = info ? sentence(info.title) : "Settings page";
+  $("gen-form").hidden = true;
+  say($("gen-error"), "");
+  $("gen-loading").hidden = false;
+  const r = await api(P("page"), { body: { password, path }, ms: 60000 });
+  if (!cur || cur.id !== forId || !password || setKey !== path) return;
+  $("gen-loading").hidden = true;
+  if (r.status === 200) {
+    pageData = Object.assign({ path }, r.data);
+    $("gen-h").textContent = sentence(pageData.title) || $("gen-h").textContent;
+    renderPage();
+  } else if (r.status === 401) {
+    lock((r.data.errors && r.data.errors.password) || "Unlock settings again.");
+  } else {
+    say($("gen-error"), errText(r, "The printer didn't answer in time. Try again."), "err");
+  }
+}
+
+// One control per field type; ids come from the field name, labels from the printer.
+function control(f) {
+  const id = "g-" + f.name;
+  const why = f.locked ? h("p", { class: "hint", id: id + "-why" }, h("span", { class: "lock-tag" }, "Locked"), " ", f.locked) : null;
+  const dis = !!f.locked;
+  const desc = [why && id + "-why", f.type === "password" && id + "-hint"].filter(Boolean).join(" ") || null;
+  if (f.type === "checkbox") {
+    return h("div", { class: "field", "data-name": f.name },
+      h("label", { class: "switch" }, h("input", { type: "checkbox", id, name: f.name, role: "switch", checked: !!f.checked, disabled: dis, "aria-describedby": desc }), h("span", null, sentence(f.label))),
+      why);
+  }
+  if (f.type === "radio") {
+    return h("fieldset", { "aria-describedby": desc, disabled: dis, "data-name": f.name },
+      h("legend", null, sentence(f.label)),
+      h("div", { class: "choices" }, (f.options || []).map((o) => h("label", null,
+        h("input", { type: "radio", name: f.name, value: o.value, checked: o.value === f.value }), " ", o.label || o.value))),
+      why);
+  }
+  const input = f.type === "select"
+    ? h("select", { id, name: f.name, disabled: dis, "aria-describedby": desc },
+        (f.options || []).map((o) => h("option", { value: o.value, selected: o.value === f.value }, o.label || o.value)))
+    : h("input", { id, name: f.name, type: f.type === "password" ? "password" : "text", value: f.value || "",
+        maxlength: f.max_length || null, disabled: dis, autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-describedby": desc });
+  return h("div", { class: "field", "data-name": f.name }, h("label", { for: id }, sentence(f.label)), input,
+    f.type === "password" ? h("p", { class: "hint", id: id + "-hint" }, "Leave it as it is to keep the current password. Type a new one to change it.") : null,
+    why);
+}
+
+function renderPage() {
+  const d = pageData;
+  $("gen-fields").replaceChildren(...(d.groups || []).map((g) => h("div", { class: "fgroup" },
+    g.title ? h("h4", null, sentence(g.title)) : null, (g.fields || []).map(control))));
+  const empty = !(d.groups || []).some((g) => (g.fields || []).length);
+  if (empty) $("gen-fields").append(h("p", { class: "muted" }, "This page has nothing that can be changed from here."));
+  $("gen-note").hidden = !d.disconnects;
+  $("gen-form").hidden = false;
+  say($("gen-msg"), "");
+  countChanges();
+}
+
+// Only fields whose value differs from what the printer sent.
+function changes() {
+  const out = {};
+  for (const g of (pageData && pageData.groups) || []) for (const f of g.fields || []) {
+    if (f.locked) continue;
+    const form = $("gen-form");
+    if (f.type === "checkbox") {
+      const el = $("g-" + f.name);
+      if (el && el.checked !== !!f.checked) out[f.name] = el.checked;
+    } else if (f.type === "radio") {
+      const el = form.querySelector(`input[name="${CSS.escape(f.name)}"]:checked`);
+      if (el && el.value !== f.value) out[f.name] = el.value;
+    } else {
+      const el = $("g-" + f.name);
+      if (el && el.value !== (f.value || "")) out[f.name] = el.value;
+    }
+  }
+  return out;
+}
+
+function countChanges() {
+  const changed = changes();
+  const n = Object.keys(changed).length;
+  $("gen-fields").querySelectorAll("[data-name]").forEach((el) => el.classList.toggle("is-changed", el.dataset.name in changed));
+  $("gen-save").disabled = n === 0;
+  $("gen-undo").hidden = n === 0;
+  $("gen-count").textContent = n === 0 ? "No changes" : plural(n, "change");
+}
+$("gen-form").addEventListener("input", countChanges);
+$("gen-form").addEventListener("change", countChanges);
+$("gen-undo").addEventListener("click", () => { renderPage(); say($("gen-msg"), "Changes undone."); });
+
+$("gen-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const values = changes();
+  if (!Object.keys(values).length || !pageData) return;
+  if (!password) { lock("Unlock settings again to save."); return; }
+  if (pageData.disconnects && !confirm(`Saving "${sentence(pageData.title)}" takes the printer off the network for a moment.\n\nSave changes?`)) return;
+  const forId = cur.id;
+  const path = pageData.path;
+  const btn = $("gen-save");
+  busy(btn, true, "Saving…");
+  say($("gen-msg"), "");
+  const r = await api(P("page-save"), { body: { password, path, values } });
+  busy(btn, false);
+  if (!cur || cur.id !== forId) return;
+  if (r.status === 200) {
+    pageData = null;
+    await loadPage(path);
+    say($("gen-msg"), "Saved. These are the values the printer now has." + (r.data.note ? " " + r.data.note : ""), "ok");
+  } else if (r.status === 401) {
+    lock((r.data.errors && r.data.errors.password) || "The printer rejected the admin password. Enter it again.");
+  } else {
+    countChanges();
+    say($("gen-msg"), (r.data.errors && r.data.errors.form) || errText(r, "No answer yet. The change may still have gone through: reload this page to check."), "err");
+  }
+});
+
+// --- saving -----------------------------------------------------------------
+
+async function save({ form, btn, msg, path, body, localErrors, confirmText, onSuccess }) {
+  clearErrors(form);
+  say(msg, "");
+  if (Object.keys(localErrors).length) {
+    showErrors(form, localErrors);
+    return;
+  }
+  if (!password) { lock("Unlock settings again to save."); return; }
+  if (!confirm(confirmText)) return;
+
+  const forId = cur.id;
+  busy(btn, true, "Saving…");
+  const r = await api(P(path), { body: Object.assign({}, body, { password }) });
+  busy(btn, false);
+  if (!cur || cur.id !== forId) return;
+
+  if (r.status === 200) {
+    onSuccess(r.data);
+  } else if (r.status === 401) {
+    lock((r.data.errors && r.data.errors.password) || "The printer rejected the admin password. Enter it again.");
+  } else if (r.status === 422 && r.data.errors) {
+    const leftover = showErrors(form, r.data.errors);
+    if (leftover.length) say(msg, leftover.join(" "), "err");
+  } else {
+    say(msg, errText(r, "No answer yet. The change may still have gone through: check the printer's screen, then refresh."), "err");
+  }
+}
+
+$("pp-toggle").addEventListener("click", () => {
+  const input = $("passphrase");
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  $("pp-toggle").firstChild.textContent = show ? "Hide" : "Show";
+});
+
+$("wifi-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const ssid = $("ssid").value.trim();
+  const passphrase = $("passphrase").value;
+  const errors = {};
+  if (!ssid) errors.ssid = "Enter the network name (1 to 32 characters).";
+  if (!(passphrase.length >= 8 && passphrase.length <= 63) && !/^[0-9a-fA-F]{64}$/.test(passphrase)) {
+    errors.passphrase = "Wi-Fi passwords are 8 to 63 characters.";
+  }
+  save({
+    form: e.currentTarget, btn: $("wifi-btn"), msg: $("wifi-msg"),
+    path: "wifi", body: { ssid, passphrase }, localErrors: errors,
+    confirmText: `The printer will leave its current Wi-Fi and join "${ssid}".\n\n` +
+      "If the name or password is wrong, it will drop off the network and you'll need to fix it with the printer's buttons (see Panel buttons).\n\nSave Wi-Fi?",
+    onSuccess: (d) => {
+      $("passphrase").value = "";
+      say($("wifi-msg"), `Saved. The printer is joining "${ssid}". It may disappear from this page for a minute or two until it rejoins.${d.note ? " " + d.note : ""}`, "ok");
+    },
+  });
+});
+
+function method() {
+  const r = document.querySelector("input[name=method]:checked");
+  return r ? r.value : "";
+}
+
+function toggleStatic() {
+  const m = method();
+  $("static-fields").hidden = m !== "static";
+  $("net-note").textContent = m === "static"
+    ? "After saving, the printer moves to the address above, and its settings file follows it."
+    : m ? "After saving, the router may give the printer a new address. Scan again from Add a printer to find it." : "";
+}
+document.querySelectorAll("input[name=method]").forEach((r) => r.addEventListener("change", toggleStatic));
+
+$("net-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const m = method();
+  const ip = $("ip").value.trim();
+  const mask = $("mask").value.trim();
+  const gateway = $("gateway").value.trim();
+  const errors = {};
+  if (!m) errors.method = "Choose Auto, DHCP or Static.";
+  if (m === "static") {
+    if (!IPV4.test(ip)) errors.ip = "Enter four numbers with dots between them, like 192.168.1.50.";
+    if (!IPV4.test(mask)) errors.mask = "Enter a subnet mask like 255.255.255.0.";
+    if (!IPV4.test(gateway)) errors.gateway = "Enter your router's address, like 192.168.1.1.";
+  }
+  const rescan = "If the printer gets a new address, scan again from Add a printer to find it.";
+  save({
+    form: e.currentTarget, btn: $("net-btn"), msg: $("net-msg"),
+    path: "network", body: { method: m, ip, mask, gateway }, localErrors: errors,
+    confirmText: m === "static"
+      ? `The printer will move to ${ip}.\n\nIf that address doesn't fit your network, the printer will drop off and you'll need its buttons to fix it.\n\nSave IP settings?`
+      : `The printer will ask your router for an address and may move to a new one.\n\n${rescan}\n\nSave IP settings?`,
+    onSuccess: (d) => {
+      const note = d.note ? " " + d.note : "";
+      const link = { href: "#/add/brother/all", text: "Scan again" };
+      if (d.host) {
+        cur.host = d.host;
+        showHost();
+        say($("net-msg"), `Saved. The printer is now at ${d.host}, and its file has the new address.${note}`, "ok");
+      } else if (m === "static") {
+        say($("net-msg"), `Saved. The printer is moving to ${ip}.${note} If this page loses it, scan again to find it.`, "ok", link);
+      } else {
+        say($("net-msg"), `Saved.${note} ${rescan}`, "ok", link);
+      }
+    },
+  });
+});
+
+// --- scan from the printer, or read a file --------------------------------
+
+const OCR_MAX = 25 * 1024 * 1024;
+const OCR_TOO_BIG = "This file is over 25 MB. Scan at a lower resolution or save it as JPEG, then try again.";
+const DPI_DEFAULT = 300;
+const IMAGE_FORMATS = ["jpeg", "png", "heic", "tiff"];
+const FMT_LABEL = { pdf: "PDF", xlsx: "XLSX", csv: "CSV", tsv: "TSV", jpeg: "JPEG", png: "PNG", heic: "HEIC", tiff: "TIFF" };
+let scanOpts = null;       // {gray: [{dpi, scanned}], color: [...]} for scanOptsFor
+let scanOptsFor = "";
+
+const scanMode = () => document.querySelector("input[name=scan-mode]:checked").value;
+const eta = (dpi) => (dpi <= 300 ? "about 15 s" : dpi <= 600 ? "about 25 s" : "a minute or more");
+
+function dpiLabel(o) {
+  const [x, y] = o.scanned || [o.dpi, o.dpi];
+  return x === y ? `${o.dpi} dpi` : `${o.dpi} dpi (scanner reads ${x} × ${y}, widened)`;
+}
+
+// Only what the scanner reported for this mode; keep the pick, else the nearest lower one.
+function renderDpi() {
+  const list = ((scanOpts && scanOpts[scanMode()]) || []).slice().sort((a, b) => a.dpi - b.dpi);
+  const sel = $("dpi");
+  const want = Number(sel.value) || DPI_DEFAULT;
+  const lower = list.filter((o) => o.dpi <= want);
+  const pick = lower.length ? lower[lower.length - 1] : list[0];
+  sel.replaceChildren(...list.map((o) => h("option", { value: o.dpi, selected: pick && o.dpi === pick.dpi }, dpiLabel(o))));
+  const ok = list.length > 0;
+  sel.disabled = !ok;
+  $("scan-btn").disabled = !ok;
+  $("batch-start").disabled = !ok;
+  updateOptsSummary();
+  if (scanOpts && !ok) showOptError(`This scanner didn't list any resolutions in ${scanMode()}. Check the scanner again.`);
+}
+
+function showOptError(text) {
+  $("opt-error-msg").textContent = text;
+  $("opt-error").hidden = false;
+}
+
+async function loadScanOptions(refresh) {
+  if (!cur) return;
+  const forId = cur.id;
+  if (!refresh && scanOptsFor === forId && scanOpts) return renderDpi();
+  scanOpts = null;
+  scanOptsFor = forId;
+  $("opt-error").hidden = true;
+  $("opt-loading").hidden = false;
+  $("dpi-hint").hidden = true;
+  $("dpi").replaceChildren(h("option", null, "Checking the scanner…"));
+  updateOptsSummary();
+  $("dpi").disabled = $("scan-btn").disabled = $("batch-start").disabled = $("opt-check").disabled = true;
+  const r = await api(P("scan-options"), { method: refresh ? "POST" : "GET", ms: 90000 });
+  if (!cur || cur.id !== forId) return;
+  $("opt-loading").hidden = true;
+  $("opt-check").disabled = false;
+  $("dpi-hint").hidden = r.status !== 200;
+  if (r.status === 200) {
+    scanOpts = r.data || {};
+    renderDpi();
+  } else {
+    scanOptsFor = "";
+    $("dpi").replaceChildren();
+    showOptError(errText(r, "The scanner didn't answer in time. Check that the printer is on, then try again."));
+    // When the banner already says the printer is down, it carries the alarm and the retry.
+    const down = !$("st-down").hidden;
+    $("opt-error").hidden = down;
+    $("dpi").replaceChildren(h("option", null, "Not available"));
+    $("dpi-hint").hidden = true;
+    updateOptsSummary();
+  }
+}
+
+document.querySelectorAll("input[name=scan-mode]").forEach((r) => r.addEventListener("change", renderDpi));
+$("opt-retry").addEventListener("click", () => loadScanOptions(false));
+$("opt-check").addEventListener("click", () => loadScanOptions(true));
+
+// Output files: several at once, at least one, remembered per printer on this device.
+const fmtBoxes = () => [...document.querySelectorAll("input[name=fmt]")];
+const formats = () => fmtBoxes().filter((b) => b.checked).map((b) => b.value);
+const fmtKey = () => "pcc.formats." + (cur ? cur.id : "");
+const FORMATS_HINT = "Choose one or more. One always stays ticked.";
+
+function guardFormats() {
+  const on = formats();
+  $("formats-hint").textContent = FORMATS_HINT;
+  $("formats-hint").classList.remove("said");
+  try { localStorage.setItem(fmtKey(), on.join(",")); } catch (_) { /* storage blocked: keep it for this visit */ }
+  // Joining pages only applies to the PDF.
+  $("combine-set").disabled = !on.includes("pdf");
+  updateOptsSummary();
+}
+
+function loadFormats() {
+  let saved = "";
+  try { saved = localStorage.getItem(fmtKey()) || ""; } catch (_) { saved = ""; }
+  const want = saved.split(",").filter((f) => FMT_LABEL[f]);
+  for (const b of fmtBoxes()) b.checked = want.length ? want.includes(b.value) : b.value === "pdf";
+  guardFormats();
+}
+fmtBoxes().forEach((b) => b.addEventListener("change", guardFormats));
+// Unticking the last one is refused in place, so it still looks ticked and usable.
+fmtBoxes().forEach((b) => b.addEventListener("click", (e) => {
+  if (b.checked || formats().length) return;
+  e.preventDefault();
+  $("formats-hint").classList.add("said");
+  $("formats-hint").textContent = `${FMT_LABEL[b.value]} stays ticked: a scan needs at least one output file. Tick another format first.`;
+}));
+
+// The closed options read as one line on every screen, so the scan button stays in view.
+function updateOptsSummary() {
+  if (!scanOpts) {
+    $("opts-sum").textContent = !$("opt-loading").hidden
+      ? "Checking which resolutions this scanner supports… about 25 s, first time only."
+      : $("st-down").hidden ? "The scanner didn't answer. Try again above." : "Available when the printer answers.";
+    return;
+  }
+  const dpi = $("dpi").value ? `${$("dpi").value} dpi` : "";
+  const many = $("task-scan").dataset.kind === "many";
+  const parts = [scanMode() === "color" ? "Color" : "Gray", dpi, $("ocr-lang").selectedOptions[0].textContent,
+    formats().map((f) => f === "pdf" && many
+      ? (document.querySelector("input[name=combine]:checked").value === "1" ? "one PDF" : "PDF per page")
+      : FMT_LABEL[f]).join(", "),
+    ($("saveto-label").textContent || "").split("/").filter(Boolean).pop() || ""];
+  $("opts-sum").replaceChildren(...parts.filter(Boolean).map((x) => h("span", { class: "chip" }, x)));
+  $("opts-sum").title = "Saves to " + ($("saveto-label").textContent || "");
+}
+for (const id of ["ocr-lang", "dpi", "interval"]) $(id).addEventListener("change", updateOptsSummary);
+document.querySelectorAll("input[name=scan-mode], input[name=combine]").forEach((r) => r.addEventListener("change", updateOptsSummary));
+
+// One result card, placed under the action that made it. Keeps the old result until a new one arrives.
+function filesOf(d) {
+  if (Array.isArray(d.files) && d.files.length) return d.files;
+  const href = d.download || d.pdf;
+  return href ? [{ format: d.format || "pdf", file: d.file, download: href }] : [];
+}
+
+// Output files open here, on the page: they're already saved in Save to, so the site
+// offers no downloads. Images show the page's preview; XLSX and CSV show their rows.
+let viewSeq = 0;
+async function viewFile(f) {
+  const seq = ++viewSeq;
+  const url = f.download || "";
+  const title = f.title || fileName(f.file) || FMT_LABEL[f.format] || "File";
+  const body = $("vd-body");
+  const show = (...kids) => { if (seq === viewSeq) body.replaceChildren(...kids); };
+  const gone = () => show(h("p", { class: "hint" }, "Couldn't open this file here. It's still in the Save to folder."));
+  $("vd-h").textContent = title;
+  show(h("p", { class: "hint" }, "Opening…"));
+  if (!$("view-dlg").open) $("view-dlg").showModal();
+  const base = url.replace(/\.[a-z]+(\?.*)?$/, "");
+  if (f.format === "pdf") return show(h("iframe", { src: url + "#toolbar=0&navpanes=0", title }));
+  if (f.format === "jpg" || IMAGE_FORMATS.includes(f.format)) {
+    return show(h("img", { src: f.format === "jpg" ? url : base + ".jpg", alt: title, onerror: gone }));
+  }
+  const table = f.format === "tsv" ? "tsv" : "table";
+  const r = await fetch(table === "tsv" ? url : base + ".table").catch(() => null);
+  if (!r || !r.ok) return gone();
+  const rows = table === "tsv"
+    ? (await r.text()).replace(/^\ufeff/, "").split(/\r?\n/).filter(Boolean).map((l) => l.split("\t"))
+    : await r.json();
+  if (!rows.length) return show(h("p", { class: "hint" }, "No text was read on this page."));
+  // Tesseract's TSV starts with its column names.
+  const head = table === "tsv" ? rows.shift() : null;
+  show(h("table", null,
+    head && h("thead", null, h("tr", null, head.map((c) => h("th", { scope: "col" }, c)))),
+    h("tbody", null, rows.map((row) => h("tr", null, row.map((c) => h("td", null, c)))))));
+}
+
+// Closing drops the file, so a PDF or a long table doesn't stay loaded.
+$("view-dlg").addEventListener("close", () => { viewSeq++; $("vd-body").replaceChildren(); });
+
+// "Turned 180° so it reads the right way up." when the page was placed turned.
+const turnedText = (deg) => (deg ? ` Turned ${deg}° so it reads the right way up.` : "");
+
+function showResult(d, lang, { meta = "", from = "", anchor = "scan-anchor" } = {}) {
+  const text = String(d.text || "").trim();
+  const files = filesOf(d);
+  $("ocr-text").value = text;
+  $("ocr-text").lang = lang === "eng" ? "en" : "th";
+  $("ocr-text-wrap").hidden = !text;
+  $("ocr-copy").hidden = !text;
+  const baseOf = (f) => fileName(f && f.file).replace(/\.[^.]+$/, "");
+  // A batch saves several pages, each under its own name: the links say which file.
+  const named = new Set(files.map(baseOf)).size > 1;
+  $("ocr-dl").replaceChildren(...files.map((f) => h("button", { type: "button", class: "linkish", onclick: () => viewFile(f) },
+    named ? `View ${fileName(f.file)}`
+      : IMAGE_FORMATS.includes(f.format) ? `View ${FMT_LABEL[f.format] || "image"} image` : `View ${FMT_LABEL[f.format] || String(f.format).toUpperCase()}`)));
+  const base = named ? "" : baseOf(files[0]);
+  const exts = files.map((f) => "." + (fileName(f.file).split(".").pop() || f.format)).join(", ");
+  const saved = $("ocr-saved");
+  const lead = from ? `Read from ${from}. ` : "";
+  saved.hidden = !d.saved_to && !from;
+  saved.replaceChildren(lead, ...(d.saved_to ? ["Saved to ", d.saved_to, " as ", base ? h("code", null, base) : named ? `${files.length} files` : "new files", base ? ` (${exts})` : ""] : []));
+  $("ocr-meta").textContent = meta;
+  $("ocr-meta").hidden = !meta;
+  // The preview URL changes with every run, so the browser never shows an old page.
+  $("ocr-preview").hidden = !d.preview;
+  if (d.preview) {
+    $("ocr-preview-img").src = d.preview;
+    $("ocr-preview-link").href = d.preview;
+    $("ocr-preview-link").onclick = (e) => { e.preventDefault(); viewFile({ format: "jpg", download: d.preview, title: "Scanned page" }); };
+  }
+  $("copy-msg").textContent = "";
+  $(anchor).after($("ocr-result"));
+  $("ocr-result").hidden = false;
+  // The text is now the thing to act on: Copy text leads, scanning again steps back.
+  $("scan-btn").classList.add("secondary");
+  $("scan-btn").textContent = "Scan another page";
+  return text;
+}
+
+function resetScan() {
+  $("ocr-result").hidden = true;
+  $("scan-btn").classList.remove("secondary");
+  $("scan-btn").textContent = "Scan and read text";
+  for (const id of ["scan-msg", "ocr-msg"]) say($(id), "");
+  for (const id of ["scan-form", "ocr-form"]) clearErrors($(id));
+  loadFormats();
+}
+
+const doneText = (text) => text ? "Done. The text is below." : "No text found. Try a sharper scan, better light, or a different language.";
+
+$("scan-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const msg = $("scan-msg");
+  clearErrors(form);
+  say(msg, "");
+  if (!scanOpts || !cur || $("task-scan").dataset.kind === "many") return;
+  const dpi = Number($("dpi").value);
+  const lang = $("ocr-lang").value;
+  const forId = cur.id;
+  const btn = $("scan-btn");
+  busy(btn, true, `Scanning… ${eta(dpi)}`);
+  say(msg, `Scanning at ${dpi} dpi, then reading the text. Keep the lid closed.`);
+  const r = await api(P("scan"), { body: { dpi, mode: scanMode(), lang, formats: formats(), auto_rotate: $("auto-rotate").checked }, ms: 300000 });
+  busy(btn, false);
+  if (!cur || cur.id !== forId) return;
+  if (r.status === 200) {
+    const d = r.data;
+    const [x, y] = d.scanned || [d.dpi, d.dpi];
+    const size = d.width && d.height ? `, ${d.width} × ${d.height} px` : "";
+    const text = showResult(d, lang, { meta: `Scanned at ${x} × ${y} dpi${size}.${turnedText(d.rotated)}` });
+    say(msg, doneText(text), text ? "ok" : "");
+    $("ocr-result").focus();
+  } else if (r.status === 422 && r.data.errors) {
+    if (r.data.errors.formats) $("scan-opts").open = true;
+    const leftover = showErrors(form, r.data.errors);
+    if (leftover.length) say(msg, leftover.join(" "), "err"); else say(msg, "");
+  } else {
+    say(msg, errText(r, "The scan took too long. Check the printer's screen, then try again."), "err");
+    saveToGone(r);
+  }
+});
+
+$("ocr-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const btn = $("ocr-btn");
+  const msg = $("ocr-msg");
+  clearErrors(form);
+  say(msg, "");
+  const file = $("ocr-file").files[0];
+  if (!file || file.size > OCR_MAX) {
+    setError("ocr-file", file ? OCR_TOO_BIG : "Choose a scanned page first.");
+    $("ocr-file").focus();
+    return;
+  }
+  // Fixed option values and a checked id: safe in the URL as they are.
+  const lang = $("ocr-lang").value;
+  const q = `lang=${lang}&formats=${formats().join(",")}&auto_rotate=${$("auto-rotate").checked ? 1 : 0}` + (cur ? `&printer=${enc(cur.id)}` : "");
+  busy(btn, true, "Reading…");
+  say(msg, "Reading the page. This can take up to a minute.");
+  const r = await api("/api/ocr?" + q, { body: file, ms: 120000 });
+  busy(btn, false);
+  if (r.status !== 200) {
+    say(msg, errText(r, "Reading took too long. Try a smaller or sharper scan."), "err");
+    saveToGone(r);
+    return;
+  }
+  const text = showResult(r.data, lang, { from: file.name, anchor: "ocr-anchor", meta: turnedText(r.data.rotated).trim() });
+  say(msg, doneText(text), text ? "ok" : "");
+  $("ocr-result").focus();
+});
+
+$("ocr-copy").addEventListener("click", async () => {
+  const ta = $("ocr-text");
+  let ok = false;
+  try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (_) { /* not a secure context on the LAN */ }
+  if (!ok) {
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+  }
+  const out = $("copy-msg");
+  out.className = "msg " + (ok ? "ok" : "err");
+  out.textContent = "";
+  setTimeout(() => { out.textContent = ok ? "Copied." : "Couldn't copy. The text is selected: use your device's Copy."; }, 50);
+});
+
+// --- save to ------------------------------------------------------------------
+
+function showSaveTo(d) {
+  const el = $("saveto-label");
+  el.textContent = d.label || d.path || "Not set";
+  el.className = "saveto-label" + (d.kind === "folder" ? " folder" : "");
+  el.title = d.kind === "folder" ? d.path || "" : d.link || "";
+  $("saveto-kind").textContent = d.kind === "drive"
+    ? "Scans from this printer go to this Google Drive folder."
+    : "Scans from this printer are saved in this folder on this computer.";
+}
+
+async function loadSaveTo() {
+  const forId = cur.id;
+  say($("saveto-msg"), "");
+  const r = await api(P("save-to"));
+  if (!cur || cur.id !== forId) return;
+  if (r.status === 200) { showSaveTo(r.data); updateOptsSummary(); }
+  else {
+    $("saveto-label").textContent = "Unknown";
+    say($("saveto-msg"), errText(r, "Couldn't load where scans are saved. Try again."), "err");
+  }
+}
+
+// 409 also means "scanner busy"; only the missing-folder one points at Save to.
+function saveToGone(r) {
+  if (r.status !== 409 || !/Save to/.test(r.data.error || "")) return;
+  say($("saveto-msg"), r.data.error, "err");
+  $("saveto-change").focus();
+}
+
+function openSaveTo(open, focus = true) {
+  $("saveto-form").hidden = !open;
+  $("scan-btn").classList.toggle("editing", open);
+  $("batch-start").classList.toggle("secondary", open);
+  if (open) $("scan-btn").classList.add("secondary");
+  else if ($("ocr-result").hidden) $("scan-btn").classList.remove("secondary");
+  $("saveto-change").hidden = open;
+  $("saveto-change").setAttribute("aria-expanded", String(open));
+  clearErrors($("saveto-form"));
+  if (open) {
+    $("target").value = $("saveto-label").title || "";
+    $("target").focus();
+  } else if (focus) {
+    $("saveto-change").focus();
+  }
+}
+$("saveto-change").addEventListener("click", () => openSaveTo(true));
+$("saveto-cancel").addEventListener("click", () => openSaveTo(false));
+
+$("saveto-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  clearErrors(form);
+  const target = $("target").value.trim();
+  if (!target) { setError("target", "Enter a folder like ~/Documents/Scans, or paste a Google Drive folder link."); $("target").focus(); return; }
+  const forId = cur.id;
+  const btn = $("saveto-btn");
+  busy(btn, true, "Checking…");
+  const r = await api(P("save-to"), { body: { target } });
+  busy(btn, false);
+  if (!cur || cur.id !== forId) return;
+  if (r.status === 200) {
+    showSaveTo(r.data);
+    openSaveTo(false);
+    updateOptsSummary();
+    say($("saveto-msg"), "Scans will be saved here.", "ok");
+  } else if (r.status === 422 && r.data.errors) {
+    const leftover = showErrors(form, r.data.errors);
+    if (leftover.length) setError("target", leftover.join(" "));
+  } else {
+    setError("target", errText(r, "No answer in time. Try again."));
+  }
+});
+
+// --- print: a dialog with a queue, from the Print tab or a drop -------------
+
+const PRINTABLE = /\.(pdf|jpe?g|png|tiff?|heic|heif|txt)$/i;
+const PRINTABLE_TYPES = /^(application\/pdf|image\/(jpeg|png|tiff|heic|heif)|text\/plain)$/;
+const PAGES_RE = /^\s*\d+(\s*-\s*\d+)?(\s*,\s*\d+(\s*-\s*\d+)?)*\s*$/;
+const sizeText = (n) => n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
+let queue = [];            // [{file, state: ready|skip|sending|done|failed, note}]
+let printTo = null;        // {id, name}
+let printing = false;
+const jobs = [];           // this session's print jobs: {printer, name, sheets, copies, at, ok, note}
+
+function openPrint(printer, files) {
+  if (!printer) return;
+  if (!$("print-dlg").open || !printTo || printTo.id !== printer.id) { queue = []; printTo = printer; printState(printer); }
+  for (const file of files) {
+    const ok = PRINTABLE_TYPES.test(file.type) || PRINTABLE.test(file.name);
+    queue.push(!ok ? { file, state: "skip", note: "Can't print this type. Use PDF, JPEG, PNG, TIFF, HEIC or plain text." }
+      : file.size > OCR_MAX ? { file, state: "skip", note: "Over 25 MB. Print fewer pages at a time." }
+      : { file, state: "ready", note: "" });
+  }
+  $("pd-printer").textContent = printer.name;
+  say($("pd-msg"), "");
+  clearErrors($("print-form"));
+  renderQueue();
+  if (!$("print-dlg").open) $("print-dlg").showModal();
+}
+
+// What the printer's screen says right now, so a "No Paper" is seen before sending.
+let pdSeq = 0;
+async function printState(printer) {
+  const seq = ++pdSeq;
+  const box = $("pd-lcd-box"), level = $("pd-level"), warn = $("pd-warn");
+  $("pd-lcd").textContent = lcdLines("");
+  box.classList.add("dim");
+  box.setAttribute("aria-label", "Printer screen: checking");
+  level.dataset.level = "unknown";
+  level.textContent = "Checking the printer…";
+  warn.hidden = true;
+  const r = await api(`/api/printers/${enc(printer.id)}/status`);
+  if (seq !== pdSeq) return;
+  if (r.status === 200) {
+    const l = levelOf(r.data.level);
+    $("pd-lcd").textContent = lcdLines(r.data.lcd);
+    box.classList.remove("dim");
+    box.setAttribute("aria-label", "Printer screen: " + (r.data.lcd || "blank"));
+    level.dataset.level = l;
+    level.textContent = LEVELS[l];
+    warn.textContent = "Printing will be refused until this is fixed on the printer.";
+    warn.hidden = l !== "error";
+  } else {
+    box.setAttribute("aria-label", "Printer screen: not reachable");
+    level.dataset.level = "error";
+    level.textContent = "Not answering";
+    warn.textContent = "Printing will fail until the printer answers. Check that it's on.";
+    warn.hidden = false;
+  }
+}
+
+function renderQueue() {
+  const word = { ready: "Waiting", skip: "Skipped", sending: "Sending…", done: "Sent to the printer", failed: "Not sent" };
+  $("pd-queue").replaceChildren(...queue.map((q) => h("li", null,
+    h("span", { class: "qn" }, q.file.name),
+    h("span", { class: "qs" }, sizeText(q.file.size)),
+    h("span", { class: "qr" + (q.state === "done" ? " ok" : q.state === "skip" || q.state === "failed" ? " err" : "") },
+      word[q.state] + (q.note ? ": " + q.note : "")))));
+  const left = queue.filter((q) => q.state === "ready" || q.state === "failed").length;
+  const btn = $("pd-print");
+  if (!printing) btn.textContent = left ? (left > 1 ? `Print ${left} files` : "Print") : "Close";
+  $("pd-cancel").hidden = !left;
+  // Once everything is sent the settings only describe what was printed, so they can't be changed.
+  $("pd-opts").disabled = printing || !left;
+}
+
+async function runQueue() {
+  const form = $("print-form");
+  clearErrors(form);
+  say($("pd-msg"), "");
+  const copies = $("copies").value.trim();
+  const pages = $("pages").value.trim();
+  const errors = {};
+  if (!/^\d+$/.test(copies) || +copies < 1 || +copies > 99) errors.copies = "Copies: 1 to 99.";
+  if (pages && !PAGES_RE.test(pages)) errors.pages = "Pages: numbers and ranges, like 1-3, 5.";
+  if (Object.keys(errors).length) { showErrors(form, errors); return; }
+  const todo = queue.filter((q) => q.state === "ready" || q.state === "failed");
+  if (!todo.length) { $("print-dlg").close(); return; }
+  printing = true;
+  busy($("pd-print"), true, "Printing…");
+  const target = printTo;
+  const q = `copies=${copies}&pages=${enc(pages.replace(/\s+/g, ""))}&paper=${enc($("paper").value)}&toner_save=${$("toner-save").checked ? 1 : 0}`;
+  for (const item of todo) {
+    item.state = "sending"; item.note = ""; renderQueue();
+    const r = await api(`/api/printers/${enc(target.id)}/print?${q}&name=${enc(item.file.name)}`, { body: item.file, ms: 300000 });
+    if (r.status === 200) {
+      const d = r.data;
+      item.state = "done";
+      item.note = `${plural(d.sheets || 1, "sheet")} × ${plural(d.copies || +copies, "copy").replace("copys", "copies")}, ${d.paper || $("paper").value}`;
+      jobs.unshift({ printer: target.id, name: d.name || item.file.name, sheets: d.sheets, copies: d.copies, at: new Date(), ok: true, note: item.note });
+    } else {
+      item.state = "failed";
+      item.note = (r.data.errors && Object.values(r.data.errors).join(" ")) || errText(r, "No answer in time. Check the printer, then try again.");
+      jobs.unshift({ printer: target.id, name: item.file.name, at: new Date(), ok: false, note: item.note });
+      if (r.data.errors) showErrors(form, r.data.errors);
+      // The printer's own problem (no paper, cover open) stops the rest until it's fixed.
+      if (r.status === 409 || r.status === 502 || r.status === 0) {
+        say($("pd-msg"), item.note, "err");
+        printState(target);
+        // The rest weren't tried; they go with the next Print.
+        for (const rest of todo) if (rest.state === "ready") { rest.state = "failed"; rest.note = "stopped at the printer error"; }
+        break;
+      }
+    }
+    renderQueue();
+  }
+  printing = false;
+  busy($("pd-print"), false);
+  renderQueue();
+  renderJobs();
+  const done = queue.filter((x) => x.state === "done").length;
+  if (!$("pd-msg").textContent) say($("pd-msg"), done ? (done === 1 ? "Sent to the printer." : `Sent to the printer: ${done} files.`) : "", done ? "ok" : "");
+}
+
+$("print-form").addEventListener("submit", (e) => { e.preventDefault(); if (!printing) runQueue(); });
+$("pd-cancel").addEventListener("click", () => { if (!printing) $("print-dlg").close(); });
+// Esc closes, except while a file is on its way to the printer.
+$("print-dlg").addEventListener("cancel", (e) => { if (printing) e.preventDefault(); });
+
+function renderJobs() {
+  const mine = jobs.filter((j) => cur && j.printer === cur.id);
+  $("jobs-empty").hidden = mine.length > 0;
+  $("jobs").replaceChildren(...mine.map((j) => h("li", null,
+    h("span", { class: "jn" }, j.name),
+    h("span", { class: "jt" }, j.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })),
+    h("span", { class: "jr" + (j.ok ? "" : " err") }, (j.ok ? "Sent to the printer: " : "Not sent: ") + j.note))));
+}
+
+$("print-pick").addEventListener("click", () => $("print-file").click());
+$("print-file").addEventListener("change", (e) => {
+  if (cur && e.target.files.length) openPrint({ id: cur.id, name: nameOf(cur) }, [...e.target.files]);
+  e.target.value = "";
+});
+
+// Print a pattern: the words are drawn on an A4 canvas here and sent like any PNG.
+// Nothing typed is kept; the page is rebuilt from the box each time.
+const PT_PAGE = { w: 2480, h: 3508, dpi: 300 };
+const PT_INK = { light: "#b4b4b4", dark: "#6e6e6e" };
+const ptStyle = () => document.querySelector('input[name="pt-style"]:checked').value;
+const ptShade = () => document.querySelector('input[name="pt-shade"]:checked').value;
+
+function drawPattern(canvas, text, style, shade) {
+  const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, w, h);
+  if (!text) return;
+  ctx.fillStyle = PT_INK[shade];
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const font = (px) => `700 ${px}px ${getComputedStyle(document.body).fontFamily}`;
+  if (style === "large") {
+    const angle = Math.atan2(h, w), diag = Math.hypot(w, h);
+    let px = h / 4;
+    ctx.font = font(px);
+    px *= Math.min(1, (diag * 0.7) / ctx.measureText(text).width);
+    ctx.font = font(px);
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(-angle);
+    ctx.fillText(text, 0, 0);
+    return;
+  }
+  const size = { diagonal: 0.045, rows: 0.035, dense: 0.022 }[style] * w;
+  const gap = { diagonal: 2.2, rows: 1.6, dense: 1.2 }[style];
+  ctx.font = font(size);
+  const step = ctx.measureText(text).width + size * gap;
+  const line = size * (style === "dense" ? 2 : 3);
+  ctx.translate(w / 2, h / 2);
+  if (style !== "rows") ctx.rotate(-Math.PI / 6);
+  const reach = Math.hypot(w, h) / 2 + step;
+  for (let y = -reach, row = 0; y <= reach; y += line, row++) {
+    for (let x = -reach + (row % 2) * step / 2; x <= reach; x += step) ctx.fillText(text, x, y);
+  }
+}
+
+function drawPatterns() {
+  const text = $("pt-text").value.trim(), shade = ptShade();
+  for (const input of document.querySelectorAll('input[name="pt-style"]')) {
+    drawPattern(input.parentElement.querySelector("canvas"), text || "ABC", input.value, shade);
+  }
+  drawPattern($("pt-page"), text, ptStyle(), shade);
+  $("pt-page").setAttribute("aria-label", text ? `Page preview: "${text}" in a ${ptStyle()} pattern` : "Page preview: empty");
+  $("pt-btn").disabled = !text;
+}
+
+// cupsfilter sizes an image by its own DPI, so the PNG carries 300 dpi (a pHYs chunk) to print at A4.
+const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+const crc32 = (bytes) => (bytes.reduce((c, b) => CRC_TABLE[(c ^ b) & 0xff] ^ (c >>> 8), 0xffffffff) ^ 0xffffffff) >>> 0;
+function withDpi(png, dpi) {
+  const ppm = Math.round(dpi / 0.0254);
+  const chunk = new Uint8Array(21);
+  const v = new DataView(chunk.buffer);
+  v.setUint32(0, 9);
+  chunk.set([0x70, 0x48, 0x59, 0x73], 4);
+  v.setUint32(8, ppm);
+  v.setUint32(12, ppm);
+  chunk[16] = 1;
+  v.setUint32(17, crc32(chunk.subarray(4, 17)));
+  const ihdrEnd = 8 + 25;
+  return new Blob([png.subarray(0, ihdrEnd), chunk, png.subarray(ihdrEnd)], { type: "image/png" });
+}
+
+$("pt-text").addEventListener("input", drawPatterns);
+for (const el of document.querySelectorAll('input[name="pt-style"], input[name="pt-shade"]')) el.addEventListener("change", drawPatterns);
+$("pt-btn").addEventListener("click", async () => {
+  const text = $("pt-text").value.trim();
+  if (!cur || !text) return;
+  const page = document.createElement("canvas");
+  page.width = PT_PAGE.w;
+  page.height = PT_PAGE.h;
+  drawPattern(page, text, ptStyle(), ptShade());
+  const blob = await new Promise((done) => page.toBlob(done, "image/png"));
+  const file = new File([withDpi(new Uint8Array(await blob.arrayBuffer()), PT_PAGE.dpi)], "pattern.png", { type: "image/png" });
+  openPrint({ id: cur.id, name: nameOf(cur) }, [file]);
+});
+drawPatterns();
+
+// Drop anywhere on a printer's page, or on a printer's card on Saved printers.
+let dragDepth = 0;
+const hasFiles = (e) => e.dataTransfer && [...e.dataTransfer.types].includes("Files");
+const dropCard = (e) => e.target.closest && e.target.closest(".printer-card[data-id]");
+
+function showOverlay(e) {
+  const ov = $("drop-ov");
+  if (view === "printer" && cur) {
+    ov.className = "drop-ov";
+    $("drop-ov-text").textContent = `Drop to print on ${nameOf(cur)}`;
+  } else if (view === "home" && saved.length) {
+    ov.className = "drop-ov home";
+    const card = dropCard(e);
+    document.querySelectorAll(".printer-card.drop-on").forEach((c) => { if (c !== card) c.classList.remove("drop-on"); });
+    if (card) card.classList.add("drop-on");
+    const p = card && saved.find((x) => x.id === card.dataset.id);
+    $("drop-ov-text").textContent = p ? `Drop to print on ${nameOf(p)}` : "Drop on a printer to print";
+  } else return false;
+  ov.hidden = false;
+  return true;
+}
+function hideOverlay() {
+  dragDepth = 0;
+  $("drop-ov").hidden = true;
+  document.querySelectorAll(".printer-card.drop-on").forEach((c) => c.classList.remove("drop-on"));
+}
+
+window.addEventListener("dragenter", (e) => { if (hasFiles(e)) { dragDepth++; showOverlay(e); } });
+window.addEventListener("dragover", (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); // also stops the browser from opening the file
+  e.dataTransfer.dropEffect = showOverlay(e) ? "copy" : "none";
+});
+window.addEventListener("dragleave", (e) => { if (hasFiles(e) && --dragDepth <= 0) hideOverlay(); });
+window.addEventListener("drop", (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  const files = [...e.dataTransfer.files];
+  const card = dropCard(e);
+  hideOverlay();
+  if (!files.length) return;
+  if (view === "printer" && cur) openPrint({ id: cur.id, name: nameOf(cur) }, files);
+  else if (view === "home") {
+    const p = card && saved.find((x) => x.id === card.dataset.id);
+    if (p) openPrint({ id: p.id, name: nameOf(p) }, files);
+    else say($("home-msg"), "Drop the file on a printer's card to print it.");
+  }
+});
+
+// --- many pages: scan, swap the paper, repeat ----------------------------------
+
+const batch = { id: "", pages: 0, ready: 0, paused: false, scanning: false, timer: 0, left: 0, files: [], previews: [], finishing: false };
+let audio = null;
+const titleWas = () => (cur ? `${nameOf(cur)} · Printer Control Center` : document.title);
+
+function setKind(kind) {
+  $("task-scan").dataset.kind = kind;
+  updateOptsSummary();
+}
+document.querySelectorAll("input[name=kind]").forEach((r) => r.addEventListener("change", (e) => setKind(e.target.value)));
+
+function batchState(text, warn) {
+  $("bp-state").textContent = text;
+  $("bp-state").className = "bp-state" + (warn ? " warn" : "");
+}
+
+function renderBatch() {
+  $("bp-page").textContent = batch.pages ? `${plural(batch.pages, "page")} scanned` : "No pages yet";
+  $("bp-ocr").textContent = batch.pages ? `Text read for ${batch.ready} of ${plural(batch.pages, "page")}` : "";
+  $("bp-pause").firstChild.textContent = batch.paused ? "Resume " : "Pause ";
+  // Scan next leads while running and when the message asks for Space; Finish leads once paused.
+  const nextLeads = !batch.paused || batch.nextLeads;
+  $("bp-next").classList.toggle("secondary", !nextLeads);
+  $("bp-finish").classList.toggle("secondary", nextLeads);
+  $("bp-next").disabled = batch.scanning || batch.finishing;
+  // Pause works mid-scan too: the page finishes, then the batch waits.
+  $("bp-pause").disabled = batch.finishing;
+  $("bp-stop").hidden = !batch.scanning;
+  $("bp-stop").disabled = !!batch.stopping;
+  $("bp-undo").disabled = batch.scanning || batch.finishing || !batch.pages;
+  $("bp-finish").disabled = batch.scanning || batch.finishing || !batch.pages;
+  document.title = batch.finishing ? `Joining ${batch.pages} pages… · PCC`
+    : `Page ${batch.pages} · ${batch.paused ? "Paused" : "Scanning…"}`;
+  $("bp-files").replaceChildren(...batch.files.map((f) => h("li", null, h("button", { type: "button", class: "linkish", onclick: () => viewFile(f) }, `View ${fileName(f.file) || "page"}`))));
+  // The newest pages, so a skewed or missed sheet is easy to spot and undo.
+  const all = batch.previews || [];
+  const first = Math.max(0, all.length - 12);
+  $("bp-thumbs").replaceChildren(...all.slice(first).map((src, i) => {
+    const n = first + i + 1;
+    const open = (e) => { e.preventDefault(); viewFile({ format: "jpg", download: src, title: `Page ${n}` }); };
+    return h("li", null, h("a", { href: src, onclick: open }, h("img", { src, alt: `Page ${n}`, loading: "lazy" })), `${n}`);
+  }));
+}
+
+const bcall = (body, ms) => api(P("batch"), { body: Object.assign({ batch: batch.id }, body), ms: ms || 120000 });
+
+$("batch-start").addEventListener("click", async () => {
+  if (!scanOpts || !cur || batch.id) return;
+  const btn = $("batch-start");
+  busy(btn, true, "Starting…");
+  const r = await api(P("batch"), { body: { action: "start", dpi: Number($("dpi").value), mode: scanMode(), lang: $("ocr-lang").value, formats: formats(),
+    combine: document.querySelector("input[name=combine]:checked").value === "1", auto_rotate: $("auto-rotate").checked } });
+  busy(btn, false);
+  if (r.status !== 200) { say($("scan-msg"), errText(r, "The scanner didn't answer in time. Try again."), "err"); saveToGone(r); return; }
+  Object.assign(batch, { id: r.data.batch, pages: 0, ready: 0, paused: false, scanning: false, files: [], previews: [], finishing: false });
+  $("bp-preview").hidden = true;
+  $("kind-set").hidden = true;
+  $("scan-opts").hidden = true;
+  $("scan-go").hidden = true;
+  $("ocr-result").hidden = true;
+  $("batch-panel").hidden = false;
+  $("batch-panel").scrollIntoView({ block: "nearest" });
+  renderBatch();
+  batchPoll();
+  scanNext();
+});
+
+async function scanNext() {
+  if (!batch.id || batch.scanning || batch.finishing) return;
+  clearInterval(batch.timer);
+  batch.paused = false;
+  batch.nextLeads = false;
+  batch.scanning = true;
+  $("bp-bar").style.width = "0";
+  batchState(`Scanning page ${batch.pages + 1}… ${eta(Number($("dpi").value))}`);
+  renderBatch();
+  const r = await bcall({ action: "scan" }, 300000);
+  batch.scanning = false;
+  batch.stopping = false;
+  if (!batch.id) return;
+  if (r.status === 200 && r.data.stopped) {
+    renderBatch();
+    pauseBatch(`Stopped. Page ${batch.pages + 1} wasn't kept. ${cap(goOn())} to scan it again.`, false, true);
+    return;
+  }
+  if (r.status === 200 && r.data.duplicate) {
+    batch.pages = r.data.pages ?? batch.pages;
+    pauseBatch(`That looks like the same page as before. Swap the paper, then ${goOn()}.`, true);
+    beep();
+    return;
+  }
+  if (r.status !== 200) { pauseBatch(errText(r, "The scanner didn't answer in time.") + ` ${cap(goOn())} to try again.`, true); return; }
+  batch.pages = r.data.pages ?? r.data.page ?? batch.pages + 1;
+  if (r.data.preview) {
+    $("bp-preview-img").src = r.data.preview;
+    $("bp-preview-img").alt = `Page ${batch.pages} preview`;
+    $("bp-preview-cap").textContent = `Page ${batch.pages}, just scanned`;
+    $("bp-preview").hidden = false;
+  }
+  renderBatch();
+  if (batch.paused) return pauseBatch();
+  const wait = Number($("interval").value);
+  if (!wait) { batchState(`Swap the paper, then ${goOn()}.`); return; }
+  batch.left = wait;
+  const tick = () => {
+    if (batch.left <= 0) { clearInterval(batch.timer); scanNext(); return; }
+    batchState(`Swap the paper. Page ${batch.pages + 1} scans in ${batch.left} s`);
+    $("bp-bar").style.width = `${(1 - batch.left / wait) * 100}%`;
+    batch.left--;
+  };
+  tick();
+  batch.timer = setInterval(tick, 1000);
+}
+
+// warn: the scan needs the person (same sheet, scanner error), so Scan next leads, not Finish.
+// Phones have no Space key: name the button instead.
+const TOUCH = matchMedia("(hover: none)").matches;
+const goOn = () => (TOUCH ? "tap Scan next now" : "press Space");
+const cap = (t) => t[0].toUpperCase() + t.slice(1);
+
+function pauseBatch(text, warn, nextLeads = !!warn) {
+  clearInterval(batch.timer);
+  batch.paused = true;
+  batch.nextLeads = nextLeads;
+  $("bp-bar").style.width = "0";
+  if (!batch.scanning) batchState(text || (TOUCH ? "Paused. Tap Resume to go on." : "Paused. Press P or Resume to go on."), warn);
+  renderBatch();
+}
+
+$("bp-next").addEventListener("click", scanNext);
+// Mid-scan, Pause only marks the batch to wait once this page is in; pressing it again takes that back.
+function togglePause() {
+  if (batch.scanning) {
+    batch.paused = !batch.paused;
+    batchState(batch.paused ? `Scanning page ${batch.pages + 1}… the batch pauses once it's in.` : `Scanning page ${batch.pages + 1}…`);
+    renderBatch();
+    return;
+  }
+  batch.paused ? scanNext() : pauseBatch();
+}
+
+// Cuts the page off mid-scan: the server stops taking its data and the printer gives up the page.
+async function stopScan() {
+  if (!batch.scanning || batch.stopping) return;
+  batch.stopping = true;
+  batchState(`Stopping page ${batch.pages + 1}…`);
+  renderBatch();
+  const r = await bcall({ action: "stop" }, 15000);
+  if (r.status !== 200 && batch.scanning) {
+    batch.stopping = false;
+    batchState(errText(r, "Couldn't stop the scan. It carries on."), true);
+    renderBatch();
+  }
+}
+
+$("bp-pause").addEventListener("click", togglePause);
+$("bp-stop").addEventListener("click", stopScan);
+$("bp-undo").addEventListener("click", async () => {
+  clearInterval(batch.timer);
+  batch.paused = true;
+  const r = await bcall({ action: "undo" });
+  if (r.status === 200) { batch.pages = r.data.pages; pauseBatch(`Removed the last page. ${cap(goOn())} to scan it again.`, false, true); }
+  else pauseBatch(errText(r, "Couldn't remove the last page."), true);
+});
+
+// Finish hands the batch to the server to save in the background, so the next batch can start at once.
+$("bp-finish").addEventListener("click", async () => {
+  clearInterval(batch.timer);
+  batch.finishing = true;
+  batchState(`Handing ${plural(batch.pages, "page")} over to be saved…`);
+  renderBatch();
+  const r = await bcall({ action: "finish" }, 15000);
+  batch.finishing = false;
+  if (r.status !== 200) { pauseBatch(errText(r, "Couldn't start saving. Try Finish again."), true); return; }
+  const pages = r.data.pages || batch.pages;
+  endBatch();
+  say($("scan-msg"), `${plural(pages, "page")} are being saved in the background. You can scan the next batch now.`, "ok");
+  loadWork();
+});
+
+// --- background work: batches saved after Finish ---------------------------------
+const WORK_STATE = { open: "Not finished", saving: "Saving", saved: "Saved", failed: "Couldn't save", interrupted: "Stopped: the app restarted while saving" };
+let workSeq = 0, workTimer = 0, workWas = {};
+
+function stopWork() {
+  workSeq++;
+  clearTimeout(workTimer);
+  workWas = {};
+}
+
+// Refreshes every 3 s while anything is saving, and stops once nothing is.
+async function loadWork() {
+  clearTimeout(workTimer);
+  if (!cur || view !== "printer" || task !== "scan") return;
+  const seq = ++workSeq, forId = cur.id;
+  const r = await api(P("batch"), { ms: 15000 });
+  if (seq !== workSeq || !cur || cur.id !== forId) return;
+  if (r.status !== 200) { workTimer = setTimeout(loadWork, 10000); return; }
+  // The batch being scanned on this page has its own panel.
+  const list = (r.data.batches || []).filter((b) => b.batch !== batch.id);
+  for (const b of list) {
+    if (workWas[b.batch] === "saving" && b.state === "saved") say($("work-msg"), `Saved ${plural(b.pages, "page")} to ${b.saved_to}.`, "ok");
+    if (workWas[b.batch] === "saving" && b.state === "failed") say($("work-msg"), `Couldn't save ${plural(b.pages, "page")}: ${b.error}`, "err");
+  }
+  workWas = Object.fromEntries(list.map((b) => [b.batch, b.state]));
+  $("work").hidden = !list.length;
+  $("work-list").replaceChildren(...list.map(workItem));
+  if (list.some((b) => b.state === "saving")) workTimer = setTimeout(loadWork, 3000);
+}
+
+function workItem(b) {
+  const when = new Date(b.started).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const pct = b.pages ? Math.round((100 * b.ready) / b.pages) : 0;
+  const files = Array.isArray(b.files) ? b.files : [];
+  const viewBtn = (f) => h("button", { type: "button", class: "linkish", onclick: () => viewFile(f) }, `View ${fileName(f.file) || f.format}`);
+  const act = (label, action, primary) => h("button", { type: "button", class: primary ? null : "secondary", onclick: (e) => workAct(e.currentTarget, b, action) }, label);
+  const busyState = b.state === "saving" || b.state === "open";
+  return h("li", null,
+    h("p", { class: "work-head" }, fa("copy", "stack"), h("strong", null, plural(b.pages, "page")), ` · ${when} `,
+      h("span", { class: "work-state", "data-state": b.state }, WORK_STATE[b.state] || b.state),
+      b.state === "saved" && h("span", { class: "chip folder", title: `Saved to ${b.saved_to}` }, fa("folder"), String(b.saved_to || "").split("/").filter(Boolean).pop()),
+      b.state === "saved" && h("button", { type: "button", class: "icon-x", "aria-label": "Remove from list", title: "Remove from list", onclick: (e) => workAct(e.currentTarget, b, "remove") }, fa("xmark"))),
+    busyState && h("p", { class: "hint" }, `Text read for ${b.ready} of ${b.pages}.`),
+    b.state === "saving" && h("div", { class: "bp-bar", role: "progressbar", "aria-label": "Text read", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) },
+      h("span", { style: `width: ${pct}%` })),
+    b.error && h("p", { class: "err" }, b.error),
+    ...(b.errors || []).map((e) => h("p", { class: "err" }, e)),
+    // Many pages make many files: the first few show, the rest open on request.
+    files.length > 0 && (files.length <= 4
+      ? h("div", { class: "work-files" }, files.map(viewBtn))
+      : h("details", null, h("summary", null, `${files.length} files`), h("div", { class: "work-files" }, files.map(viewBtn)))),
+    b.state !== "saving" && b.state !== "saved" && h("div", { class: "actions" },
+      b.state === "open" && act("Finish and save", "finish", true),
+      (b.state === "failed" || b.state === "interrupted") && act("Try again", "finish", true),
+      act(b.state === "saved" ? "Remove from list" : "Discard these pages", "remove")));
+}
+
+async function workAct(btn, b, action) {
+  btn.disabled = true;
+  const r = await api(P("batch"), { body: { action, batch: b.batch }, ms: 15000 });
+  if (r.status !== 200) say($("work-msg"), errText(r, "That didn't work. Try again."), "err");
+  else if (action === "finish") say($("work-msg"), `Saving ${plural(b.pages, "page")} in the background.`);
+  else say($("work-msg"), b.state === "saved" ? "Removed from the list. The saved files stay in their folder." : "Those pages were discarded.");
+  loadWork();
+}
+
+function endBatch() {
+  clearInterval(batch.timer);
+  Object.assign(batch, { id: "", paused: false, scanning: false, finishing: false });
+  $("batch-panel").hidden = true;
+  $("kind-set").hidden = false;
+  $("scan-opts").hidden = false;
+  $("scan-go").hidden = false;
+  document.title = titleWas();
+}
+
+async function batchPoll() {
+  while (batch.id) {
+    await new Promise((ok) => setTimeout(ok, 3000));
+    if (!batch.id) return;
+    const r = await bcall({ action: "status" }, 15000);
+    if (r.status === 200 && batch.id) {
+      batch.ready = r.data.ready ?? batch.ready;
+      if (Array.isArray(r.data.files)) batch.files = r.data.files;
+      if (Array.isArray(r.data.previews)) batch.previews = r.data.previews;
+      if (batch.finishing) batchState(`Joining ${plural(batch.pages, "page")}… text read for ${batch.ready} of ${batch.pages}.`);
+      renderBatch();
+    }
+  }
+}
+
+// Space scans the next page, P pauses; typing in a field is left alone.
+document.addEventListener("keydown", (e) => {
+  if (!batch.id || view !== "printer" || task !== "scan" || $("print-dlg").open || $("view-dlg").open) return;
+  if (e.target.closest("input, select, textarea")) return;
+  if (e.key === " ") { e.preventDefault(); if (!batch.scanning) scanNext(); }
+  else if (e.key === "p" || e.key === "P") { e.preventDefault(); togglePause(); }
+  else if (e.key === "Escape" && batch.scanning) { e.preventDefault(); stopScan(); }
+});
+window.addEventListener("beforeunload", (e) => { if (batch.id) { e.preventDefault(); e.returnValue = ""; } });
+
+function beep() {
+  if ($("bp-mute").checked) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    for (const at of [0, 0.22]) {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 880; g.gain.value = 0.08;
+      o.connect(g).connect(audio.destination);
+      o.start(audio.currentTime + at); o.stop(audio.currentTime + at + 0.15);
+    }
+  } catch (_) { /* no audio: the message on screen still says it */ }
+}
+try { $("bp-mute").checked = localStorage.getItem("pcc.mute") === "1"; } catch (_) { /* default: sound on */ }
+$("bp-mute").addEventListener("change", (e) => { try { localStorage.setItem("pcc.mute", e.target.checked ? "1" : "0"); } catch (_) { /* fine */ } });
+
+route(true);
+</script>
+</body>
+</html>

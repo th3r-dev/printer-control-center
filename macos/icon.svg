@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Printer Control Center</title>
+  <!-- macOS icon grid: an 824 px rounded square on a 1024 canvas with a soft shadow,
+       carrying the brand mark (the printer's two-line screen in its charcoal bezel). -->
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset="1" stop-color="#e2e6e9"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#face)" filter="url(#shadow)"/>
+  <rect x="101" y="101" width="822" height="822" rx="185" fill="none" stroke="#c9ced3" stroke-width="2"/>
+  <!-- the mark, 64-unit grid scaled ×11 and centred -->
+  <g transform="translate(160 160) scale(11)">
+    <rect x="2" y="13" width="60" height="38" rx="8" fill="#2b2e31"/>
+    <rect x="2.75" y="13.75" width="58.5" height="36.5" rx="7.25" fill="none" stroke="#5b6167" stroke-width="1.5"/>
+    <rect x="8" y="19" width="48" height="26" rx="2.5" fill="#c5cfb3"/>
+    <rect x="13" y="24" width="30" height="6" rx="1" fill="#1b2216"/>
+    <rect x="13" y="34" width="14" height="6" rx="1" fill="#1b2216"/>
+    <rect x="31" y="34" width="6" height="6" fill="#1b2216" opacity="0.45"/>
+  </g>
+</svg>

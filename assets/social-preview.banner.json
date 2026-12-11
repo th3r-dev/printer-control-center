@@ -1,0 +1,68 @@
+{
+  "name": "Printer Control Center: GitHub social preview",
+  "size": [
+    1280,
+    640
+  ],
+  "brand": {
+    "name": "PCC",
+    "mark": "mark-screen.svg",
+    "promise": [
+      "Printer Control Center.",
+      "Set up a Brother",
+      "printer from your",
+      "phone."
+    ]
+  },
+  "steps": [
+    {
+      "num": "01",
+      "verb": "Find",
+      "line": [
+        "Brother printers on this Wi-Fi"
+      ]
+    },
+    {
+      "num": "02",
+      "verb": "Check",
+      "line": [
+        "Its screen, toner and drum"
+      ]
+    },
+    {
+      "num": "03",
+      "verb": "Scan",
+      "line": [
+        "The page on the glass to text"
+      ]
+    },
+    {
+      "num": "04",
+      "verb": "Set",
+      "line": [
+        "Wi-Fi, IP and every menu setting"
+      ]
+    }
+  ],
+  "cta": {
+    "verb": "Run",
+    "detail": "cargo run --release, then open it on your phone"
+  },
+  "styles": {
+    "pcc": {
+      "bg": "#eef0f1",
+      "panel": "#2b2e31",
+      "on_panel": "#e8eaec",
+      "fg": "#1b1d1f",
+      "fg2": "#565c62",
+      "fg3": "#565c62",
+      "rule": "#c3c8cc",
+      "cta": "#1f4f9c",
+      "on_cta": "#ffffff",
+      "edge": null
+    }
+  },
+  "variants": [
+    "rail-pcc"
+  ]
+}

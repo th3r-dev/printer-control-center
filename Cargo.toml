@@ -1,0 +1,21 @@
+[package]
+name = "printer-control-center"
+version = "0.2.0"
+edition = "2024"
+description = "Phone-friendly control panel for a Brother DCP-1610W"
+publish = false
+license = "GPL-2.0-or-later"
+
+[[bin]]
+name = "th3-pcc"
+path = "src/main.rs"
+
+[dependencies]
+tiny_http = "0.12"
+clap = { version = "4", features = ["derive", "env"] }
+serde_json = "1"
+rust_xlsxwriter = "0.104"
+# Brother scanning over the network (TCP 54921) and USB, pinned to PR #2 (feat/usb).
+brother-netscan = { git = "https://github.com/th3r-dev/brother-netscan", rev = "e6ab2206bca51badf0295b497914921853a4259f", features = ["usb"] }
+# Driverless printing (GPL-2.0-or-later, ports brlaser), pinned to its first PR.
+brother-print = { git = "https://github.com/th3r-dev/brother-print", rev = "b23e9141a5f973d16239279865d9d3327698c4ed" }
